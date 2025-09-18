@@ -8,12 +8,14 @@ Route::get('/', function () {
 })->name('home');
 
 Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
+    ->middleware(['auth', 'verified', 'admin'])
     ->name('dashboard');
 
-// Route::get('/customer-test', function () {
-//     return 'Access granted to customer';
-// })->middleware('customers')->name('customer.test');
+Route::view('dashboard/customers', 'dashboard.customers')
+    ->middleware(['auth', 'verified', 'customers'])
+    ->name('dashboard.customers');
+
+Route::views();
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

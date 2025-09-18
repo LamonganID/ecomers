@@ -20,8 +20,9 @@ class CustomersMiddleware
         }
 
         if (Auth::user()->role && Auth::user()->role->name == 'customer') {
-            return $next($request);}
+            return $next($request);
+        }
 
-        return redirect('/'); // atau halaman error
+        return redirect('dashboard.customers');
     }
 }
