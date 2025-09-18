@@ -33,6 +33,11 @@ class User extends Authenticatable
         'role_id',
     ];
 
+    // public function orders()
+    // {
+    //     return $this->hasMany(Orders::class);
+    // }
+
     public function isAdmin(): bool
     {
         return $this->role && $this->role->name === 'admin';

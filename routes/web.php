@@ -15,7 +15,6 @@ Route::view('dashboard/customers', 'dashboard.customers')
     ->middleware(['auth', 'verified', 'customers'])
     ->name('dashboard.customers');
 
-Route::views();
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
