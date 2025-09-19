@@ -16,8 +16,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RoleSeeder::class);
 
-        // User::factory(10)->create();
-
         $customerRole = Role::where('name', 'customer')->first();
         $adminRole = Role::where('name', 'admin')->first();
 
@@ -46,5 +44,11 @@ class DatabaseSeeder extends Seeder
             'zip_code' => '67890',
             'description_state' => 'Active',
         ]);
+
+        \App\Models\Category::factory(10)->create();
+        \App\Models\Products::factory(50)->create();
+        User::factory(20)->create();
+        \App\Models\Orders::factory(30)->create();
+        \App\Models\OrderItems::factory(100)->create();
     }
 }

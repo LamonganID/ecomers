@@ -42,7 +42,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         // Redirect based on user role
         if (Auth::user()->role && Auth::user()->role->name === 'customer') {
-            $this->redirectIntended(default: route('dashboard.customers', absolute: false), navigate: true);
+            $this->redirectIntended(default: route('/', absolute: false), navigate: true);
         } else {
             $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
         }

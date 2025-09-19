@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,7 +18,9 @@ class OrdersFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'user_id' => User::inRandomOrder()->first()->id ?? 1,
+            'total_amount' => fake()->randomFloat(2, 10, 10000),
+            'status' => fake()->randomElement(['pending', 'processing', 'completed', 'cancelled']),
         ];
     }
 }
