@@ -19,7 +19,8 @@ class ProductsFactory extends Factory
     {
         return [
             'name' => fake()->word(),
-            'price' => fake()->randomFloat(2, 1, 1000),
+            'kodeproducts' => 'KD' . str_pad(fake()->numberBetween(1, 9999), 4, '0', STR_PAD_LEFT),
+            'price' => fake()->randomFloat(2, 1, 100000),
             'description' => fake()->sentence(),
             'category_id' => Category::inRandomOrder()->first()->id ?? 1,
         ];

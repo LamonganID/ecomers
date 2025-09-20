@@ -15,4 +15,9 @@ class Category extends Model
     {
         return $this->hasMany(Products::class);
     }
+
+    public function gambars()
+    {
+        return $this->hasMany(gambar::class);
+    }
 }

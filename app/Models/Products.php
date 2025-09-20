@@ -9,7 +9,7 @@ class Products extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductsFactory> */
     use HasFactory;
-    protected $fillable = ['name', 'description', 'price', 'stock', 'category_id'];
+    protected $fillable = ['name', 'description', 'price', 'stock', 'category_id','kodeproducts'];
 
     public function category()
     {
@@ -19,5 +19,10 @@ class Products extends Model
     public function orderItems()
     {
         return $this->hasMany(OrderItems::class);
+    }
+
+    public function gambars()
+    {
+        return $this->hasMany(gambar::class, 'product_id');
     }
 }
