@@ -14,8 +14,13 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-        @vite('resources/css/app.css')     
-        @stack('head')   
+
+        <!-- AOS Animation Library -->
+        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+        @vite('resources/css/app.css')
+        @stack('head')
         <!-- Styles -->
 </head>
 <body class="bg-black text-[#F6F3F0] antialiased">
@@ -24,6 +29,15 @@
         <main class="min-h-screen">@yield('content')</main>
     {{-- </div> --}}
     <x-footer></x-footer>
+
+    <!-- Initialize AOS -->
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+    </script>
 </body>
 </html>
-

@@ -5,8 +5,11 @@
 
     <div class="container mx-auto px-4 py-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            @foreach($products as $product)
-            <article class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100">
+            @foreach($products as $index => $product)
+            <article class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+                     data-aos="fade-up"
+                     data-aos-delay="{{ $index * 100 }}"
+                     data-aos-duration="600">
                 <div class="relative overflow-hidden">
                     <img src="{{ $product->gambars->first()->gambar_url ?? '/images/placeholder.jpg' }}"
                          alt="{{ $product->name }}"
@@ -71,7 +74,7 @@
         </div>
 
         @if($products->isEmpty())
-        <div class="text-center py-16">
+        <div class="text-center py-16" data-aos="fade-up" data-aos-delay="200">
             <div class="bg-gray-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
                 <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M9 21h6m-6 0v-5m6 5v-5"></path>
