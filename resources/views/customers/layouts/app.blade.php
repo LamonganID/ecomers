@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>Laravel</title>
+        <title>Brand Name</title>
 
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,7 +21,18 @@
 
         @vite('resources/css/app.css')
         @stack('head')
+        @assets('css/style.css')
+        @assets('js/script.js')
         <!-- Styles -->
+        <style>
+            body{
+                scroll-behavior: smooth;
+            }
+            .product-list {
+                scroll-behavior: smooth;
+
+            }
+        </style>
 </head>
 <body class="bg-black text-[#F6F3F0] antialiased">
     <x-navbar></x-navbar>
@@ -30,7 +41,6 @@
     {{-- </div> --}}
     <x-footer></x-footer>
 
-    <!-- Initialize AOS -->
     <script>
         AOS.init({
             duration: 800,

@@ -3,10 +3,10 @@
 @section('content')
     <x-header></x-header>
 
-    <div class="container mx-auto px-4 py-8">
+    <div class="container mx-auto px-4 py-8" id="product-list">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             @foreach($products as $index => $product)
-            <article class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100"
+            <article class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-600"
                      data-aos="fade-up"
                      data-aos-delay="{{ $index * 100 }}"
                      data-aos-duration="600">
