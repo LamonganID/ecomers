@@ -48,6 +48,23 @@
             once: true,
             offset: 100
         });
+
+        // Smooth scroll untuk tombol Shop the Collection
+        document.addEventListener('DOMContentLoaded', function() {
+            const shopButton = document.querySelector('a[href="#product-list"]');
+            if (shopButton) {
+                shopButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productList = document.querySelector('#product-list');
+                    if (productList) {
+                        productList.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            }
+        });
     </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <section class="relative h-screen max-h-[820px] overflow-hidden border-b border-yellow-500">
-    <picture class="absolute inset-0">
-        <source srcset="/images/hero-large.avif" type="image/avif">
+    <picture class="absolute inset-0 pt-17">
+        <source srcset="../example/example.jpg" type="image/avif">
         <img src="/images/hero-large.jpg" alt="Hero" class="w-full h-full object-cover brightness-75">
     </picture>
 

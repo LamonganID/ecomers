@@ -14,6 +14,18 @@ Route::view('dashboard/customers', 'dashboard.customers')
     ->middleware(['auth', 'verified', 'customers'])
     ->name('dashboard.customers');
 
+Route::view('admin/categories','livewire.admin.page.categories')
+    ->middleware('auth', 'verified', 'admin')
+    ->name('categories');
+
+Route::view('admin/products', 'livewire.admin.page.products')
+    ->middleware(['auth', 'verified', 'admin'])
+    ->name('products');
+// use App\Livewire\Admin\Page\ProductsPage;
+
+// Route::middleware(['auth', 'verified', 'admin'])->group(function () {
+//     Route::get('livewire.admin.page.products', ProductsPage::class)->name('products');
+// });
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
