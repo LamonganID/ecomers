@@ -9,15 +9,11 @@ class Category extends Model
 {
     /** @use HasFactory<\Database\Factories\CategoryFactory> */
     use HasFactory;
-    protected $fillable = ['name', 'slug', 'description'];
+    protected $fillable = ['name', 'slug', 'description', 'path_gambar'];
 
     public function products()
     {
         return $this->hasMany(Products::class);
     }
 
-    public function gambars()
-    {
-        return $this->hasMany(gambar::class);
-    }
 }

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('kodeproducts');
             $table->decimal('price', 8, 2);
             $table->string('description');
+            $table->string('path_gambar');
             $table->foreignId('category_id')->constrained('categories');
             $table->timestamps();
         });

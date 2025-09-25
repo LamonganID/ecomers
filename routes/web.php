@@ -1,12 +1,18 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductsController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 use App\Livewire\Admin\Products\Index;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Shop routes
+Route::get('/shop', [ProductsController::class, 'index'])->name('shop');
+Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
+Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified', 'admin'])
@@ -15,7 +21,7 @@ Route::view('dashboard', 'dashboard')
 Route::view('dashboard/customers', 'dashboard.customers')
     ->middleware(['auth', 'verified', 'customers'])
     ->name('dashboard.customers');
- 
+
 Route::view('admin/categories','livewire.admin.page.categories')
     ->middleware('auth', 'verified', 'admin')
     ->name('categories');
@@ -26,7 +32,7 @@ Route::view('admin/categories','livewire.admin.page.categories')
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin/products')->group(function () {
-        Route::get('/', Index::class,)->name('admin.products');
+        Route::get('/', Index::class,)->name('admin.products',);
     });
 });
 

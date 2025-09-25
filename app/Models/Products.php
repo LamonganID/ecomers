@@ -9,11 +9,16 @@ class Products extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductsFactory> */
     use HasFactory;
-    protected $fillable = ['name', 'description', 'price', 'stock', 'category_id','kodeproducts'];
+    protected $fillable = ['name', 'description', 'price', 'stock', 'category_id', 'kodeproducts', 'path_gambar'];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function getAttributePathGambarAttribute()
+    {
+        return asset('storage/' . $this->path_gambar);
     }
 
     public function orderItems()
@@ -21,8 +26,70 @@ class Products extends Model
         return $this->hasMany(OrderItems::class);
     }
 
-    public function gambars()
+
+    public function varians()
     {
-        return $this->hasMany(gambar::class, 'product_id');
+        return $this->hasMany(Varian::class, 'product_id');
+    }
+
+    // Add status functionality
+    public function getStatusAttribute()
+    {
+        if ($this->stock <= 0) {
+            return 'Out of Stock';
+        } elseif ($this->stock <= 10) {
+            return 'Low Stock';
+        } else {
+            return 'In Stock';
+        }
+    }
+
+    public function getStatusColorAttribute()
+    {
+        if ($this->stock <= 0) {
+            return 'danger';
+        } elseif ($this->stock <= 10) {
+            return 'warning';
+        } else {
+            return 'success';
+        }
+    }
+
+    // Add date accessor (using created_at)
+    public function getDateAttribute()
+    {
+        return $this->created_at->format('M d, Y');
+    }
+
+    // Get total stock including variants
+    public function getTotalStockAttribute()
+    {
+        $variantStock = $this->varians->sum('stock');
+        return $this->stock + $variantStock;
+    }
+
+    // Get total stock with status
+    public function getTotalStockStatusAttribute()
+    {
+        $totalStock = $this->total_stock;
+        if ($totalStock <= 0) {
+            return 'Out of Stock';
+        } elseif ($totalStock <= 10) {
+            return 'Low Stock';
+        } else {
+            return 'In Stock';
+        }
+    }
+
+    public function getTotalStockStatusColorAttribute()
+    {
+        $totalStock = $this->total_stock;
+        if ($totalStock <= 0) {
+            return 'danger';
+        } elseif ($totalStock <= 10) {
+            return 'warning';
+        } else {
+            return 'success';
+        }
     }
 }

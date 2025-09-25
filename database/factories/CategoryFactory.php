@@ -18,6 +18,8 @@ class CategoryFactory extends Factory
     {
         return [
             'name' => fake()->unique()->word(),
+            'slug' => fake()->unique()->slug(),
+            'path_gambar' => 'https://via.placeholder.com/150',
         ];
     }
 }

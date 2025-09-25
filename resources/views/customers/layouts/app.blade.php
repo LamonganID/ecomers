@@ -24,15 +24,7 @@
         @assets('css/style.css')
         @assets('js/script.js')
         <!-- Styles -->
-        <style>
-            body{
-                scroll-behavior: smooth;
-            }
-            .product-list {
-                scroll-behavior: smooth;
 
-            }
-        </style>
 </head>
 <body class="bg-black text-[#F6F3F0] antialiased">
     <x-navbar></x-navbar>

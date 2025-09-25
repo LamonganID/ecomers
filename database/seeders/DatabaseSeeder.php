@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
             'role_id' => $customerRole->id,
             'password' => bcrypt('password'),
+            'avatar' => 'https://i.pravatar.cc/300',
             'phone' => '123-456-7890',
             'address' => '123 Main St',
             'city' => 'Anytown',
@@ -37,6 +38,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@gmail.com',
             'role_id' => $adminRole->id,
             'password' => bcrypt('password'),
+            'avatar' => 'https://i.pravatar.cc/300',
             'phone' => '987-654-3210',
             'address' => '456 Admin Rd',
             'city' => 'Admintown',
@@ -50,5 +52,6 @@ class DatabaseSeeder extends Seeder
         User::factory(20)->create();
         \App\Models\Orders::factory(30)->create();
         \App\Models\OrderItems::factory(100)->create();
+        \app\Models\Varian::factory(100)->create();
     }
 }

@@ -1,11 +1,4 @@
-<div>
     <!-- It is quality rather than quantity that matters. - Lucius Annaeus Seneca -->
-
-    {{-- @if (Auth::check() && auth()->user()-> role === 'customers')
-        <h1>Masuk</h1>
-    @else
-        Belum Masuk
-    @endif --}}
 
 <header class="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-[#D4AF37]/20">
   <div class="max-w-7xl mx-auto px-6">
@@ -13,7 +6,7 @@
       
       {{-- Navigasi kiri --}}
       <nav class="hidden md:flex space-x-8 text-sm font-medium">
-        <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
+        <a href="{{ route('home') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
         <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
         <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
         <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
@@ -22,7 +15,7 @@
 
       {{-- Logo di tengah --}}
       <div class="absolute left-1/2 transform -translate-x-1/2">
-        <a href="" class="font-playfair text-2xl font-bold text-[#D4AF37] tracking-wide">
+        <a href="{{ route('home') }}" class="font-playfair text-2xl font-bold text-[#D4AF37] tracking-wide">
           BrandName
         </a>
       </div>
@@ -34,11 +27,33 @@
           <input type="text" placeholder="Search"
             class="rounded-full px-4 py-1 bg-[#0B0B0B] text-[#F6F3F0] focus:ring-2 focus:ring-[#D4AF37] placeholder-gray-400 text-sm w-40 transition" />
         </div>
-        {{-- Login/Register --}}
-        <a href="{{ route('login') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] text-sm">Login</a>
-        <a href="{{ route('register') }}" class="bg-[#D4AF37] text-black px-3 py-1 rounded-full text-sm font-medium hover:bg-[#b8952c] transition">
-          Register
-        </a>
+        {{-- Login/Register atau User Icon --}}
+        @auth
+          <div class="relative group">
+            <button class="flex items-center text-[#F6F3F0] hover:text-[#D4AF37] transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              <span class="ml-2 text-sm">{{ Auth::user()->name }}</span>
+            </button>
+            {{-- Dropdown Menu --}}
+            <div class="absolute right-0 mt-2 w-48 bg-black/90 rounded-md shadow-lg py-1 invisible group-hover:visible">
+              <a href="#" class="block px-4 py-2 text-sm text-[#F6F3F0] hover:text-[#D4AF37]">My Profile</a>
+              <a href="#" class="block px-4 py-2 text-sm text-[#F6F3F0] hover:text-[#D4AF37]">My Orders</a>
+              <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full text-left px-4 py-2 text-sm text-[#F6F3F0] hover:text-[#D4AF37]">
+                  Logout
+                </button>
+              </form>
+            </div>
+          </div>
+        @else
+          <a href="{{ route('login') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] text-sm">Login</a>
+          <a href="{{ route('register') }}" class="bg-[#D4AF37] text-black px-3 py-1 rounded-full text-sm font-medium hover:bg-[#b8952c] transition">
+            Register
+          </a>
+        @endauth
         {{-- Cart --}}
         <button class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
@@ -76,4 +91,3 @@
 </header>
 
 
-</div>
