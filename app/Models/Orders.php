@@ -16,6 +16,11 @@ class Orders extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function payment()
+    {
+        return $this->hasOne(payment::class);
+    }
+
     public function orderItems()
     {
         return $this->hasMany(OrderItems::class);

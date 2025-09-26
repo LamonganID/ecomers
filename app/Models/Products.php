@@ -9,11 +9,21 @@ class Products extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductsFactory> */
     use HasFactory;
-    protected $fillable = ['name', 'description', 'price', 'stock', 'category_id', 'kodeproducts', 'path_gambar'];
+    protected $fillable = ['name','slug', 'description', 'price', 'stock', 'category_id', 'kodeproducts', 'path_gambar'];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function images()
+    {
+        return $this->hasMany(products_images::class, 'product_id');
+    }
+
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class);
     }
 
     public function getAttributePathGambarAttribute()

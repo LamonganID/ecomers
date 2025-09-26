@@ -17,12 +17,13 @@ class ProductsFactory extends Factory
      */
     public function definition(): array
     {
+        $name = fake()->word();
         return [
-            'name' => fake()->word(),
+            'name' => $name,
+            'slug' => \Illuminate\Support\Str::slug($name) . '-' . fake()->unique()->numberBetween(1, 9999),
             'kodeproducts' => 'KD' . str_pad(fake()->numberBetween(1, 9999), 4, '0', STR_PAD_LEFT),
             'price' => fake()->randomFloat(2, 1, 100000),
             'description' => fake()->sentence(),
-            'path_gambar' => 'https://via.placeholder.com/150',
             'category_id' => Category::inRandomOrder()->first()->id ?? 1,
         ];
     }
