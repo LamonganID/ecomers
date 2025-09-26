@@ -7,9 +7,13 @@
       {{-- Navigasi kiri --}}
       <nav class="hidden md:flex space-x-8 text-sm font-medium">
         <a href="{{ route('home') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
-        <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
-        <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
-        <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
+        <a href="{{ route('shop') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
+        @if (Route::currentRouteName() === 'home')
+        <a href="#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
+        @else
+        <a href="{{ route('home') }}#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
+        @endif
+        <a href="{{ route('about') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
         <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Contact</a>
       </nav>
 
@@ -81,10 +85,14 @@
   {{-- Mobile Menu --}}
   <div class="md:hidden bg-black/90 border-t border-[#D4AF37]/20" x-show="open" x-transition>
     <nav class="flex flex-col space-y-2 px-6 py-4 text-sm">
-      <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
-      <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
-      <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
-      <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
+      <a href="{{ route('home') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
+      <a href="{{ route('shop') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
+        @if (Request::routeIs('home'))
+        <a href="#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
+        @else
+        <a href="{{ route('home') }}#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
+        @endif
+        <a href="{{ route('about') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
       <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Contact</a>
     </nav>
   </div>
