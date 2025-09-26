@@ -8,9 +8,12 @@ use App\Livewire\Admin\Products\Index;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-
-// Shop routes
+Route::view('/about', 'customers.page.about')->name('about');
 Route::get('/shop', [ProductsController::class, 'index'])->name('shop');
+
+// Route::view('/about', 'customers.products.about')->name('about');
+
+
 Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
 Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 

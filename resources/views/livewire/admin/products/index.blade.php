@@ -24,7 +24,7 @@
         </div>
     @endif
 
-    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead class="bg-gray-50 dark:bg-gray-700">
@@ -232,7 +232,7 @@
                 </div>
                 
                 <div class="flex justify-end space-x-3">
-                    <button type="button" wire:click="$set('showModal', false)"
+                    <button type="button" wire:click="$set('showModal', true)"
                             class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500">
                         Cancel
                     </button>
