@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('size');
             $table->string('color');
-            $table->string('stock');
+            $table->integer('stock');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->timestamps();
         });

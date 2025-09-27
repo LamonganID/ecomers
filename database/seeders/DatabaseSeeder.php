@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Payment;
-use App\Models\Wishlist;
 use App\Models\Products_images;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -28,7 +27,6 @@ class DatabaseSeeder extends Seeder
         \App\Models\Varian::truncate();
         Products_images::truncate();
         Payment::truncate();
-        Wishlist::truncate();
         \Illuminate\Support\Facades\DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         $this->call(RoleSeeder::class);
@@ -81,7 +79,7 @@ class DatabaseSeeder extends Seeder
             'is_default' => true,
         ]);
 
-        \App\Models\Category::factory(10)->create();
+        \App\Models\Category::factory(4)->create();
         \App\Models\Address::factory(20)->create();
         \App\Models\Products::factory(50)->create();
         User::factory(20)->create();
@@ -90,6 +88,7 @@ class DatabaseSeeder extends Seeder
         \App\Models\Varian::factory(100)->create();
         Products_images::factory(100)->create();
         Payment::factory(50)->create();
-        Wishlist::factory(50)->create();
+        \App\Models\Carts::factory(20)->create();
+        \App\Models\CartItems::factory(100)->create();
     }
 }

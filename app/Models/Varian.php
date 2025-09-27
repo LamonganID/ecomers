@@ -15,8 +15,23 @@ class Varian extends Model
         'product_id'
     ];
 
+    public function cartitems(){
+        return $this->hasMany(CartItems::class, 'varians_id');
+    }
+
     public function product()
     {
         return $this->belongsTo(Products::class, 'product_id');
+    }
+
+    public function getStatusAttribute()
+    {
+        if ($this->stock <= 0) {
+            return 'Out of Stock';
+        } elseif ($this->stock <= 10) {
+            return 'Low Stock';
+        } else {
+            return 'In Stock';
+        }
     }
 }

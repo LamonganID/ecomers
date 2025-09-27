@@ -9,7 +9,7 @@ class Orders extends Model
 {
     /** @use HasFactory<\Database\Factories\OrdersFactory> */
     use HasFactory;
-    protected $fillable = ['user_id', 'status', 'total_amount', ''];
+    protected $fillable = ['user_id', 'status', 'total_amount', 'shipping_methode', 'shipping_cost'];
 
     public function user()
     {
@@ -18,7 +18,7 @@ class Orders extends Model
 
     public function payment()
     {
-        return $this->hasOne(payment::class);
+        return $this->hasOne(Payment::class);
     }
 
     public function orderItems()

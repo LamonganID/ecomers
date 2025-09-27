@@ -9,7 +9,7 @@ class Products extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductsFactory> */
     use HasFactory;
-    protected $fillable = ['name','slug', 'description', 'price', 'stock', 'category_id', 'kodeproducts', 'path_gambar'];
+    protected $fillable = ['name','slug', 'description', 'price','stock', 'category_id', 'kodeproducts', 'path_gambar'];
 
     public function category()
     {
@@ -19,11 +19,6 @@ class Products extends Model
     public function images()
     {
         return $this->hasMany(products_images::class, 'product_id');
-    }
-
-    public function wishlists()
-    {
-        return $this->hasMany(Wishlist::class);
     }
 
     public function getAttributePathGambarAttribute()
@@ -40,6 +35,11 @@ class Products extends Model
     public function varians()
     {
         return $this->hasMany(Varian::class, 'product_id');
+    }
+
+    public function cartItems()
+    {
+        return $this->hasMany(CartItems::class);
     }
 
     // Add status functionality

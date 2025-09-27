@@ -10,12 +10,12 @@ use App\Livewire\Admin\Products\Index;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'customers.page.about')->name('about');
 Route::get('/shop', [ProductsController::class, 'index'])->name('shop');
+Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
+Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 
 // Route::view('/about', 'customers.products.about')->name('about');
 
 
-Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
-Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified', 'admin'])

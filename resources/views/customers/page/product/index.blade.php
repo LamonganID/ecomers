@@ -1,14 +1,14 @@
 @extends('customers.layouts.app')
 @section('title', 'Shop - Our Products')
 @section('content')
-    <div class="container mx-auto px-4 py-8">
+    <div class="container mx-auto px-4 py-8 my-8">
         <!-- Page Header -->
-        <div class="text-center mb-12" data-aos="fade-up">
+        {{-- <div class="text-center mb-12" data-aos="fade-up">
             <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Our Products</h1>
             <p class="text-gray-300 text-lg max-w-2xl mx-auto">
                 Discover our curated collection of premium products, carefully selected for quality and style.
             </p>
-        </div>
+        </div> --}}
 
         <!-- Filters Section -->
         <div class="bg-gray-900 rounded-2xl p-6 mb-8" data-aos="fade-up" data-aos-delay="200">
@@ -99,9 +99,9 @@
                                 </a>
                             </h3>
 
-                            <p class="text-gray-300 text-sm mb-4 line-clamp-2 leading-relaxed">
+                            {{-- <p class="text-gray-300 text-sm mb-4 line-clamp-2 leading-relaxed">
                                 {{ $product->description }}
-                            </p>
+                            </p> --}}
 
                             <div class="flex items-center justify-between">
                                 <div class="flex flex-col">

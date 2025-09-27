@@ -3,11 +3,11 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Wishlist;
+
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Wishlist>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\CartItems>
  */
-class WishlistFactory extends Factory
+class CartItemsFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -18,8 +18,10 @@ class WishlistFactory extends Factory
     {
         return [
             //
-            'user_id' => \App\Models\User::inRandomOrder()->first()->id ?? 1,
+            'cart_id' => \App\Models\Carts::inRandomOrder()->first()->id ?? 1,
             'product_id' => \App\Models\Products::inRandomOrder()->first()->id ?? 1,
+            'varians_id' => \App\Models\Varian::inRandomOrder()->first()->id ?? 1,
+            'quantity' => fake()->numberBetween(1, 5),
         ];
     }
 }

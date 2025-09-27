@@ -38,11 +38,6 @@ class User extends Authenticatable
         return $this->role && $this->role->name === 'admin';
     }
 
-    public function wishlist()
-    {
-        return $this->hasMany(Wishlist::class);
-    }
-
     public function addresses()
     {
         return $this->hasMany(Address::class);
@@ -61,6 +56,10 @@ class User extends Authenticatable
     public function role()
     {
         return $this->belongsTo(Role::class);
+    }
+
+    public function carts(){
+        return $this->hasMany(Carts::class);
     }
 
     /**

@@ -17,14 +17,22 @@ class ProductsFactory extends Factory
      */
     public function definition(): array
     {
-        $name = fake()->word();
+        $category = Category::inRandomOrder()->first();
+        $productNames = [
+            'Kemeja' => ['Kemeja Formal', 'Kemeja Kasual', 'Kemeja Batik', 'Kemeja Polos'],
+            'Celana' => ['Celana Jeans', 'Celana Chinos', 'Celana Pendek', 'Celana Panjang'],
+            'Kaos' => ['Kaos Oblong', 'Kaos V-Neck', 'Kaos Polos', 'Kaos Bergambar'],
+            'Sepatu' => ['Sepatu Sneakers', 'Sepatu Boots', 'Sepatu Formal', 'Sepatu Sport'],
+        ];
+        $name = fake()->randomElement($productNames[$category->name] ?? ['Produk']);
         return [
             'name' => $name,
             'slug' => \Illuminate\Support\Str::slug($name) . '-' . fake()->unique()->numberBetween(1, 9999),
             'kodeproducts' => 'KD' . str_pad(fake()->numberBetween(1, 9999), 4, '0', STR_PAD_LEFT),
             'price' => fake()->randomFloat(2, 1, 100000),
+            'stock' => fake()->numberBetween(1, 999),
             'description' => fake()->sentence(),
-            'category_id' => Category::inRandomOrder()->first()->id ?? 1,
+            'category_id' => $category->id,
         ];
     }
 }
