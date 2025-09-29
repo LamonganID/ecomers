@@ -1,4 +1,3 @@
-@section('title', 'Products')
 
 <div class="space-y-6">
     <div class="flex justify-between items-center">
