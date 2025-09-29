@@ -2,16 +2,18 @@
 
 namespace App\Livewire\Admin\Products;
 
-use App\Models\Products;
 use Livewire\Component;
+use App\Models\Products;
 use Livewire\WithPagination;
+use Livewire\Attributes\Title;
 
+#[Title('Products Management')]
 class Index extends Component
 {
+
     use WithPagination;
-
     protected $paginationTheme = 'tailwind';
-
+    // protected $title = 'Products Management';
     public $showModal = false;
     public $editingProduct = [];
     public $editingId = null;
@@ -108,6 +110,8 @@ class Index extends Component
 
         return view('livewire.admin.products.index', [
             'products' => $products,
+            'categories' => \App\Models\Category::all(),
+            // 'title' => $this->title,
         ]);
     }
 }
