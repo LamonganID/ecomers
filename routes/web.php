@@ -33,10 +33,17 @@ Route::view('admin/categories','livewire.admin.page.categories')
 //     ->middleware(['auth', 'verified', 'admin'])
 //     ->name('admin.products');
 
+// Route::get('admin/orders', \App\Livewire\Admin\Page\Order\ManagementOrders::class)
+//     ->middleware(['auth', 'verified', 'admin'])
+//     ->name('orders.index');
+
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin/products')->group(function () {
-        Route::get('/', Index::class,)->name('admin.products',);
+        Route::get('/', Index::class)->name('admin.products.index');
+        Route::get('/create', \App\Livewire\Admin\Products\Create::class)->name('admin.products.create');
     });
+    //orders
+    Route::get('admin/orders', \App\Livewire\Admin\Page\Order\ManagementOrders::class)->name('orders.index');
 });
 
 Route::middleware(['auth'])->group(function () {
