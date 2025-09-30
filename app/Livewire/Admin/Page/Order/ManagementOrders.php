@@ -97,6 +97,7 @@ class ManagementOrders extends Component
             'shipped' => 'primary',
             'delivered' => 'success',
             'cancelled' => 'danger',
+            'completed' => 'success',
             default => 'secondary',
         };
     }

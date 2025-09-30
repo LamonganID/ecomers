@@ -20,7 +20,7 @@ class OrdersFactory extends Factory
         return [
             'user_id' => User::inRandomOrder()->first()->id ?? 1,
             'total_amount' => fake()->randomFloat(2, 10, 10000),
-            'shipping_methode' => fake()->randomElement(['standard', 'express', 'overnight']),
+            'shipping_method' => fake()->randomElement(['standard', 'express', 'overnight']),
             'shipping_cost' => fake()->randomFloat(2, 5, 100),
             'status' => fake()->randomElement(['pending', 'processing', 'completed', 'cancelled']),
         ];
