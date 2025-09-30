@@ -1,7 +1,7 @@
 <div class="space-y-6">
     {{-- Flash message --}}
     @if (session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-sm mb-4">
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-sm">
             {{ session('message') }}
         </div>
     @endif
@@ -20,25 +20,25 @@
 
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
-        <flux:input size="md" placeholder="🔍 Search by customer name or order ID..."
-            class="w-64" wire:model.live="search" />
+        <flux:input size="md" placeholder="Search by customer name or order ID..."
+            class="w-72" wire:model.live="search" />
 
         <select
             class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
             wire:model.live="statusFilter">
             <option value="">All Statuses</option>
-            <option value="pending">🕒 Pending</option>
-            <option value="processing">⚙️ Processing</option>
-            <option value="shipped">📦 Shipped</option>
-            <option value="delivered">✅ Delivered</option>
-            <option value="cancelled">❌ Cancelled</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
         </select>
     </div>
 
     {{-- Orders Table --}}
-    <div class="overflow-hidden rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
+    <div class="overflow-x-auto rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
         <flux:table>
-            <flux:table.head class="bg-gray-50 dark:bg-gray-800">
+            <flux:table.head class="bg-gray-100 dark:bg-gray-800">
                 <flux:table.row>
                     <flux:table.heading class="px-4 py-3">#</flux:table.heading>
                     <flux:table.heading class="px-4 py-3">Customer</flux:table.heading>
@@ -48,7 +48,7 @@
                         wire:click="sort('status')" class="px-4 py-3">Status</flux:table.heading>
                     <flux:table.heading sortable :sorted="$sortBy === 'total_amount'" :direction="$sortDirection"
                         wire:click="sort('total_amount')" class="px-4 py-3">Amount</flux:table.heading>
-                    <flux:table.heading class="px-4 py-3">Actions</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3 text-right">Actions</flux:table.heading>
                 </flux:table.row>
             </flux:table.head>
 
@@ -70,19 +70,18 @@
 
                         {{-- Date --}}
                         <flux:table.cell class="whitespace-nowrap text-gray-600 dark:text-gray-400">
-                            {{ $order->created_at->format('Y-m-d') }}
+                            {{ $order->created_at->format('d M Y') }}
                         </flux:table.cell>
 
                         {{-- Status --}}
                         <flux:table.cell>
-                            <flux:badge size="sm" :color="$this->getStatusColor($order->status)" inset="top bottom">
+                            <flux:badge size="sm" :color="$this->getStatusColor($order->status)">
                                 {{ ucfirst($order->status) }}
                             </flux:badge>
 
                             <flux:select class="mt-1 w-36"
                                 wire:change="updateStatus({{ $order->id }}, $event.target.value)">
                                 <flux:select.option value="pending" :selected="$order->status === 'pending'">Pending</flux:select.option>
-                                <flux:select.option value="completed" :selected="$order->status === 'completed'">Completed</flux:select.option>
                                 <flux:select.option value="processing" :selected="$order->status === 'processing'">Processing</flux:select.option>
                                 <flux:select.option value="shipped" :selected="$order->status === 'shipped'">Shipped</flux:select.option>
                                 <flux:select.option value="delivered" :selected="$order->status === 'delivered'">Delivered</flux:select.option>
@@ -96,16 +95,15 @@
                         </flux:table.cell>
 
                         {{-- Actions --}}
-                        <flux:table.cell>
-                            <div class="flex gap-2">
+                        <flux:table.cell class="text-right">
+                            <div class="flex justify-end gap-2">
                                 <flux:button variant="primary" color="sky" size="sm"
                                     wire:click="showDetails({{ $order->id }})" aria-label="View Order">
                                     <flux:icon name="eye" class="w-4 h-4" />
                                 </flux:button>
                                 <flux:button variant="danger" size="sm"
                                     wire:click="deleteOrder({{ $order->id }})"
-                                    wire:confirm="Are you sure you want to delete this order?"
-                                    aria-label="Delete Order">
+                                    wire:confirm="Are you sure you want to delete this order?">
                                     <flux:icon name="trash" class="w-4 h-4" />
                                 </flux:button>
                             </div>
@@ -126,7 +124,8 @@
     <div class="mt-4">
         {{ $orders->links() }}
     </div>
-        <!-- Order Details Modal -->
+
+    <!-- Order Details Modal -->
     <flux:modal wire:model="showModal" max-width="4xl">
         @if ($selectedOrder)
             <div class="space-y-6">
@@ -143,33 +142,24 @@
                 {{-- Customer & Payment Info --}}
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-                        <flux:heading size="md" class="mb-2">👤 Customer</flux:heading>
-                        <p class="text-gray-700 dark:text-gray-300">
-                            <strong>Name:</strong> {{ $selectedOrder->user->name ?? '-' }}
-                        </p>
-                        <p class="text-gray-700 dark:text-gray-300">
-                            <strong>Email:</strong> {{ $selectedOrder->user->email ?? '-' }}
-                        </p>
+                        <flux:heading size="md" class="mb-2"><flux:icon name="user" class="w-4 h-4 mr-2" /> Customer</flux:heading>
+                        <p class="text-gray-700 dark:text-gray-300"><strong>Name:</strong> {{ $selectedOrder->user->name ?? '-' }}</p>
+                        <p class="text-gray-700 dark:text-gray-300"><strong>Email:</strong> {{ $selectedOrder->user->email ?? '-' }}</p>
                     </div>
 
                     <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-                        <flux:heading size="md" class="mb-2">💳 Payment</flux:heading>
-                        <p class="text-gray-700 dark:text-gray-300">
-                            <strong>Status:</strong> {{ ucfirst($selectedOrder->payment->status ?? 'N/A') }}
-                        </p>
-                        <p class="text-gray-700 dark:text-gray-300">
-                            <strong>Amount:</strong> Rp.{{ number_format($selectedOrder->total_amount, 2) }}
-                        </p>
+                        <flux:heading size="md" class="mb-2"><flux:icon name="credit-card" class="w-4 h-4 mr-2" /> Payment</flux:heading>
+                        <p class="text-gray-700 dark:text-gray-300"><strong>Status:</strong> {{ ucfirst($selectedOrder->payment->status ?? 'N/A') }}</p>
+                        <p class="text-gray-700 dark:text-gray-300"><strong>Amount:</strong> Rp.{{ number_format($selectedOrder->total_amount, 2) }}</p>
                     </div>
                 </div>
 
                 {{-- Status Update --}}
                 <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-                    <flux:heading size="md" class="mb-2">📌 Update Status</flux:heading>
+                    <flux:heading size="md" class="mb-2"><flux:icon name="pencil" class="w-4 h-4 mr-2" /> Update Status</flux:heading>
                     <div class="flex items-center gap-3">
-                        <select id="status"
-                            class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500"
-                            wire:model="newStatus">
+                        <select wire:model="newStatus"
+                            class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500">
                             <option value="pending">Pending</option>
                             <option value="processing">Processing</option>
                             <option value="shipped">Shipped</option>
@@ -185,7 +175,7 @@
 
                 {{-- Order Items --}}
                 <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
-                    <flux:heading size="md" class="mb-3">🛒 Order Items</flux:heading>
+                    <flux:heading size="md" class="mb-3"><flux:icon name="shopping-cart" class="w-4 h-4 mr-2" /> Order Items</flux:heading>
                     <div class="overflow-x-auto">
                         <table class="w-full text-sm text-left border-collapse">
                             <thead class="bg-gray-100 dark:bg-gray-700">

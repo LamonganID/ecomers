@@ -1,247 +1,229 @@
-
 <div class="space-y-6">
-    <div class="flex justify-between items-center">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Products</h1>
-            <p class="text-gray-600 dark:text-gray-400">Manage your product inventory</p>
-        </div>
-        <div class="flex space-x-3">
-            <button wire:click="$set('showModal', true)"
-                    class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                </svg>
-                Add Product
-            </button>
-        </div>
-    </div>
-
-    <!-- Success Message -->
+    {{-- Flash message --}}
     @if (session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-            <span class="block sm:inline">{{ session('message') }}</span>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-md text-sm flex items-center gap-2">
+            <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
+            {{ session('message') }}
         </div>
     @endif
 
-    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                <thead class="bg-gray-50 dark:bg-gray-700">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            No
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Product
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Code
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Category
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Price
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Stock Status
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Total Stock
-                        </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Date
-                        </th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                            Actions
-                        </th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                    @forelse($products as $product)
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
-                                {{ $loop->iteration + $products->firstItem() - 1 }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="flex-shrink-0 h-12 w-12">
-                                        @if($product->path_gambar)
-                                            <img class="h-12 w-12 rounded-lg object-cover"
-                                                 src="{{ $product->path_gambar }}"
-                                                 alt="{{ $product->name }}">
-                                        @else
-                                            <div class="h-12 w-12 rounded-lg bg-gray-200 dark:bg-gray-600 flex items-center justify-center">
-                                                <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <rect width="7" height="7" x="3" y="3" rx="1" />
-                                                    <rect width="7" height="7" x="14" y="3" rx="1" />
-                                                    <rect width="7" height="7" x="14" y="14" rx="1" />
-                                                    <rect width="7" height="7" x="3" y="14" rx="1" />
-                                                </svg>
-                                            </div>
-                                        @endif
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="text-sm font-medium text-gray-900 dark:text-white">
-                                            {{ $product->name }}
-                                        </div>
-                                        @if($product->description)
-                                            <div class="text-sm text-gray-500 dark:text-gray-400 truncate max-w-xs">
-                                                {{ Str::limit($product->description, 50) }}
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm font-mono text-gray-900 dark:text-white">
-                                    {{ $product->kodeproducts }}
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                @if($product->category)
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
-                                        {{ $product->category->name }}
-                                    </span>
-                                @else
-                                    <span class="text-sm text-gray-500 dark:text-gray-400">No Category</span>
-                                @endif
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm font-medium text-gray-900 dark:text-white">
-                                    Rp {{ number_format($product->price, 0, ',', '.') }}
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                    @if($product->total_stock_status_color == 'success') bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300
-                                    @elseif($product->total_stock_status_color == 'warning') bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300
-                                    @else bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300
-                                    @endif">
-                                    {{ $product->total_stock_status }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900 dark:text-white">
-                                    {{ $product->total_stock }}
-                                </div>
-                                @if($product->varians->count() > 0)
-                                    <div class="text-xs text-gray-500 dark:text-gray-400">
-                                        +{{ $product->varians->sum('stock') }} variants
-                                    </div>
-                                @endif
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900 dark:text-white">
-                                    {{ $product->date }}
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                <div class="flex justify-end space-x-2">
-                                    <button wire:click="editProduct({{ $product->id }})"
-                                            class="inline-flex items-center px-3 py-1.5 border border-blue-300 rounded-md text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:bg-blue-900 dark:text-blue-300 dark:border-blue-700 dark:hover:bg-blue-800">
-                                        <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                                        </svg>
-                                        Edit
-                                    </button>
-                                    <button wire:click="deleteProduct({{ $product->id }})"
-                                            onclick="return confirm('Are you sure you want to delete this product?')"
-                                            class="inline-flex items-center px-3 py-1.5 border border-red-300 rounded-md text-xs font-medium text-red-700 bg-red-50 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 dark:bg-red-900 dark:text-red-300 dark:border-red-700 dark:hover:bg-red-800">
-                                        <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                        </svg>
-                                        Delete
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="9" class="px-6 py-12 text-center">
-                                <div class="flex flex-col items-center">
-                                    <svg class="h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <rect width="7" height="7" x="3" y="3" rx="1" />
-                                        <rect width="7" height="7" x="14" y="3" rx="1" />
-                                        <rect width="7" height="7" x="14" y="14" rx="1" />
-                                        <rect width="7" height="7" x="3" y="14" rx="1" />
-                                    </svg>
-                                    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">No products found</h3>
-                                    <p class="text-gray-500 dark:text-gray-400 mb-4">Get started by creating your first product.</p>
-                                    <button wire:click="$set('showModal', true)"
-                                            class="inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 focus:bg-blue-700 active:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-                                        </svg>
-                                        Add Product
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+    {{--  Header --}}
+    <div class="flex items-center justify-between">
+        <div>
+            <flux:heading size="2xl" class="font-bold text-gray-900 dark:text-white">
+                {{ __('Products') }}
+            </flux:heading>
+            <flux:subheading class="text-gray-500 dark:text-gray-400">
+                {{ __('Manage your product inventory efficiently') }}
+            </flux:subheading>
         </div>
-
-        @if($products->hasPages())
-            <div class="px-6 py-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
-                {{ $products->links() }}
-            </div>
-        @endif
+        <flux:button variant="primary" color="sky" size="sm" wire:click="$set('showModal', true)" class="shadow-sm">
+            <flux:icon name="plus" class="w-4 h-4 mr-2" />
+            Add Product
+        </flux:button>
     </div>
-</div>
 
-<!-- Add/Edit Product Modal -->
-@if($showModal)
-<div class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50" id="product-modal">
-    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white dark:bg-gray-800">
-        <div class="mt-3">
-            <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-4">
-                {{ $editingProduct ? 'Edit Product' : 'Add New Product' }}
-            </h3>
-            
-            <form wire:submit.prevent="{{ $editingProduct ? 'updateProduct' : 'addProduct' }}">
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
-                    <input type="text" wire:model="editingProduct.name" 
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                </div>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Description</label>
-                    <textarea wire:model="editingProduct.description" rows="3"
-                              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
-                </div>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Price</label>
-                    <input type="number" wire:model="editingProduct.price" step="0.01"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                </div>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Category</label>
-                    <select wire:model="editingProduct.category_id"
-                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                        <option value="">Select Category</option>
-                        @foreach(\App\Models\Category::all() as $category)
-                            <option value="{{ $category->id }}">{{ $category->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                
-                <div class="flex justify-end space-x-3">
-                    <button type="button" wire:click="$set('showModal', true)"
-                            class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500">
+    {{-- Filters --}}
+    <div class="flex flex-wrap gap-4 items-center">
+        <flux:input size="md" placeholder="🔍 Search product name or code..."
+            class="w-64" wire:model.live="search" />
+
+        <select
+            class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
+            wire:model.live="categoryFilter">
+            <option value="">All Categories</option>
+            @foreach($categories as $category)
+                <option value="{{ $category->id }}">{{ $category->name }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    {{-- Products Table --}}
+    <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
+        <flux:table>
+            <flux:table.head class="bg-gray-100 dark:bg-gray-800">
+                <flux:table.row>
+                    <flux:table.heading class="px-4 py-3">#</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3">Product</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3">Code</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'category_id'" :direction="$sortDirection"
+                        wire:click="sort('category_id')" class="px-4 py-3">Category</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'price'" :direction="$sortDirection"
+                        wire:click="sort('price')" class="px-4 py-3">Price</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3">Stock</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'total_stock'" :direction="$sortDirection"
+                        wire:click="sort('total_stock')" class="px-4 py-3">Total</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'created_at'" :direction="$sortDirection"
+                        wire:click="sort('created_at')" class="px-4 py-3">Date</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3 text-right">Actions</flux:table.heading>
+                </flux:table.row>
+            </flux:table.head>
+
+            <flux:table.body>
+                @forelse ($products as $product)
+                    <flux:table.row :key="$product->id"
+                        class="hover:bg-gray-50 dark:hover:bg-gray-800 transition duration-200">
+                        
+                        {{-- Number --}}
+                        <flux:table.cell>
+                            {{ ($products->currentPage() - 1) * $products->perPage() + $loop->iteration }}
+                        </flux:table.cell>
+
+                        {{-- Product --}}
+                        <flux:table.cell class="flex items-center gap-3">
+                            <flux:avatar size="sm" src="{{ $product->path_gambar }}" />
+                            <div>
+                                <span class="font-medium text-gray-900 dark:text-gray-200">
+                                    {{ $product->name }}
+                                </span>
+                                @if($product->description)
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        {{ Str::limit($product->description, 40) }}
+                                    </p>
+                                @endif
+                            </div>
+                        </flux:table.cell>
+
+                        {{-- Code --}}
+                        <flux:table.cell class="text-sm text-gray-600 dark:text-gray-400">
+                            {{ $product->kodeproducts }}
+                        </flux:table.cell>
+
+                        {{-- Category --}}
+                        <flux:table.cell>
+                            @if($product->category)
+                                <flux:badge size="sm" color="primary">
+                                    {{ $product->category->name }}
+                                </flux:badge>
+                            @else
+                                <span class="text-sm text-gray-500 dark:text-gray-400">No Category</span>
+                            @endif
+                        </flux:table.cell>
+
+                        {{-- Price --}}
+                        <flux:table.cell variant="strong" class="text-gray-900 dark:text-gray-100">
+                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                        </flux:table.cell>
+
+                        {{-- Stock Status --}}
+                        <flux:table.cell>
+                            <flux:badge size="sm" :color="$product->total_stock_status_color">
+                                {{ $product->total_stock_status }}
+                            </flux:badge>
+                        </flux:table.cell>
+
+                        {{-- Total Stock --}}
+                        <flux:table.cell>
+                            <div class="text-sm text-gray-900 dark:text-gray-200">
+                                {{ $product->total_stock }}
+                            </div>
+                            @if($product->varians->count() > 0)
+                                <div class="text-xs text-gray-500 dark:text-gray-400">
+                                    +{{ $product->varians->sum('stock') }} variants
+                                </div>
+                            @endif
+                        </flux:table.cell>
+
+                        {{-- Date --}}
+                        <flux:table.cell class="text-sm text-gray-600 dark:text-gray-400">
+                            {{ $product->created_at->format('Y-m-d') }}
+                        </flux:table.cell>
+
+                        {{-- Actions --}}
+                        <flux:table.cell>
+                            <div class="flex justify-end gap-2">
+                                <flux:button variant="primary" color="sky" size="sm"
+                                    wire:click="editProduct({{ $product->id }})" aria-label="Edit">
+                                    <flux:icon name="pencil" class="w-4 h-4" />
+                                </flux:button>
+                                <flux:button variant="danger" size="sm"
+                                    wire:click="deleteProduct({{ $product->id }})"
+                                    wire:confirm="Are you sure you want to delete this product?"
+                                    aria-label="Delete">
+                                    <flux:icon name="trash" class="w-4 h-4" />
+                                </flux:button>
+                            </div>
+                        </flux:table.cell>
+                    </flux:table.row>
+                @empty
+                    <flux:table.row>
+                        <flux:table.cell colspan="9" class="text-center py-8">
+                            <div class="flex flex-col items-center gap-3">
+                                <flux:icon name="package" class="h-12 w-12 text-gray-400" />
+                                <flux:heading size="lg" class="text-gray-900 dark:text-white">
+                                    No products found
+                                </flux:heading>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    Get started by creating your first product.
+                                </p>
+                                <flux:button variant="primary" wire:click="$set('showModal', true)">
+                                    <flux:icon name="plus" class="w-4 h-4 mr-2" />
+                                    Add Product
+                                </flux:button>
+                            </div>
+                        </flux:table.cell>
+                    </flux:table.row>
+                @endforelse
+            </flux:table.body>
+        </flux:table>
+    </div>
+
+    {{-- Pagination --}}
+    <div class="mt-4">
+        {{ $products->links() }}
+    </div>
+
+    {{-- Modal --}}
+    <flux:modal wire:model="showModal" max-width="2xl">
+        <div class="space-y-6">
+            {{-- Header --}}
+            <div class="flex items-center justify-between border-b pb-3">
+                <flux:heading size="xl" class="text-gray-900 dark:text-white">
+                    {{ $editingId ? 'Edit Product' : 'Add New Product' }}
+                </flux:heading>
+            </div>
+
+            <form wire:submit.prevent="{{ $editingId ? 'updateProduct' : 'addProduct' }}">
+                <flux:fieldset class="space-y-4">
+                    <flux:field>
+                        <flux:label for="name">Product Name</flux:label>
+                        <flux:input id="name" wire:model="editingProduct.name" placeholder="Enter product name" />
+                    </flux:field>
+
+                    <flux:field>
+                        <flux:label for="description">Description</flux:label>
+                        <flux:textarea id="description" wire:model="editingProduct.description" rows="3"
+                            placeholder="Enter product description" />
+                    </flux:field>
+
+                    <flux:field>
+                        <flux:label for="price">Price</flux:label>
+                        <flux:input id="price" type="number" wire:model="editingProduct.price" step="0.01"
+                            placeholder="0.00" />
+                    </flux:field>
+
+                    <flux:field>
+                        <flux:label for="category">Category</flux:label>
+                        <flux:select id="category" wire:model="editingProduct.category_id">
+                            <flux:select.option value="">Select a category</flux:select.option>
+                            @foreach($categories as $category)
+                                <flux:select.option value="{{ $category->id }}">{{ $category->name }}</flux:select.option>
+                            @endforeach
+                        </flux:select>
+                    </flux:field>
+                </flux:fieldset>
+
+                {{-- Footer --}}
+                <div class="flex justify-end gap-3 pt-4 border-t">
+                    <button type="button" wire:click="$set('showModal', false)"
+                        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
                         Cancel
                     </button>
-                    <button type="submit"
-                            class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        {{ $editingProduct ? 'Update' : 'Create' }}
-                    </button>
+                    <flux:button variant="primary" type="submit">
+                        {{ $editingId ? 'Update Product' : 'Create Product' }}
+                    </flux:button>
                 </div>
             </form>
         </div>
-    </div>
+    </flux:modal>
 </div>
-@endif
