@@ -61,7 +61,7 @@
                   ($icon ? $iconSpacing[$size] ?? $iconSpacing['md'] : '')
     ]) }}>
         @if($icon)
-            <x-flux.icon.{{ $icon }} class="{{ $iconSizeClasses[$size] ?? $iconSizeClasses['md'] }}" />
+            <flux:icon.{{ $icon }} class="{{ $iconSizeClasses[$size] ?? $iconSizeClasses['md'] }}" />
         @endif
         {{ $slot }}
     </a>
@@ -75,7 +75,7 @@
                   ($icon ? $iconSpacing[$size] ?? $iconSpacing['md'] : '')
     ]) }}>
         @if($icon)
-            <x-flux.icon.{{ $icon }} class="{{ $iconSizeClasses[$size] ?? $iconSizeClasses['md'] }}" />
+            <flux:icon.{{ $icon }} class="{{ $iconSizeClasses[$size] ?? $iconSizeClasses['md'] }}" />
         @endif
         {{ $slot }}
     </button>

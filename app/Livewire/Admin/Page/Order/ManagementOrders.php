@@ -12,6 +12,7 @@ class ManagementOrders extends Component
 {
     use WithPagination;
 
+    public $showModal = false;
     public $search = '';
     public $statusFilter = '';
     public $selectedOrder = null;
@@ -38,14 +39,28 @@ class ManagementOrders extends Component
         }
     }
 
-    public function showDetails($orderId)
+    public function showDetails($id)
     {
-        $this->selectedOrder = Orders::with(['user', 'orderItems.product.varians', 'payment'])->find($orderId);
+        $this->selectedOrder = Orders::with(['user', 'orderItems.product', 'payment'])->find($id);
+        $this->showModal = true;
     }
 
     public function closeDetails()
     {
+        $this->showModal = false;
         $this->selectedOrder = null;
+    }
+
+    public function getStatusColor($status)
+    {
+        return match ($status) {
+            'pending' => 'warning',
+            'processing' => 'info',
+            'shipped' => 'primary',
+            'delivered' => 'success',
+            'cancelled' => 'danger',
+            default => 'secondary',
+        };
     }
 
     public function render()
