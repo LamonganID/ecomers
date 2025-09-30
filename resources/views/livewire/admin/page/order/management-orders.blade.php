@@ -82,6 +82,7 @@
                             <flux:select class="mt-1 w-36"
                                 wire:change="updateStatus({{ $order->id }}, $event.target.value)">
                                 <flux:select.option value="pending" :selected="$order->status === 'pending'">Pending</flux:select.option>
+                                <flux:select.option value="completed" :selected="$order->status === 'completed'">Completed</flux:select.option>
                                 <flux:select.option value="processing" :selected="$order->status === 'processing'">Processing</flux:select.option>
                                 <flux:select.option value="shipped" :selected="$order->status === 'shipped'">Shipped</flux:select.option>
                                 <flux:select.option value="delivered" :selected="$order->status === 'delivered'">Delivered</flux:select.option>
