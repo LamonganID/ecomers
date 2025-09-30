@@ -17,6 +17,10 @@ class Index extends Component
     public $showModal = false;
     public $editingProduct = [];
     public $editingId = null;
+    public $search = '';
+    public $categoryFilter = '';
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
 
     protected $listeners = ['refreshProducts' => '$refresh'];
 
@@ -102,10 +106,28 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function sort($column)
+    {
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
+        $this->resetPage();
+    }
+
     public function render()
     {
         $products = Products::with(['category', 'varians'])
-            ->orderBy('created_at', 'desc')
+            ->when($this->search, function ($query) {
+                $query->where('name', 'like', '%' . $this->search . '%')
+                      ->orWhere('kodeproducts', 'like', '%' . $this->search . '%');
+            })
+            ->when($this->categoryFilter, function ($query) {
+                $query->where('category_id', $this->categoryFilter);
+            })
+            ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(10);
 
         return view('livewire.admin.products.index', [
