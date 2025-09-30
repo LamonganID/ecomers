@@ -1,153 +1,230 @@
-<flux:container>
-    <div class="mb-6">
-        <flux:heading size="lg">Order Management</flux:heading>
-    </div>
-
-    <div class="mb-4 flex flex-col sm:flex-row gap-4">
-        <div class="flex-1">
-            <flux:input wire:model.live="search" placeholder="Search by customer name or order ID..." />
-        </div>
-        <div class="w-full sm:w-48">
-            <flux:select wire:model.live="statusFilter" placeholder="All Statuses">
-                <flux:option value="">All Statuses</flux:option>
-                <flux:option value="pending">Pending</flux:option>
-                <flux:option value="processing">Processing</flux:option>
-                <flux:option value="shipped">Shipped</flux:option>
-                <flux:option value="delivered">Delivered</flux:option>
-                <flux:option value="cancelled">Cancelled</flux:option>
-            </flux:select>
-        </div>
-    </div>
-
-    <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-lg shadow">
-        <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-            <thead class="bg-gray-50 dark:bg-gray-700">
-                <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">ID</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Customer</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Total</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Date</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Actions</th>
-                </tr>
-            </thead>
-            <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                @foreach($orders as $order)
-                <tr>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">#{{ $order->id }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{{ $order->user->name }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <flux:badge :color="$this->getStatusColor($order->status)">
-                            {{ ucfirst($order->status) }}
-                        </flux:badge>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">${{ number_format($order->total_amount, 2) }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ $order->created_at->format('M d, Y') }}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <div class="flex items-center space-x-2">
-                            <flux:button wire:click="showDetails({{ $order->id }})" variant="ghost" size="sm">
-                                View
-                            </flux:button>
-                            <select wire:change="updateStatus({{ $order->id }}, $event.target.value)"
-                                    class="text-xs rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
-                                <option value="pending" {{ $order->status == 'pending' ? 'selected' : '' }}>Pending</option>
-                                <option value="processing" {{ $order->status == 'processing' ? 'selected' : '' }}>Processing</option>
-                                <option value="shipped" {{ $order->status == 'shipped' ? 'selected' : '' }}>Shipped</option>
-                                <option value="delivered" {{ $order->status == 'delivered' ? 'selected' : '' }}>Delivered</option>
-                                <option value="cancelled" {{ $order->status == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-                            </select>
-                        </div>
-                    </td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-
-    <div class="mt-4">
-        {{ $orders->links() }}
-    </div>
-
-    <!-- Order Details Modal -->
-    <div x-show="showModal" x-cloak
-         class="fixed inset-0 z-50 overflow-y-auto"
-         aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-            <div x-show="showModal" x-transition:enter="ease-out duration-300"
-                 x-transition:enter-start="opacity-0"
-                 x-transition:enter-end="opacity-100"
-                 x-transition:leave="ease-in duration-200"
-                 x-transition:leave-start="opacity-100"
-                 x-transition:leave-end="opacity-0"
-                 class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
-
-            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-            <div x-show="showModal" x-transition:enter="ease-out duration-300"
-                 x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                 x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-                 x-transition:leave="ease-in duration-200"
-                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                 class="inline-block align-bottom bg-white dark:bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
-                <div class="bg-white dark:bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-                    <div class="sm:flex sm:items-start">
-                        <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
-                            <h3 class="text-lg leading-6 font-medium text-gray-900 dark:text-white" id="modal-title">
-                                Order Details #{{ $selectedOrder?->id ?? '' }}
-                            </h3>
-                            <div class="mt-4 space-y-4">
-                                @if($selectedOrder)
-                                <div>
-                                    <h4 class="font-semibold text-gray-900 dark:text-white">Customer Information</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Name: {{ $selectedOrder->user->name }}</p>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Email: {{ $selectedOrder->user->email }}</p>
-                                </div>
-
-                                <div>
-                                    <h4 class="font-semibold text-gray-900 dark:text-white">Order Information</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Status: <flux:badge :color="$this->getStatusColor($selectedOrder->status)">{{ ucfirst($selectedOrder->status) }}</flux:badge></p>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Total: ${{ number_format($selectedOrder->total_amount, 2) }}</p>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Shipping: {{ $selectedOrder->shipping_method }} (${{ number_format($selectedOrder->shipping_cost, 2) }})</p>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Date: {{ $selectedOrder->created_at->format('M d, Y H:i') }}</p>
-                                </div>
-
-                                <div>
-                                    <h4 class="font-semibold text-gray-900 dark:text-white">Items</h4>
-                                    <div class="space-y-2">
-                                        @foreach($selectedOrder->orderItems as $item)
-                                        <div class="flex justify-between text-sm">
-                                            <span>{{ $item->product->name }} (x{{ $item->quantity }})</span>
-                                            <span>${{ number_format($item->price * $item->quantity, 2) }}</span>
-                                        </div>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                @if($selectedOrder->payment)
-                                <div>
-                                    <h4 class="font-semibold text-gray-900 dark:text-white">Payment</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Method: {{ $selectedOrder->payment->payment_method }}</p>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400">Status: {{ $selectedOrder->payment->status }}</p>
-                                </div>
-                                @endif
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-gray-50 dark:bg-gray-700 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
-                    <flux:button wire:click="closeDetails" variant="primary" size="sm">
-                        Close
-                    </flux:button>
-                </div>
-            </div>
-        </div>
-    </div>
-
+<div class="space-y-6">
+    {{-- Flash message --}}
     @if (session()->has('message'))
-        <div class="mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-sm mb-4">
             {{ session('message') }}
         </div>
     @endif
-</flux:container>
+
+    {{-- Header --}}
+    <div class="flex items-center justify-between">
+        <div>
+            <flux:heading size="2xl" class="font-bold text-gray-800 dark:text-gray-100">
+                {{ __('Orders') }}
+            </flux:heading>
+            <flux:subheading class="text-gray-500 dark:text-gray-400">
+                {{ __('Manage customer orders and statuses') }}
+            </flux:subheading>
+        </div>
+    </div>
+
+    {{-- Filters --}}
+    <div class="flex flex-wrap gap-4 items-center">
+        <flux:input size="md" placeholder="🔍 Search by customer name or order ID..."
+            class="w-64" wire:model.live="search" />
+
+        <select
+            class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            wire:model.live="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="pending">🕒 Pending</option>
+            <option value="processing">⚙️ Processing</option>
+            <option value="shipped">📦 Shipped</option>
+            <option value="delivered">✅ Delivered</option>
+            <option value="cancelled">❌ Cancelled</option>
+        </select>
+    </div>
+
+    {{-- Orders Table --}}
+    <div class="overflow-hidden rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
+        <flux:table>
+            <flux:table.head class="bg-gray-50 dark:bg-gray-800">
+                <flux:table.row>
+                    <flux:table.heading class="px-4 py-3">#</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3">Customer</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'created_at'" :direction="$sortDirection"
+                        wire:click="sort('created_at')" class="px-4 py-3">Date</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'status'" :direction="$sortDirection"
+                        wire:click="sort('status')" class="px-4 py-3">Status</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'total_amount'" :direction="$sortDirection"
+                        wire:click="sort('total_amount')" class="px-4 py-3">Amount</flux:table.heading>
+                    <flux:table.heading class="px-4 py-3">Actions</flux:table.heading>
+                </flux:table.row>
+            </flux:table.head>
+
+            <flux:table.body>
+                @forelse ($orders as $order)
+                    <flux:table.row :key="$order->id" class="hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                        {{-- Number --}}
+                        <flux:table.cell>
+                            {{ ($orders->currentPage() - 1) * $orders->perPage() + $loop->iteration }}
+                        </flux:table.cell>
+
+                        {{-- Customer --}}
+                        <flux:table.cell class="flex items-center gap-3">
+                            <flux:avatar size="xs" src="{{ $order->user->avatar ?? '' }}" />
+                            <span class="font-medium text-gray-800 dark:text-gray-200">
+                                {{ $order->user->name ?? '-' }}
+                            </span>
+                        </flux:table.cell>
+
+                        {{-- Date --}}
+                        <flux:table.cell class="whitespace-nowrap text-gray-600 dark:text-gray-400">
+                            {{ $order->created_at->format('Y-m-d') }}
+                        </flux:table.cell>
+
+                        {{-- Status --}}
+                        <flux:table.cell>
+                            <flux:badge size="sm" :color="$this->getStatusColor($order->status)" inset="top bottom">
+                                {{ ucfirst($order->status) }}
+                            </flux:badge>
+
+                            <flux:select class="mt-1 w-36"
+                                wire:change="updateStatus({{ $order->id }}, $event.target.value)">
+                                <flux:select.option value="pending" :selected="$order->status === 'pending'">Pending</flux:select.option>
+                                <flux:select.option value="processing" :selected="$order->status === 'processing'">Processing</flux:select.option>
+                                <flux:select.option value="shipped" :selected="$order->status === 'shipped'">Shipped</flux:select.option>
+                                <flux:select.option value="delivered" :selected="$order->status === 'delivered'">Delivered</flux:select.option>
+                                <flux:select.option value="cancelled" :selected="$order->status === 'cancelled'">Cancelled</flux:select.option>
+                            </flux:select>
+                        </flux:table.cell>
+
+                        {{-- Amount --}}
+                        <flux:table.cell variant="strong" class="text-gray-800 dark:text-gray-100">
+                            Rp.{{ number_format($order->total_amount, 2) }}
+                        </flux:table.cell>
+
+                        {{-- Actions --}}
+                        <flux:table.cell>
+                            <div class="flex gap-2">
+                                <flux:button variant="primary" color="sky" size="sm"
+                                    wire:click="showDetails({{ $order->id }})" aria-label="View Order">
+                                    <flux:icon name="eye" class="w-4 h-4" />
+                                </flux:button>
+                                <flux:button variant="danger" size="sm"
+                                    wire:click="deleteOrder({{ $order->id }})"
+                                    wire:confirm="Are you sure you want to delete this order?"
+                                    aria-label="Delete Order">
+                                    <flux:icon name="trash" class="w-4 h-4" />
+                                </flux:button>
+                            </div>
+                        </flux:table.cell>
+                    </flux:table.row>
+                @empty
+                    <flux:table.row>
+                        <flux:table.cell colspan="6" class="text-center text-gray-500 py-6">
+                            No orders found.
+                        </flux:table.cell>
+                    </flux:table.row>
+                @endforelse
+            </flux:table.body>
+        </flux:table>
+    </div>
+
+    {{-- Pagination --}}
+    <div class="mt-4">
+        {{ $orders->links() }}
+    </div>
+        <!-- Order Details Modal -->
+    <flux:modal wire:model="showModal" max-width="4xl">
+        @if ($selectedOrder)
+            <div class="space-y-6">
+                {{-- Header --}}
+                <div class="flex items-center justify-between border-b pb-3">
+                    <flux:heading size="xl" class="text-gray-800 dark:text-gray-100">
+                        Order #{{ $selectedOrder->id }}
+                    </flux:heading>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">
+                        {{ $selectedOrder->created_at->format('d M Y H:i') }}
+                    </span>
+                </div>
+
+                {{-- Customer & Payment Info --}}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
+                        <flux:heading size="md" class="mb-2">👤 Customer</flux:heading>
+                        <p class="text-gray-700 dark:text-gray-300">
+                            <strong>Name:</strong> {{ $selectedOrder->user->name ?? '-' }}
+                        </p>
+                        <p class="text-gray-700 dark:text-gray-300">
+                            <strong>Email:</strong> {{ $selectedOrder->user->email ?? '-' }}
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
+                        <flux:heading size="md" class="mb-2">💳 Payment</flux:heading>
+                        <p class="text-gray-700 dark:text-gray-300">
+                            <strong>Status:</strong> {{ ucfirst($selectedOrder->payment->status ?? 'N/A') }}
+                        </p>
+                        <p class="text-gray-700 dark:text-gray-300">
+                            <strong>Amount:</strong> Rp.{{ number_format($selectedOrder->total_amount, 2) }}
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Status Update --}}
+                <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
+                    <flux:heading size="md" class="mb-2">📌 Update Status</flux:heading>
+                    <div class="flex items-center gap-3">
+                        <select id="status"
+                            class="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-900 focus:ring-2 focus:ring-blue-500"
+                            wire:model="newStatus">
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <flux:button variant="primary"
+                            wire:click="updateStatus({{ $selectedOrder->id }}, '{{ $newStatus }}')">
+                            Update
+                        </flux:button>
+                    </div>
+                </div>
+
+                {{-- Order Items --}}
+                <div class="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm">
+                    <flux:heading size="md" class="mb-3">🛒 Order Items</flux:heading>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left border-collapse">
+                            <thead class="bg-gray-100 dark:bg-gray-700">
+                                <tr>
+                                    <th class="px-4 py-2">Product</th>
+                                    <th class="px-4 py-2">Quantity</th>
+                                    <th class="px-4 py-2">Price</th>
+                                    <th class="px-4 py-2">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($selectedOrder->orderItems as $item)
+                                    <tr class="border-b dark:border-gray-600">
+                                        <td class="px-4 py-2">{{ $item->product->name ?? 'Unknown Product' }}</td>
+                                        <td class="px-4 py-2">{{ $item->quantity }}</td>
+                                        <td class="px-4 py-2">Rp.{{ number_format($item->price, 2) }}</td>
+                                        <td class="px-4 py-2">Rp.{{ number_format($item->price * $item->quantity, 2) }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                            <tfoot class="bg-gray-100 dark:bg-gray-700">
+                                <tr>
+                                    <td colspan="3" class="px-4 py-2 text-right font-bold">Total:</td>
+                                    <td class="px-4 py-2 font-bold">
+                                        Rp.{{ number_format($selectedOrder->total_amount, 2) }}
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                {{-- Footer --}}
+                <div class="flex justify-end gap-3 pt-4 border-t">
+                    <button wire:click="closeDetails"
+                        class="px-4 py-2 bg-gray-300 dark:bg-gray-700 rounded-lg hover:bg-gray-400 dark:hover:bg-gray-600 transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        @endif
+    </flux:modal>
+</div>
