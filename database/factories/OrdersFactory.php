@@ -22,7 +22,7 @@ class OrdersFactory extends Factory
             'total_amount' => fake()->randomFloat(2, 10, 10000),
             'shipping_method' => fake()->randomElement(['standard', 'express', 'overnight']),
             'shipping_cost' => fake()->randomFloat(2, 5, 100),
-            'status' => fake()->randomElement(['pending', 'processing', 'completed', 'cancelled']),
+            'status' => fake()->randomElement(['pending', 'processing', 'completed', 'cancelled', 'delivered', 'shipped','delivered']),
         ];
     }
 }
