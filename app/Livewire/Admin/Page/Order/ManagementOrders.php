@@ -16,6 +16,10 @@ class ManagementOrders extends Component
     public $search = '';
     public $statusFilter = '';
     public $selectedOrder = null;
+    public $newStatus = '';
+
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
 
     public function updatingSearch()
     {
@@ -24,6 +28,17 @@ class ManagementOrders extends Component
 
     public function updatingStatusFilter()
     {
+        $this->resetPage();
+    }
+
+    public function sort($column)
+    {
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
         $this->resetPage();
     }
 
@@ -42,13 +57,36 @@ class ManagementOrders extends Component
     public function showDetails($id)
     {
         $this->selectedOrder = Orders::with(['user', 'orderItems.product', 'payment'])->find($id);
+        $this->newStatus = $this->selectedOrder->status;
         $this->showModal = true;
     }
+
 
     public function closeDetails()
     {
         $this->showModal = false;
         $this->selectedOrder = null;
+    }
+
+    public function deleteOrder($id)
+    {
+        $order = Orders::find($id);
+        if ($order) {
+            $order->delete();
+            session()->flash('message', 'Order deleted successfully.');
+            if ($this->selectedOrder && $this->selectedOrder->id == $id) {
+                $this->closeDetails();
+            }
+        }
+    }
+
+    public function updatedNewStatus($value)
+    {
+        if ($this->selectedOrder) {
+            $this->updateStatus($this->selectedOrder->id, $value);
+            $this->selectedOrder->status = $value;
+            $this->selectedOrder->refresh();
+        }
     }
 
     public function getStatusColor($status)
@@ -77,7 +115,7 @@ class ManagementOrders extends Component
             $query->where('status', $this->statusFilter);
         }
 
-        $orders = $query->latest()->paginate(10);
+        $orders = $query->orderBy($this->sortBy, $this->sortDirection)->paginate(10);
 
         return view('livewire.admin.page.order.management-orders', [
             'orders' => $orders
