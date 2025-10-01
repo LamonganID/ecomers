@@ -41,6 +41,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin/products')->group(function () {
         Route::get('/', Index::class)->name('admin.products.index');
         Route::get('/create', \App\Livewire\Admin\Products\Create::class)->name('admin.products.create');
+        Route::get('/{product}/edit', \App\Livewire\Admin\Products\Edit::class)->name('admin.products.edit');
     });
     //orders
     Route::get('admin/orders', \App\Livewire\Admin\Page\Order\ManagementOrders::class)->name('orders.index');

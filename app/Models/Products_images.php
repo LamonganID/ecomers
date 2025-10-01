@@ -19,4 +19,8 @@ class Products_images extends Model
     {
         return $this->belongsTo(Products::class);
     }
+    public function getImageUrlAttribute()
+    {
+        return asset('storage/' . $this->image_path);
+    }
 }

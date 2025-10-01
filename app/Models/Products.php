@@ -9,7 +9,7 @@ class Products extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductsFactory> */
     use HasFactory;
-    protected $fillable = ['name','slug', 'description', 'price','stock', 'category_id', 'kodeproducts', 'path_gambar'];
+    protected $fillable = ['name','slug', 'description', 'price','stock', 'category_id', 'kodeproducts'];
 
     public function category()
     {
@@ -23,7 +23,8 @@ class Products extends Model
 
     public function getAttributePathGambarAttribute()
     {
-        return asset('storage/' . $this->path_gambar);
+        $image = $this->images()->first();
+        return $image ? asset('storage/' . $image->image_path) : null;
     }
 
     public function orderItems()

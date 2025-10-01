@@ -3,40 +3,61 @@
 namespace App\Livewire\Admin\Products;
 
 use App\Models\Products;
+use App\Models\Products_images;
 use Livewire\Component;
+use Illuminate\Support\Str;
+use Livewire\WithFileUploads;
 
 class Create extends Component
 {
+    use WithFileUploads;
     public $name = '';
+    public $slug = '';
     public $description = '';
-    public $price = '';
-    public $category_id = '';
-    public $stock = '';
-    public $path_gambar = '';
+    public $price = 0;
+    public $category_id = null;
+    public $stock = 0;
+    public $images = [];
 
     protected $rules = [
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
         'price' => 'required|numeric|min:0',
-        'category_id' => 'nullable|integer|exists:categories,id',
+        'category_id' => 'required|integer|exists:categories,id',
         'stock' => 'required|integer|min:0',
-        'path_gambar' => 'nullable|string',
+        'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
     ];
+
+    public function updatedName($value)
+    {
+        $this->slug = Str::slug($value);
+    }
 
     public function save()
     {
         $this->validate();
 
-        Products::create([
+        $product = Products::create([
             'name' => $this->name,
+            'slug' => $this->slug,
             'description' => $this->description,
             'price' => $this->price,
-            'category_id' => $this->category_id ?: null,
+            'category_id' => $this->category_id,
             'stock' => $this->stock,
-            'path_gambar' => $this->path_gambar,
-            'kodeproducts' => 'PRD-' . time(),
-            'date' => now()->format('Y-m-d'),
+            'kodeproducts' => 'KD-' . time(),
         ]);
+
+        // Save uploaded images
+        if (!empty($this->images)) {
+            foreach ($this->images as $image) {
+                $path = $image->store('products', 'public');
+                Products_images::create([
+                    'product_id' => $product->id,
+                    'image_path' => $path,
+                    'is_primary' => false,
+                ]);
+            }
+        }
 
         session()->flash('message', 'Product created successfully.');
 
