@@ -44,6 +44,11 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::get('/{product}/edit', \App\Livewire\Admin\Products\Edit::class)->name('admin.products.edit');
     });
     //orders
+    Route::prefix('admin/categories')->group(function () {
+        Route::get('/', \App\Livewire\Admin\Page\Categories\Index::class)->name('categories');
+        Route::get('/create', \App\Livewire\Admin\Page\Categories\Create::class)->name('categories.create');
+        // Route::get('/{category}/edit', \App\Livewire\Admin\Page\Categories\Edit::class)->name('categories.edit');
+    });
     Route::get('admin/orders', \App\Livewire\Admin\Page\Order\ManagementOrders::class)->name('orders.index');
 });
 
