@@ -21,8 +21,6 @@ class Index extends Component
     public $sortBy = 'created_at';
     public $sortDirection = 'desc';
 
-    protected $listeners = ['refreshProducts' => '$refresh'];
-
     public function addProduct()
     {
         return $this->redirect(route('admin.products.create'));
@@ -37,7 +35,6 @@ class Index extends Component
     {
         $dispatcher = ProductDispatcher::getInstance();
         $dispatcher->dispatch(ProductActions::deleteProduct($productId));
-        $this->emit('refreshProducts');
     }
 
     public function sort($column)

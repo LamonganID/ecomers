@@ -21,10 +21,13 @@ class Products extends Model
         return $this->hasMany(products_images::class, 'product_id');
     }
 
-    public function getAttributePathGambarAttribute()
+    public function getPathGambarAttribute()
     {
         $image = $this->images()->first();
-        return $image ? asset('storage/' . $image->image_path) : null;
+        if ($image) {
+            return str_starts_with($image->image_path, 'http') ? $image->image_path : asset('storage/' . $image->image_path);
+        }
+        return null;
     }
 
     public function orderItems()

@@ -2,12 +2,13 @@
 
 namespace App\Livewire\Admin\Products;
 
-use App\Models\Products;
-use App\Models\Products_images;
 use Livewire\Component;
+use App\Models\Products;
 use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
-
+use Livewire\Attributes\Title;
+use App\Models\Products_images;
+#[Title('Create Product')]
 class Create extends Component
 {
     use WithFileUploads;
