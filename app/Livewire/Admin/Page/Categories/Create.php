@@ -18,7 +18,7 @@ class Create extends Component
     protected $rules = [
         'name' => 'required|string|max:255',
         'slug' => 'required|string|max:255|unique:categories,slug',
-        'image' => 'nullable|image|max:2048', // Optional image upload
+        'image' => 'nullable|image|max:2048',
     ];
 
     public function save()
@@ -26,21 +26,34 @@ class Create extends Component
         $this->validate();
 
         // Handle image upload if provided
-        $imagePath = null;
+        $path_gambar = null;
         if ($this->image) {
-            $imagePath = $this->image->store('categories', 'public');
+            $path_gambar = $this->image->store('categories', 'public');
         }
 
         \App\Models\Category::create([
             'name' => $this->name,
             'slug' => $this->slug,
-            'image_path' => $imagePath,
+            'path_gambar' => $path_gambar,
         ]);
 
         session()->flash('message', 'Category created successfully.');
 
         return redirect()->route('categories');
     }
+
+    public function resetForm()
+    {
+        $this->name = '';
+        $this->slug = '';
+        $this->image = null;
+    }
+    public function cancel()
+    {
+        $this->resetForm();
+        return redirect()->route('categories');
+    }
+
     public function render()
     {
         return view('livewire.admin.page.categories.create');

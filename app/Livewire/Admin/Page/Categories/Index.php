@@ -27,6 +27,12 @@ class Index extends Component
         } else {
             session()->flash('error', 'Category not found.');
         }
+        $this->reload();
+    }
+
+    public function reload()
+    {
+        $this->resetPage();
     }
     public function render()
     {
