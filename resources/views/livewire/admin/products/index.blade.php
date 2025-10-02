@@ -10,16 +10,16 @@
     {{--  Header --}}
     <div class="flex items-center justify-between">
         <div>
-            <flux:heading size="2xl" class="font-bold text-gray-900 dark:text-white">
+            <flux:heading size="xl" class="font-bold text-gray-900 dark:text-white">
                 {{ __('Products') }}
             </flux:heading>
             <flux:subheading class="text-gray-500 dark:text-gray-400">
                 {{ __('Manage your product inventory efficiently') }}
             </flux:subheading>
         </div>
-        <flux:button variant="primary" color="sky" size="sm" wire:click="$set('showModal', true)" class="shadow-sm">
-            <flux:icon name="plus" class="w-4 h-4 mr-2" />
-            Add Product
+        <flux:button variant="primary" color="sky" size="sm" wire:click="addProduct" class="shadow-sm">
+            <flux:icon name="plus" class="w-4 h-4 mr-2"/>
+            Product
         </flux:button>
     </div>
 
@@ -61,6 +61,7 @@
 
             <flux:table.body>
                 @forelse ($products as $product)
+                {{-- @dd($product) --}}
                     <flux:table.row :key="$product->id"
                         class="hover:bg-gray-50 dark:hover:bg-gray-800 transition duration-200">
                         
@@ -71,7 +72,7 @@
 
                         {{-- Product --}}
                         <flux:table.cell class="flex items-center gap-3">
-                            <flux:avatar size="sm" src="{{ $product->path_gambar }}" />
+                            <img class="w-16 h-16 object-cover rounded" src="{{ $product->path_gambar ?? 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0yMCAyMEgyNFYyNEgyMFYyMFoiIGZpbGw9IiM5Q0E0QUYiLz4KPHBhdGggZD0iTTIwIDI0SDI0VjI4SDIwVjI0WiIgZmlsbD0iIzlDQTQ5QSIvPgo8cGF0aCBkPSJNMjQgMjBIMjhWMjRIMjRWIDIwWiIgZmlsbD0iIzlDQTQ5QSIvPgo8L3N2Zz4=' }}" alt="{{ $product->name }}" />
                             <div>
                                 <span class="font-medium text-gray-900 dark:text-gray-200">
                                     {{ $product->name }}
@@ -133,7 +134,7 @@
                         <flux:table.cell>
                             <div class="flex justify-end gap-2">
                                 <flux:button variant="primary" color="sky" size="sm"
-                                    wire:click="editProduct({{ $product->id }})" aria-label="Edit">
+                                    href="{{ route('admin.products.edit', $product) }}" aria-label="Edit">
                                     <flux:icon name="pencil" class="w-4 h-4" />
                                 </flux:button>
                                 <flux:button variant="danger" size="sm"
@@ -156,7 +157,7 @@
                                 <p class="text-sm text-gray-500 dark:text-gray-400">
                                     Get started by creating your first product.
                                 </p>
-                                <flux:button variant="primary" wire:click="$set('showModal', true)">
+                                <flux:button variant="primary" wire:click="addProduct">
                                     <flux:icon name="plus" class="w-4 h-4 mr-2" />
                                     Add Product
                                 </flux:button>
@@ -173,57 +174,5 @@
         {{ $products->links() }}
     </div>
 
-    {{-- Modal --}}
-    <flux:modal wire:model="showModal" max-width="2xl">
-        <div class="space-y-6">
-            {{-- Header --}}
-            <div class="flex items-center justify-between border-b pb-3">
-                <flux:heading size="xl" class="text-gray-900 dark:text-white">
-                    {{ $editingId ? 'Edit Product' : 'Add New Product' }}
-                </flux:heading>
-            </div>
 
-            <form wire:submit.prevent="{{ $editingId ? 'updateProduct' : 'addProduct' }}">
-                <flux:fieldset class="space-y-4">
-                    <flux:field>
-                        <flux:label for="name">Product Name</flux:label>
-                        <flux:input id="name" wire:model="editingProduct.name" placeholder="Enter product name" />
-                    </flux:field>
-
-                    <flux:field>
-                        <flux:label for="description">Description</flux:label>
-                        <flux:textarea id="description" wire:model="editingProduct.description" rows="3"
-                            placeholder="Enter product description" />
-                    </flux:field>
-
-                    <flux:field>
-                        <flux:label for="price">Price</flux:label>
-                        <flux:input id="price" type="number" wire:model="editingProduct.price" step="0.01"
-                            placeholder="0.00" />
-                    </flux:field>
-
-                    <flux:field>
-                        <flux:label for="category">Category</flux:label>
-                        <flux:select id="category" wire:model="editingProduct.category_id">
-                            <flux:select.option value="">Select a category</flux:select.option>
-                            @foreach($categories as $category)
-                                <flux:select.option value="{{ $category->id }}">{{ $category->name }}</flux:select.option>
-                            @endforeach
-                        </flux:select>
-                    </flux:field>
-                </flux:fieldset>
-
-                {{-- Footer --}}
-                <div class="flex justify-end gap-3 pt-4 border-t">
-                    <button type="button" wire:click="$set('showModal', false)"
-                        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
-                        Cancel
-                    </button>
-                    <flux:button variant="primary" type="submit">
-                        {{ $editingId ? 'Update Product' : 'Create Product' }}
-                    </flux:button>
-                </div>
-            </form>
-        </div>
-    </flux:modal>
 </div>

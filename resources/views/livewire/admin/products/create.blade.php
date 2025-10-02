@@ -1,89 +1,105 @@
-@section('title', 'Create Product')
-
 <div class="space-y-6">
-    <div class="flex justify-between items-center">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Create New Product</h1>
-            <p class="text-gray-600 dark:text-gray-400">Add a new product to your inventory</p>
-        </div>
-        <div class="flex space-x-3">
-            <a href="{{ route('admin.products.index') }}"
-               class="inline-flex items-center px-4 py-2 bg-gray-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition ease-in-out duration-150">
-                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                </svg>
-                Back to Products
-            </a>
-        </div>
-    </div>
-
-    <!-- Success Message -->
+    {{-- Flash message --}}
     @if (session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-            <span class="block sm:inline">{{ session('message') }}</span>
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-md text-sm flex items-center gap-2">
+            <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
+            {{ session('message') }}
         </div>
     @endif
 
-    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg border border-gray-200 dark:border-gray-800 p-6">
-        <form wire:submit.prevent="save" class="space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
-                    <input type="text" wire:model="name"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                    @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+    {{-- Header --}}
+    <div class="flex items-center justify-between">
+        <div>
+            <flux:heading size="xl" class="font-bold text-gray-900 dark:text-white">
+                {{ __('Create Product') }}
+            </flux:heading>
+            <flux:subheading class="text-gray-500 dark:text-gray-400">
+                {{ __('Add a new product to your inventory') }}
+            </flux:subheading>
+        </div>
+        <flux:button variant="ghost" color="gray" size="sm" href="{{ route('admin.products.index') }}" class="shadow-sm">
+            <flux:icon name="arrow-left" class="w-4 h-4 mr-2" />
+            Back to Products
+        </flux:button>
+    </div>
+
+    {{-- Form --}}
+    <div class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+        <form wire:submit.prevent="save" enctype="multipart/form-data" class="space-y-6">
+            <flux:fieldset class="space-y-4">
+                <flux:field>
+                    <flux:label for="name">Product Name *</flux:label>
+                    <flux:input id="name" wire:model="name" placeholder="Enter product name" />
+                    @error('name') <flux:error>{{ $message }}</flux:error> @enderror
+                </flux:field>
+
+                <flux:field>
+                    <flux:label for="slug">Slug</flux:label>
+                    <flux:input id="slug" wire:model="slug" placeholder="product-slug" readonly />
+                    <flux:description>Auto-generated from product name</flux:description>
+                </flux:field>
+
+                <flux:field>
+                    <flux:label for="description">Description</flux:label>
+                    <flux:textarea id="description" wire:model="description" rows="4" placeholder="Enter product description" />
+                    @error('description') <flux:error>{{ $message }}</flux:error> @enderror
+                </flux:field>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <flux:field>
+                        <flux:label for="price">Price *</flux:label>
+                        <flux:input id="price" type="number" wire:model="price" step="0.01" min="0" placeholder="0.00" />
+                        @error('price') <flux:error>{{ $message }}</flux:error> @enderror
+                    </flux:field>
+
+                    <flux:field>
+                        <flux:label for="stock">Stock *</flux:label>
+                        <flux:input id="stock" type="number" wire:model="stock" min="0" placeholder="0" />
+                        @error('stock') <flux:error>{{ $message }}</flux:error> @enderror
+                    </flux:field>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Price</label>
-                    <input type="number" wire:model="price" step="0.01"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                    @error('price') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Stock</label>
-                    <input type="number" wire:model="stock"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                    @error('stock') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Category</label>
-                    <select wire:model="category_id"
-                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                        <option value="">Select Category</option>
+                <flux:field>
+                    <flux:label for="category_id">Category *</flux:label>
+                    <flux:select id="category_id" wire:model="category_id">
+                        <flux:select.option value="">Select a category</flux:select.option>
                         @foreach($categories as $category)
-                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                            <flux:select.option value="{{ $category->id }}">{{ $category->name }}</flux:select.option>
                         @endforeach
-                    </select>
-                    @error('category_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
+                    </flux:select>
+                    @error('category_id') <flux:error>{{ $message }}</flux:error> @enderror
+                </flux:field>
 
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Description</label>
-                    <textarea wire:model="description" rows="4"
-                              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></textarea>
-                    @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
+                <flux:field>
+                    <flux:label for="images">Product Images</flux:label>
+                    <input type="file" id="images" wire:model="images" multiple accept="image/*" class="block w-full text-sm text-gray-500
+                        file:mr-4 file:py-2 file:px-4
+                        file:rounded-full file:border-0
+                        file:text-sm file:font-semibold
+                        file:bg-violet-50 file:text-violet-700
+                        hover:file:bg-violet-100
+                    "/>
+                    @error('images.*') <flux:error>{{ $message }}</flux:error> @enderror
+                    @if ($images)
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                            @foreach($images as $preview)
+                                <img src="{{ $preview->temporaryUrl() }}" class="rounded-lg shadow border">
+                            @endforeach
+                        </div>
+                    @endif
 
-                <div class="md:col-span-2">
-                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Image Path (optional)</label>
-                    <input type="text" wire:model="path_gambar" placeholder="e.g., images/products/product.jpg"
-                           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-                    @error('path_gambar') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-            </div>
+                </flux:field>
+            </flux:fieldset>
 
-            <div class="flex justify-end space-x-3">
-                <a href="{{ route('admin.products.index') }}"
-                   class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500">
+            {{-- Footer --}}
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+                <flux:button variant="ghost" color="gray" href="{{ route('admin.products.index') }}">
                     Cancel
-                </a>
-                <button type="submit"
-                        class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </flux:button>
+                <flux:button variant="primary" type="submit">
+                    <flux:icon name="plus" class="w-4 h-4 mr-2" />
                     Create Product
-                </button>
+                </flux:button>
             </div>
         </form>
     </div>
