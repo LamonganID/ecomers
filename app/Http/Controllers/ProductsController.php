@@ -91,10 +91,12 @@ class ProductsController extends Controller
     {
         $query = $request->get('q');
 
-        $products = Products::where('name', 'like', "%{$query}%")
-            ->orWhere('description', 'like', "%{$query}%")
-            ->limit(10)
-            ->get();
+        $products = Products::where(function($q) use ($query) {
+            $q->where('name', 'like', "%{$query}%")
+              ->orWhere('description', 'like', "%{$query}%");
+        })
+        ->limit(10)
+        ->get();
 
         return response()->json($products);
     }
