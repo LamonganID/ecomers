@@ -22,7 +22,7 @@ class CustomersMiddleware
         if (Auth::user()->role && Auth::user()->role->name == 'customer') {
             return $next($request);
         }
-        return redirect('dashboard.customers');
+        return redirect('home');
         // return response('Access denied. Customers only.', 403);
     }
 }
