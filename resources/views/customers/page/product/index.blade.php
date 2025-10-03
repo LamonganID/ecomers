@@ -10,10 +10,10 @@
             </p>
         </div> --}}
 
-        <!-- Filters Section -->
+        {{-- Filters Section  --}}
         <form method="GET" action="{{ route('shop') }}" class="bg-gray-900 rounded-2xl p-6 mb-8" data-aos="fade-up" data-aos-delay="200">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <!-- Search -->
+                {{-- Search  --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-300 mb-2">Search</label>
                     <input type="text"
@@ -23,7 +23,7 @@
                            class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <!-- Category Filter -->
+                {{-- Category Filter  --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-300 mb-2">Category</label>
                     <select name="category"
@@ -35,7 +35,7 @@
                     </select>
                 </div>
 
-                <!-- Sort -->
+                {{-- Sort  --}}
                 <div>
                     <label class="block text-sm font-medium text-gray-300 mb-2">Sort By</label>
                     <select name="sort"
@@ -47,7 +47,7 @@
                     </select>
                 </div>
 
-                <!-- Buttons -->
+                {{-- Buttons  --}}
                 <div class="flex items-end gap-2">
                     <button type="submit"
                             class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300">
@@ -61,7 +61,7 @@
             </div>
         </form>
 
-        <!-- Products Grid -->
+        {{--  Products Grid  --}}
         <div id="product-list">
             @if($products->count() > 0)
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -75,7 +75,7 @@
                                  alt="{{ $product->name }}"
                                  class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
 
-                            <!-- Quick View Button -->
+                            {{-- Quick View Button  --}}
                             <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
                                 <a href="{{ route('products.show', $product->id) }}"
                                    class="bg-white text-gray-900 px-4 py-2 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 opacity-0 group-hover:opacity-100 shadow-lg hover:bg-gray-50">
@@ -98,11 +98,6 @@
                                     {{ $product->name }}
                                 </a>
                             </h3>
-
-                            {{-- <p class="text-gray-300 text-sm mb-4 line-clamp-2 leading-relaxed">
-                                {{ $product->description }}
-                            </p> --}}
-
                             <div class="flex items-center justify-between">
                                 <div class="flex flex-col">
                                     <span class="text-2xl font-bold text-white">
@@ -131,13 +126,12 @@
                     </article>
                     @endforeach
                 </div>
-
-                <!-- Pagination -->
+                {{-- Paginate --}}
                 <div class="mt-12">
                     {{ $products->links() }}
                 </div>
             @else
-                <!-- No Products Found -->
+                {{-- No Products Found  --}}
                 <div class="text-center py-16" data-aos="fade-up" data-aos-delay="200">
                     <div class="bg-gray-800 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
                         <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

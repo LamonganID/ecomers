@@ -25,7 +25,7 @@
 
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
-        <flux:input size="md" placeholder="🔍 Search product name or code..."
+        <flux:input size="md" placeholder="Search product name or code..."
             class="w-64" wire:model.live="search" />
 
         <select
@@ -132,17 +132,18 @@
 
                         {{-- Actions --}}
                         <flux:table.cell>
-                            <div class="flex justify-end gap-2">
-                                <flux:button variant="primary" color="sky" size="sm"
-                                    href="{{ route('admin.products.edit', $product) }}" aria-label="Edit">
-                                    <flux:icon name="pencil" class="w-4 h-4" />
-                                </flux:button>
-                                <flux:button variant="danger" size="sm"
-                                    wire:click="deleteProduct({{ $product->id }})"
-                                    wire:confirm="Are you sure you want to delete this product?"
-                                    aria-label="Delete">
-                                    <flux:icon name="trash" class="w-4 h-4" />
-                                </flux:button>
+                            <div class="flex justify-end">
+                                <flux:dropdown position="bottom" align="end">
+                                    <flux:button variant="ghost" size="sm" icon="ellipsis-vertical" />
+                                    <flux:menu>
+                                        <flux:menu.item href="{{ route('admin.products.edit', $product) }}" icon="pencil">
+                                            Edit
+                                        </flux:menu.item>
+                                <flux:menu.item as="button" wire:click="confirmDelete({{ $product->id }})" icon="trash">
+                                    Delete
+                                </flux:menu.item>
+                                    </flux:menu>
+                                </flux:dropdown>
                             </div>
                         </flux:table.cell>
                     </flux:table.row>
@@ -174,5 +175,20 @@
         {{ $products->links() }}
     </div>
 
+    {{-- Delete Confirmation Modal --}}
+    <flux:modal wire:model="confirmingDelete" max-width="sm" dismissible>
+        <div class="p-6">
+            <flux:heading size="lg" class="mb-4">{{ __('Confirm Delete') }}</flux:heading>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ __('Are you sure you want to delete this product? This action cannot be undone.') }}</p>
+            <div class="flex justify-end gap-3">
+                <flux:button variant="ghost" wire:click="$set('confirmingDelete', false)">
+                    {{ __('Cancel') }}
+                </flux:button>
+                <flux:button variant="danger" wire:click="deleteProduct" autofocus>
+                    {{ __('Delete') }}
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
 
 </div>

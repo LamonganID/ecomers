@@ -20,6 +20,8 @@ class Index extends Component
     public $categoryFilter = '';
     public $sortBy = 'created_at';
     public $sortDirection = 'desc';
+    public $confirmingDelete = false;
+    public $productToDelete;
 
     public function addProduct()
     {
@@ -31,10 +33,21 @@ class Index extends Component
         return $this->redirect(route('admin.products.edit', $productId));
     }
 
-    public function deleteProduct($productId)
+    public function confirmDelete($productId)
     {
+        $this->productToDelete = $productId;
+        $this->confirmingDelete = true;
+    }
+
+    public function deleteProduct($productId = null)
+    {
+        if ($productId) {
+            $this->productToDelete = $productId;
+        }
         $dispatcher = ProductDispatcher::getInstance();
-        $dispatcher->dispatch(ProductActions::deleteProduct($productId));
+        $dispatcher->dispatch(ProductActions::deleteProduct($this->productToDelete));
+        $this->confirmingDelete = false;
+        $this->productToDelete = null;
     }
 
     public function sort($column)
