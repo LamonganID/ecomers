@@ -21,6 +21,8 @@
                 <flux:navbar.item icon="folder" :href="route('categories')" :current="request()->routeIs('categories')" wire:navigate>{{ __('Categories') }}</flux:navbar.item>
                     
                 <flux:navbar.item icon="shopping-cart" :href="route('orders.index')" :current="request()->routeIs('orders.index')" wire:navigate>{{ __('Orders') }}</flux:navbar.item>
+
+                <flux:navbar.item icon="cube" :href="route('admin.page.varians.index')" :current="request()->routeIs('admin.page.varians.*')" wire:navigate>{{ __('Varians') }}</flux:navbar.item>
             </flux:navbar>
 
             <flux:spacer />
