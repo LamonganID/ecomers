@@ -19,6 +19,7 @@ class Create extends Component
     public $category_id = null;
     public $stock = 0;
     public $images = [];
+    public $varians = [];
 
     protected $rules = [
         'name' => 'required|string|max:255',
@@ -26,12 +27,34 @@ class Create extends Component
         'price' => 'required|numeric|min:0',
         'category_id' => 'required|integer|exists:categories,id',
         'stock' => 'required|integer|min:0',
-        'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+        'images.*.file' => 'required|mimetypes:image/jpeg,image/png,image/webp|max:2048',
     ];
 
     public function updatedName($value)
     {
         $this->slug = Str::slug($value);
+    }
+
+    public function addVariant()
+    {
+        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0];
+    }
+
+    public function removeVariant($index)
+    {
+        unset($this->varians[$index]);
+        $this->varians = array_values($this->varians);
+    }
+
+    public function addImage()
+    {
+        $this->images[] = ['file' => null, 'alt' => '', 'is_primary' => false];
+    }
+
+    public function removeImage($index)
+    {
+        unset($this->images[$index]);
+        $this->images = array_values($this->images);
     }
 
     public function save()
@@ -50,13 +73,32 @@ class Create extends Component
 
         // Save uploaded images
         if (!empty($this->images)) {
-            foreach ($this->images as $image) {
-                $path = $image->store('products', 'public');
-                Products_images::create([
-                    'product_id' => $product->id,
-                    'image_path' => $path,
-                    'is_primary' => false,
-                ]);
+            foreach ($this->images as $index => $imageData) {
+                if (isset($imageData['file'])) {
+                    $path = $imageData['file']->store('products', 'public');
+                    Products_images::create([
+                        'product_id' => $product->id,
+                        'image_path' => $path,
+                        'is_primary' => $imageData['is_primary'] ?? ($index === 0),
+                        'alt' => $imageData['alt'] ?? null,
+                    ]);
+                }
+            }
+        }
+
+
+
+        // Save variants
+        if (!empty($this->varians)) {
+            foreach ($this->varians as $varian) {
+                if (!empty($varian['size']) || !empty($varian['color'])) {
+                    \App\Models\Varian::create([
+                        'product_id' => $product->id,
+                        'size' => $varian['size'],
+                        'color' => $varian['color'],
+                        'stock' => $varian['stock'] ?? 0,
+                    ]);
+                }
             }
         }
 

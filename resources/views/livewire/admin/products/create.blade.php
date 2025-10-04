@@ -1,106 +1,124 @@
 <div class="space-y-6">
-    {{-- Flash message --}}
-    @if (session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-md text-sm flex items-center gap-2">
-            <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
-            {{ session('message') }}
-        </div>
-    @endif
+    <form wire:submit.prevent="save" class="space-y-6">
 
-    {{-- Header --}}
-    <div class="flex items-center justify-between">
-        <div>
-            <flux:heading size="xl" class="font-bold text-gray-900 dark:text-white">
-                {{ __('Create Product') }}
-            </flux:heading>
-            <flux:subheading class="text-gray-500 dark:text-gray-400">
-                {{ __('Add a new product to your inventory') }}
-            </flux:subheading>
-        </div>
-        <flux:button variant="ghost" color="gray" size="sm" href="{{ route('admin.products.index') }}" class="shadow-sm">
-            <flux:icon name="arrow-left" class="w-4 h-4 mr-2" />
-            Back to Products
-        </flux:button>
-    </div>
+        {{-- Message --}}
+        @if (session()->has('message'))
+            <div class="bg-green-100 text-green-700 p-3 rounded-lg">
+                {{ session('message') }}
+            </div>
+        @endif
 
-    {{-- Form --}}
-    <div class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
-        <form wire:submit.prevent="save" enctype="multipart/form-data" class="space-y-6">
-            <flux:fieldset class="space-y-4">
-                <flux:field>
-                    <flux:label for="name">Product Name *</flux:label>
-                    <flux:input id="name" wire:model="name" placeholder="Enter product name" />
-                    @error('name') <flux:error>{{ $message }}</flux:error> @enderror
-                </flux:field>
+        {{-- Product Info --}}
+        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
+            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
 
-                <flux:field>
-                    <flux:label for="slug">Slug</flux:label>
-                    <flux:input id="slug" wire:model="slug" placeholder="product-slug" readonly />
-                    <flux:description>Auto-generated from product name</flux:description>
-                </flux:field>
-
-                <flux:field>
-                    <flux:label for="description">Description</flux:label>
-                    <flux:textarea id="description" wire:model="description" rows="4" placeholder="Enter product description" />
-                    @error('description') <flux:error>{{ $message }}</flux:error> @enderror
-                </flux:field>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <flux:field>
-                        <flux:label for="price">Price *</flux:label>
-                        <flux:input id="price" type="number" wire:model="price" step="0.01" min="0" placeholder="0.00" />
-                        @error('price') <flux:error>{{ $message }}</flux:error> @enderror
-                    </flux:field>
-
-                    <flux:field>
-                        <flux:label for="stock">Stock *</flux:label>
-                        <flux:input id="stock" type="number" wire:model="stock" min="0" placeholder="0" />
-                        @error('stock') <flux:error>{{ $message }}</flux:error> @enderror
-                    </flux:field>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block mb-1 font-medium">Name</label>
+                    <input type="text" wire:model.live="name"
+                        class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 dark:bg-zinc-800 dark:border-zinc-700">
+                    @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
 
-                <flux:field>
-                    <flux:label for="category_id">Category *</flux:label>
-                    <flux:select id="category_id" wire:model="category_id">
-                        <flux:select.option value="">Select a category</flux:select.option>
-                        @foreach($categories as $category)
-                            <flux:select.option value="{{ $category->id }}">{{ $category->name }}</flux:select.option>
+                <div>
+                    <label class="block mb-1 font-medium">Slug</label>
+                    <input type="text" wire:model="slug" readonly
+                        class="w-full border rounded-lg px-3 py-2 bg-gray-100 dark:bg-zinc-700 dark:text-gray-300">
+                </div>
+
+                <div>
+                    <label class="block mb-1 font-medium">Category</label>
+                    <select wire:model="category_id"
+                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
+                        <option value="">-- Select Category --</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
                         @endforeach
-                    </flux:select>
-                    @error('category_id') <flux:error>{{ $message }}</flux:error> @enderror
-                </flux:field>
+                    </select>
+                    @error('category_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
 
-                <flux:field>
-                    <flux:label for="images">Product Images</flux:label>
-                    <input type="file" id="images" wire:model="images" multiple accept="image/*" class="block w-full text-sm text-gray-500
-                        file:mr-4 file:py-2 file:px-4
-                        file:rounded-full file:border-0
-                        file:text-sm file:font-semibold
-                        file:bg-violet-50 file:text-violet-700
-                        hover:file:bg-violet-100
-                    "/>
-                    @error('images.*') <flux:error>{{ $message }}</flux:error> @enderror
-                    @if ($images)
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
-                            @foreach($images as $preview)
-                                <img src="{{ $preview->temporaryUrl() }}" class="rounded-lg shadow border">
-                            @endforeach
-                        </div>
-                    @endif
+                <div>
+                    <label class="block mb-1 font-medium">Price (Rp)</label>
+                    <input type="number" wire:model="price"
+                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
+                    @error('price') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
 
-                </flux:field>
-            </flux:fieldset>
-
-            {{-- Footer --}}
-            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
-                <flux:button variant="ghost" color="gray" href="{{ route('admin.products.index') }}">
-                    Cancel
-                </flux:button>
-                <flux:button variant="primary" type="submit">
-                    <flux:icon name="plus" class="w-4 h-4 mr-2" />
-                    Create Product
-                </flux:button>
+                <div>
+                    <label class="block mb-1 font-medium">Stock</label>
+                    <input type="number" wire:model="stock"
+                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
+                    @error('stock') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
             </div>
-        </form>
-    </div>
+
+            <div>
+                <label class="block mb-1 font-medium">Description</label>
+                <textarea wire:model="description" rows="4"
+                    class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700"></textarea>
+                @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+        </div>
+
+        {{-- Upload Images --}}
+        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
+            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Images</h2>
+
+            @error('images.*.file') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+
+            <div class="space-y-4">
+                @foreach ($images as $index => $image)
+                    <div class="flex items-center gap-3">
+                        <input type="file" wire:model="images.{{ $index }}.file" class="w-1/3">
+                        <input type="text" wire:model="images.{{ $index }}.alt" placeholder="Alt text" class="w-1/3">
+                        <input type="checkbox" wire:model="images.{{ $index }}.is_primary"> Primary
+                        <button type="button" wire:click="removeImage({{ $index }})" class="text-red-500">Remove</button>
+                    </div>
+                @endforeach
+
+                <button type="button" wire:click="addImage" class="text-blue-500">+ Add Image</button>
+            </div>
+
+        </div>
+
+        {{-- Variants --}}
+        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Variants</h2>
+                <button type="button" wire:click="addVariant"
+                    class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700">+ Add Variant</button>
+            </div>
+
+            @foreach ($varians as $index => $varian)
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end border p-3 rounded-lg bg-gray-50 dark:bg-zinc-800">
+                    <div>
+                        <label class="block mb-1 font-medium">Size</label>
+                        <input type="text" wire:model="varians.{{ $index }}.size"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-medium">Color</label>
+                        <input type="text" wire:model="varians.{{ $index }}.color"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-medium">Stock</label>
+                        <input type="number" wire:model="varians.{{ $index }}.stock"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <button type="button" wire:click="removeVariant({{ $index }})"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700">Remove</button>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Submit --}}
+        <div class="flex justify-end">
+            <button type="submit"
+                class="bg-green-600 text-white px-5 py-2.5 rounded-lg hover:bg-green-700">Save Product</button>
+        </div>
+    </form>
 </div>
