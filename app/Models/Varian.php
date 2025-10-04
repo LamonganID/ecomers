@@ -12,6 +12,7 @@ class Varian extends Model
         'size',
         'color',
         'stock',
+        'iamge',
         'product_id'
     ];
 
@@ -23,6 +24,11 @@ class Varian extends Model
     {
         return $this->belongsTo(Products::class, 'product_id');
     }
+
+    // public function GetImageAttribute()
+    // {
+    //     return $this->iamge ? asset('storage/' . $this->iamge) : asset('images/default-variant.png');
+    // }
 
     public function getStatusAttribute()
     {
