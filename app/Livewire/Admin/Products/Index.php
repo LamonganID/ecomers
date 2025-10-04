@@ -23,6 +23,12 @@ class Index extends Component
     public $confirmingDelete = false;
     public $productToDelete;
 
+    public $confirmingDeleteVarian = false;
+    public $varianToDelete;
+
+    public $showVariantsModal = false;
+    public $selectedProduct;
+
     public function addProduct()
     {
         return $this->redirect(route('admin.products.create'));
@@ -39,6 +45,12 @@ class Index extends Component
         $this->confirmingDelete = true;
     }
 
+    public function confirmDeleteVarian($varianId)
+    {
+        $this->varianToDelete = $varianId;
+        $this->confirmingDeleteVarian = true;
+    }
+
     public function deleteProduct($productId = null)
     {
         if ($productId) {
@@ -48,6 +60,22 @@ class Index extends Component
         $dispatcher->dispatch(ProductActions::deleteProduct($this->productToDelete));
         $this->confirmingDelete = false;
         $this->productToDelete = null;
+    }
+
+    public function deleteVarian($varianId = null)
+    {
+        if ($varianId) {
+            $this->varianToDelete = $varianId;
+        }
+        \App\Models\Varian::find($this->varianToDelete)?->delete();
+        $this->confirmingDeleteVarian = false;
+        $this->varianToDelete = null;
+    }
+
+    public function showVariants($productId)
+    {
+        $this->selectedProduct = \App\Models\Products::with('varians')->find($productId);
+        $this->showVariantsModal = true;
     }
 
     public function sort($column)

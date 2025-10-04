@@ -13,7 +13,7 @@
                 <div class="relative overflow-hidden">
                     <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
                          alt="{{ $product->name }}"
-                         class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                         class="w-full h-64Rp object-cover transition-transform duration-500 group-hover:scale-110">
 
                     <!-- Quick View Button -->
                     <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
@@ -45,8 +45,8 @@
 
                     <div class="flex items-center justify-between">
                         <div class="flex flex-col">
-                            <span class="text-2xl font-bold text-white">
-                                ${{ number_format($product->price, 0, ',', '.') }}
+                            <span class="text-lg font-bold text-white">
+                                Rp{{ number_format($product->price, 0, ',', '.') }}
                             </span>
                             @if($product->stock > 0)
                                 <span class="text-xs text-green-400 font-medium">

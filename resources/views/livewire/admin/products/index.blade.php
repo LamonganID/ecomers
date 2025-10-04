@@ -136,6 +136,11 @@
                                 <flux:dropdown position="bottom" align="end">
                                     <flux:button variant="ghost" size="sm" icon="ellipsis-vertical" />
                                     <flux:menu>
+                                        @if($product->varians->count() > 0)
+                                            <flux:menu.item as="button" wire:click="showVariants({{ $product->id }})" icon="eye">
+                                                Variants
+                                            </flux:menu.item>
+                                        @endif
                                         <flux:menu.item href="{{ route('admin.products.edit', $product) }}" icon="pencil">
                                             Edit
                                         </flux:menu.item>
@@ -186,6 +191,74 @@
                 </flux:button>
                 <flux:button variant="danger" wire:click="deleteProduct" autofocus>
                     {{ __('Delete') }}
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    {{-- Delete Variant Confirmation Modal --}}
+    <flux:modal wire:model="confirmingDeleteVarian" max-width="sm" dismissible>
+        <div class="p-6">
+            <flux:heading size="lg" class="mb-4">{{ __('Confirm Delete Variant') }}</flux:heading>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ __('Are you sure you want to delete this variant? This action cannot be undone.') }}</p>
+            <div class="flex justify-end gap-3">
+                <flux:button variant="ghost" wire:click="$set('confirmingDeleteVarian', false)">
+                    {{ __('Cancel') }}
+                </flux:button>
+                <flux:button variant="danger" wire:click="deleteVarian" autofocus>
+                    {{ __('Delete') }}
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    {{-- Variants Modal --}}
+    <flux:modal wire:model="showVariantsModal" max-width="4xl" dismissible>
+        <div class="p-6">
+            <flux:heading size="lg" class="mb-4">{{ __('Variants for') }} {{ $selectedProduct->name ?? '' }}</flux:heading>
+            @if($selectedProduct && $selectedProduct->varians->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+                        <thead class="bg-gray-100 dark:bg-gray-900">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Size</th>
+                                <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Color</th>
+                                <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Stock</th>
+                                <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Status</th>
+                                <th class="px-4 py-2 text-right text-gray-700 dark:text-gray-300">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            @foreach($selectedProduct->varians as $varian)
+                            <tr>
+                                <td class="px-4 py-2">{{ $varian->size }}</td>
+                                <td class="px-4 py-2">{{ $varian->color }}</td>
+                                <td class="px-4 py-2">{{ $varian->stock }}</td>
+                                <td class="px-4 py-2">
+                                    @if($varian->stock <= 0)
+                                        <span class="text-red-600 font-semibold">Out of Stock</span>
+                                    @elseif($varian->stock <= 10)
+                                        <span class="text-yellow-600 font-semibold">Low Stock</span>
+                                    @else
+                                        <span class="text-green-600 font-semibold">In Stock</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-2 text-right">
+                                    <flux:button size="xs" variant="danger" wire:click="confirmDeleteVarian({{ $varian->id }})">
+                                        Delete
+                                    </flux:button>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('No variants found for this product.') }}</p>
+            @endif
+            <div class="flex justify-end mt-4">
+                <flux:button variant="ghost" wire:click="$set('showVariantsModal', false)">
+                    {{ __('Close') }}
                 </flux:button>
             </div>
         </div>
