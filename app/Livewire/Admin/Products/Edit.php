@@ -21,6 +21,7 @@ class Edit extends Component
     public $stock = 0;
     public $images = [];
     public $existingImages = [];
+    public $varians = [];
     use WithFileUploads;
 
     protected $rules = [
@@ -42,11 +43,29 @@ class Edit extends Component
         $this->category_id = $product->category_id;
         $this->stock = $product->stock;
         $this->existingImages = $product->images->toArray();
+        $this->varians = $product->varians->map(function ($varian) {
+            return [
+                'size' => $varian->size,
+                'color' => $varian->color,
+                'stock' => $varian->stock,
+            ];
+        })->toArray();
     }
 
     public function updatedName($value)
     {
         $this->slug = Str::slug($value);
+    }
+
+    public function addVariant()
+    {
+        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0];
+    }
+
+    public function removeVariant($index)
+    {
+        unset($this->varians[$index]);
+        $this->varians = array_values($this->varians);
     }
 
     public function update()
@@ -64,13 +83,33 @@ class Edit extends Component
 
         // Handle new images
         if (!empty($this->images)) {
-            foreach ($this->images as $image) {
+            $hasPrimary = $this->product->images()->where('is_primary', true)->exists();
+
+            foreach ($this->images as $index => $image) {
                 $path = $image->store('products', 'public');
                 Products_images::create([
                     'product_id' => $this->product->id,
                     'image_path' => $path,
-                    'is_primary' => false,
+                    // Jika belum ada primary, jadikan gambar pertama sebagai primary
+                    'is_primary' => !$hasPrimary && $index === 0,
                 ]);
+            }
+        }        
+
+        // Update variants
+        if (!empty($this->varians)) {
+            // Delete existing variants first
+            \App\Models\Varian::where('product_id', $this->product->id)->delete();
+
+            foreach ($this->varians as $varian) {
+                if (!empty($varian['size']) || !empty($varian['color'])) {
+                    \App\Models\Varian::create([
+                        'product_id' => $this->product->id,
+                        'size' => $varian['size'],
+                        'color' => $varian['color'],
+                        'stock' => $varian['stock'] ?? 0,
+                    ]);
+                }
             }
         }
 
@@ -79,14 +118,33 @@ class Edit extends Component
         return redirect()->route('admin.products.index');
     }
 
+    // public function removeImage($imageId)
+    // {
+    //     $image = Products_images::find($imageId);
+    //     if ($image && $image->product_id === $this->product->id) {
+    //         // Optionally delete file from storage
+    //         // Storage::disk('public')->delete($image->image_path);
+    //         $image->delete();
+    //         $this->existingImages = $this->product->fresh()->images->toArray();
+    //     }
+    // }
     public function removeImage($imageId)
     {
         $image = Products_images::find($imageId);
         if ($image && $image->product_id === $this->product->id) {
-            // Optionally delete file from storage
-            // Storage::disk('public')->delete($image->image_path);
+            $wasPrimary = $image->is_primary;
             $image->delete();
+
+            // Refresh daftar gambar
             $this->existingImages = $this->product->fresh()->images->toArray();
+
+            // Jika gambar utama dihapus, set gambar lain sebagai primary
+            if ($wasPrimary && !empty($this->existingImages)) {
+                $firstImage = $this->product->images()->first();
+                if ($firstImage) {
+                    $firstImage->update(['is_primary' => true]);
+                }
+            }
         }
     }
 

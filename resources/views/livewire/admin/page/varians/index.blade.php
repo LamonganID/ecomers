@@ -17,10 +17,10 @@
                 {{ __('Manage product variants') }}
             </flux:subheading>
         </div>
-        <flux:button variant="primary" color="sky" size="sm" wire:click="addvarian" class="shadow-sm">
+        <button wire:click="addvarian" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
             <flux:icon name="plus" class="w-4 h-4 mr-2"/>
-            Variant
-        </flux:button>
+            {{ __('Add Varian') }}
+        </button>
     </div>
 
     {{-- Filters --}}

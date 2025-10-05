@@ -13,9 +13,9 @@
     <div>
       <h3 class="text-lg font-semibold text-gold mb-4">Navigasi</h3>
       <ul class="space-y-2 text-sm">
-        <li><a href="#" class="hover:text-red-600 transition">Beranda</a></li>
-        <li><a href="#" class="hover:text-red-600 transition">Belanja</a></li>
-        <li><a href="#" class="hover:text-red-600 transition">Tentang Kami</a></li>
+        <li><a href="{{ route('home') }}" class="hover:text-red-600 transition">Beranda</a></li>
+        <li><a href="{{ route('shop') }}" class="hover:text-red-600 transition">Shop</a></li>
+        <li><a href="{{ route('about') }}" class="hover:text-red-600 transition">About</a></li>
         <li><a href="#" class="hover:text-red-600 transition">Kontak</a></li>
       </ul>
     </div>
@@ -39,7 +39,7 @@
       </p>
       <form class="flex">
         <input type="email" placeholder="Email Anda" 
-               class="w-full px-3 py-2 rounded-l-lg focus:outline-none text-black" />
+               class="w-full px-3 border-slate-800 py-2 rounded-l-lg text-white focus:outline-none dark:text-black" />
         <button class="bg-red-700 px-4 py-2 rounded-r-lg text-white hover:bg-red-600 transition">
           Kirim
         </button>
@@ -48,7 +48,7 @@
   </div>
 
   <!-- Bottom -->
-  <div class="border-t border-gray-800 mt-8 pt-6 text-center text-sm text-gray-500">
+  <div class="border-t border-gray-800 my-5 pt-6 text-center text-sm text-gray-500">
     © 2025 LUXEWEAR. Semua Hak Dilindungi.
   </div>
 </footer>

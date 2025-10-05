@@ -9,7 +9,7 @@ class Products extends Model
 {
     /** @use HasFactory<\Database\Factories\ProductsFactory> */
     use HasFactory;
-    protected $fillable = ['name','slug', 'description', 'price','stock', 'category_id', 'kodeproducts'];
+    protected $fillable = ['name','slug', 'description', 'price', 'category_id', 'kodeproducts'];
 
     public function category()
     {
@@ -47,27 +47,27 @@ class Products extends Model
     }
 
     // Add status functionality
-    public function getStatusAttribute()
-    {
-        if ($this->stock <= 0) {
-            return 'Out of Stock';
-        } elseif ($this->stock <= 10) {
-            return 'Low Stock';
-        } else {
-            return 'In Stock';
-        }
-    }
+    // public function getStatusAttribute()
+    // {
+    //     if ($this->stock <= 0) {
+    //         return 'Out of Stock';
+    //     } elseif ($this->stock <= 10) {
+    //         return 'Low Stock';
+    //     } else {
+    //         return 'In Stock';
+    //     }
+    // }
 
-    public function getStatusColorAttribute()
-    {
-        if ($this->stock <= 0) {
-            return 'danger';
-        } elseif ($this->stock <= 10) {
-            return 'warning';
-        } else {
-            return 'success';
-        }
-    }
+    // public function getStatusColorAttribute()
+    // {
+    //     if ($this->stock <= 0) {
+    //         return 'danger';
+    //     } elseif ($this->stock <= 10) {
+    //         return 'warning';
+    //     } else {
+    //         return 'success';
+    //     }
+    // }
 
     // Add date accessor (using created_at)
     public function getDateAttribute()

@@ -1,10 +1,14 @@
 <div class="space-y-6">
     {{-- Flash message --}}
     @if (session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-md text-sm flex items-center gap-2">
+        {{-- <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-md text-sm flex items-center gap-2">
             <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
             {{ session('message') }}
-        </div>
+        </div> --}}
+        <flux:alert type="success" class="shadow-sm max-w-50">
+            <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
+            {{ session('message') }}
+        </flux:alert>
     @endif
 
     {{--  Header --}}
@@ -17,10 +21,14 @@
                 {{ __('Manage your product inventory efficiently') }}
             </flux:subheading>
         </div>
-        <flux:button variant="primary" color="sky" size="sm" wire:click="addProduct" class="shadow-sm">
+        {{-- <flux:button variant="primary" color="sky" size="sm" wire:click="addProduct" class="shadow-sm">
             <flux:icon name="plus" class="w-4 h-4 mr-2"/>
             Product
-        </flux:button>
+        </flux:button> --}}
+        <button wire:click="addProduct" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
+            <flux:icon name="plus" class="w-4 h-4 mr-2"/>
+            {{ __('Add Product') }}
+        </button>
     </div>
 
     {{-- Filters --}}
@@ -156,7 +164,7 @@
                     <flux:table.row>
                         <flux:table.cell colspan="9" class="text-center py-8">
                             <div class="flex flex-col items-center gap-3">
-                                <flux:icon name="package" class="h-12 w-12 text-gray-400" />
+<flux:icon name="archive-box" class="h-12 w-12 text-gray-400" />
                                 <flux:heading size="lg" class="text-gray-900 dark:text-white">
                                     No products found
                                 </flux:heading>

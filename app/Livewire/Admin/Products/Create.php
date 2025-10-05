@@ -26,7 +26,6 @@ class Create extends Component
         'description' => 'nullable|string',
         'price' => 'required|numeric|min:0',
         'category_id' => 'required|integer|exists:categories,id',
-        'stock' => 'required|integer|min:0',
         'images.*.file' => 'required|mimetypes:image/jpeg,image/png,image/webp|max:2048',
     ];
 
@@ -67,7 +66,7 @@ class Create extends Component
             'description' => $this->description,
             'price' => $this->price,
             'category_id' => $this->category_id,
-            'stock' => $this->stock,
+            // 'stock' => $this->stock,
             'kodeproducts' => 'KD-' . time(),
         ]);
 

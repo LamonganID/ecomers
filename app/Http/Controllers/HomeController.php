@@ -11,8 +11,7 @@ class HomeController extends Controller
     public function index()
     {
         $featuredProducts = Products::with('category')
-            // ->has('varians', '>', 0)
-            ->where('stock', '>', 0)
+            ->has('varians', '>', 0)
             ->orderBy('created_at', 'desc')
             ->limit(8)
             ->get();

@@ -100,12 +100,12 @@
                             </h3>
                             <div class="flex items-center justify-between">
                                 <div class="flex flex-col">
-                                    <span class="text-2xl font-bold text-white">
-                                        ${{ number_format($product->price, 0, ',', '.') }}
+                                    <span class="text-xl font-bold text-white">
+                                        Rp{{ number_format($product->price, 0, ',', '.') }}
                                     </span>
-                                    @if($product->stock > 0)
+                                    @if($product->total_stock > 0)
                                         <span class="text-xs text-green-400 font-medium">
-                                            {{ $product->stock }} in stock
+                                            {{ $product->total_stock }} in stock
                                         </span>
                                     @else
                                         <span class="text-xs text-red-400 font-medium">
@@ -115,8 +115,8 @@
                                 </div>
 
                                 <a href="{{ route('products.show', $product->id) }}"
-                                   class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300 flex items-center gap-2 group/btn">
-                                    <span>View Details</span>
+                                    class="bg-transparent backdrop-blur-sm text-white px-4 py-2 rounded-full font-medium border border-red-500 hover:bg-red-500 hover:bg-opacity-20 transition-colors duration-300 flex items-center gap-2 group/btn">
+                                    <span>Details</span>
                                     <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                                     </svg>
