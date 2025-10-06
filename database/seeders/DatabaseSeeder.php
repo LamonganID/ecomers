@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
 
         \App\Models\Category::factory(4)->create();
         \App\Models\Address::factory(20)->create();
-        \App\Models\Products::factory(50)->create();
+        \App\Models\Products::factory(300)->create();
         User::factory(20)->create();
         \App\Models\Orders::factory(30)->create();
         \App\Models\OrderItems::factory(100)->create();

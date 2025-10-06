@@ -36,7 +36,7 @@
             <flux:button variant="ghost" href="{{ route('admin.faqs.index') }}">
                 {{ __('Cancel') }}
             </flux:button>
-            <flux:button type="submit" variant="primary">
+            <flux:button type="submit" variant="primary" wire:loading.attr="disabled">
                 {{ __('Create FAQ') }}
             </flux:button>
         </div>

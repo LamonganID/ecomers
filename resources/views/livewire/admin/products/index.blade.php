@@ -34,11 +34,11 @@
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
         <flux:input size="md" placeholder="Search product name or code..."
-            class="w-64" wire:model.live="search" />
+            class="w-64" wire:model.lazy="search" />
 
         <select
             class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
-            wire:model.live="categoryFilter">
+            wire:model.lazy="categoryFilter">
             <option value="">All Categories</option>
             @foreach($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -48,7 +48,7 @@
 
     {{-- Products Table --}}
     <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-        <flux:table>
+        <flux:table wire:loading.class="opacity-50 cursor-not-allowed" >
             <flux:table.head class="bg-gray-100 dark:bg-gray-800">
                 <flux:table.row>
                     <flux:table.heading class="px-4 py-3">#</flux:table.heading>
@@ -164,7 +164,7 @@
                     <flux:table.row>
                         <flux:table.cell colspan="9" class="text-center py-8">
                             <div class="flex flex-col items-center gap-3">
-<flux:icon name="archive-box" class="h-12 w-12 text-gray-400" />
+                                <flux:icon name="archive-box" class="h-12 w-12 text-gray-400" />
                                 <flux:heading size="lg" class="text-gray-900 dark:text-white">
                                     No products found
                                 </flux:heading>

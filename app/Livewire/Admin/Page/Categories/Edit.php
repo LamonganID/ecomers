@@ -17,12 +17,16 @@ class Edit extends Component
     public $slug;
     public $image;
     public $existingImage;
+    public $loading = false;
 
-    protected $rules = [
-        'name' => 'required|string|max:255',
-        'slug' => 'required|string|max:255|unique:categories,slug,' . $this->category->id,
-        'image' => 'nullable|image|max:2048',
-    ];
+    protected function rules()
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'slug' => 'required|string|max:255|unique:categories,slug,' . $this->category->id,
+            'image' => 'nullable|image|max:2048',
+        ];
+    }
 
     public function mount(Category $category)
     {

@@ -14,19 +14,36 @@ class Index extends Component
     use WithPagination;
     protected $paginationTheme = 'tailwind';
 
+    public $search = '';
+    public $confirmingDelete = false;
+    public $categoryToDelete;
+
     public function addCategory()
     {
         return $this->redirect(route('categories.create'));
     }
-    public function deleteCategory($categoryId)
+
+    public function editCategory($categoryId)
     {
-        $category = Category::find($categoryId);
+        return $this->redirect(route('categories.edit', $categoryId));
+    }
+
+    public function confirmDelete($categoryId)
+    {
+        $this->confirmingDelete = true;
+        $this->categoryToDelete = $categoryId;
+    }
+
+    public function deleteCategory()
+    {
+        $category = Category::find($this->categoryToDelete);
         if ($category) {
             $category->delete();
             session()->flash('message', 'Category deleted successfully.');
         } else {
             session()->flash('error', 'Category not found.');
         }
+        $this->confirmingDelete = false;
         $this->reload();
     }
 
@@ -36,7 +53,10 @@ class Index extends Component
     }
     public function render()
     {
-        $categories = Category::orderBy('created_at', 'desc')->paginate(10);
+        $categories = Category::when($this->search, function($query) {
+            $query->where('name', 'like', '%' . $this->search . '%')
+                  ->orWhere('slug', 'like', '%' . $this->search . '%');
+        })->orderBy('created_at', 'desc')->paginate(10);
         return view('livewire.admin.page.categories.index', compact('categories'));
     }
 }

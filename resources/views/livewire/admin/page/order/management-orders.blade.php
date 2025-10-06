@@ -21,11 +21,11 @@
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
         <flux:input size="md" placeholder="Search by customer name or order ID..."
-            class="w-72" wire:model.live="search" />
+            class="w-72" wire:model.lazy="search" />
 
         <select
             class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-            wire:model.live="statusFilter">
+            wire:model.lazy="statusFilter">
             <option value="">All Statuses</option>
             <option value="pending">Pending</option>
             <option value="processing">Processing</option>
@@ -37,7 +37,7 @@
 
     {{-- Orders Table --}}
     <div class="overflow-x-auto rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
-        <flux:table>
+        <flux:table wire:loading.class="opacity-50 cursor-not-allowed">
             <flux:table.head class="bg-gray-100 dark:bg-gray-800">
                 <flux:table.row>
                     <flux:table.heading class="px-4 py-3">#</flux:table.heading>

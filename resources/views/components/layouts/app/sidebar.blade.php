@@ -20,6 +20,10 @@
                    <flux:navlist.item icon="folder" :href="route('categories')" :current="request()->routeIs('categories')" wire:navigate>{{ __('Categories') }}</flux:navlist.item>
                     
                    <flux:navlist.item icon="shopping-cart" :href="route('orders.index')" :current="request()->routeIs('orders.index')" wire:navigate>{{ __('Orders') }}</flux:navlist.item>
+
+                   <flux:navlist.item icon="shopping-cart" :href="route('admin.faqs.index')" :current="request()->routeIs('admin.faqs.index')" wire:navigate>{{ __('faqs') }}</flux:navlist.item>
+
+                   
                 </flux:navlist.group>
             </flux:navlist>
 

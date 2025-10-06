@@ -14,6 +14,7 @@ class Create extends Component
     public $name;
     public $slug;
     public $image;
+    public $loading = false;
 
     protected $rules = [
         'name' => 'required|string|max:255',

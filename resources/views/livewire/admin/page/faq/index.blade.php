@@ -17,21 +17,30 @@
                 {{ __('Manage your FAQ content efficiently') }}
             </flux:subheading>
         </div>
-        <button wire:click="addFaq" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
-            <flux:icon name="plus" class="w-4 h-4 mr-2"/>
-            {{ __('Add FAQ') }}
+        <button wire:click="addFaq" wire:loading.attr="disabled" wire:loading.class="opacity-50 cursor-not-allowed" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
+            <span wire:loading.remove wire:target="addFaq">
+                <flux:icon name="plus" class="w-4 h-4 mr-2"/>
+                {{ __('Add FAQ') }}
+            </span>
+            <span wire:loading wire:target="addFaq" class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Loading...
+            </span>
         </button>
     </div>
 
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
         <flux:input size="md" placeholder="Search FAQs..."
-            class="w-64" wire:model.live="search" />
+            class="w-64" wire:model.live.debounce.300ms="search" />
     </div>
 
     {{-- FAQs Table --}}
     <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
-        <flux:table>
+        <flux:table wire:loading.class="opacity-50 cursor-not-allowed" wire:target="search, addFaq, confirmDelete, deleteFaq">
             <flux:table.head class="bg-gray-100 dark:bg-gray-800">
                 <flux:table.row>
                     <flux:table.heading class="px-4 py-3">#</flux:table.heading>
@@ -121,7 +130,7 @@
                 <flux:button variant="ghost" wire:click="$set('confirmingDelete', false)">
                     {{ __('Cancel') }}
                 </flux:button>
-                <flux:button variant="danger" wire:click="deleteFaq" autofocus>
+                <flux:button variant="danger" wire:click="deleteFaq" wire:loading.attr="disabled" autofocus>
                     {{ __('Delete') }}
                 </flux:button>
             </div>

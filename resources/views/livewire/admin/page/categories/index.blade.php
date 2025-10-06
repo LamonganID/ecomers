@@ -17,16 +17,25 @@
                 {{ __('Manage product categories') }}
             </flux:subheading>
         </div>
-        <button wire:click="addCategory" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
-            <flux:icon name="plus" class="w-4 h-4 mr-2"/>
-            {{ __('Add Product') }}
+        <button wire:click="addCategory" wire:loading.attr="disabled" wire:loading.class="opacity-50 cursor-not-allowed" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
+            <span wire:loading.remove wire:target="addCategory">
+                <flux:icon name="plus" class="w-4 h-4 mr-2"/>
+                {{ __('Add Product') }}
+            </span>
+            <span wire:loading wire:target="addCategory" class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Loading...
+            </span>
         </button>
     </div>
 
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
         <flux:input size="md" placeholder="Search category name..."
-            class="w-64" wire:model.live="search" />
+            class="w-64" wire:model.live.debounce.500ms="search" />
     </div>
 
     {{-- Categories Table --}}
@@ -69,7 +78,7 @@
                         {{-- Image --}}
                         <flux:table.cell>
                             @if ($category->path_gambar)
-                                <img src="{{ asset('storage/' . $category->path_gambar) }}" alt="{{ $category->name }}" class="w-16 h-16 object-cover rounded" />
+                                <img src="{{ asset('storage/' . $category->path_gambar) }}" alt="{{ $category->name }}" class="w-16 h-16 object-cover rounded" loading="lazy" />
                             @else
                                 <div class="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded flex items-center justify-center">
                                     <flux:icon name="image" class="w-6 h-6 text-gray-400" />
@@ -83,11 +92,13 @@
                                 <flux:dropdown position="bottom" align="end">
                                     <flux:button variant="ghost" size="sm" icon="ellipsis-vertical" />
                                     <flux:menu>
-                                        <flux:menu.item as="button" wire:click="editCategory({{ $category->id }})" icon="pencil">
-                                            Edit
+                                        <flux:menu.item as="button" wire:click="editCategory({{ $category->id }})" wire:loading.attr="disabled" wire:loading.class="opacity-50" icon="pencil">
+                                            <span wire:loading.remove>Edit</span>
+                                            <span wire:loading>Editing...</span>
                                         </flux:menu.item>
-                                        <flux:menu.item as="button" wire:click="confirmDelete({{ $category->id }})" icon="trash">
-                                            Delete
+                                        <flux:menu.item as="button" wire:click="confirmDelete({{ $category->id }})" wire:loading.attr="disabled" wire:loading.class="opacity-50" icon="trash">
+                                            <span wire:loading.remove>Delete</span>
+                                            <span wire:loading>Deleting...</span>
                                         </flux:menu.item>
                                     </flux:menu>
                                 </flux:dropdown>
@@ -131,8 +142,9 @@
                 <flux:button variant="ghost" wire:click="$set('confirmingDelete', false)">
                     {{ __('Cancel') }}
                 </flux:button>
-                <flux:button variant="danger" wire:click="deleteCategory" autofocus>
-                    {{ __('Delete') }}
+                <flux:button variant="danger" wire:click="deleteCategory" wire:loading.attr="disabled" wire:loading.class="opacity-50" autofocus>
+                    <span wire:loading.remove>{{ __('Delete') }}</span>
+                    <span wire:loading>Deleting...</span>
                 </flux:button>
             </div>
         </div>

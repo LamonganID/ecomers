@@ -46,6 +46,7 @@ class Index extends Component
             $query->where('question', 'like', '%' . $this->search . '%')
                   ->orWhere('answer', 'like', '%' . $this->search . '%');
         })
+        ->orderBy('order')
         ->paginate(10);
 
         return view('livewire.admin.page.faq.index', [

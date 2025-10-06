@@ -15,7 +15,7 @@ class Index extends Component
 {
 
     use WithPagination;
-    protected $paginationTheme = 'tailwind';
+    // protected $paginationTheme = 'tailwind';
     public $search = '';
     public $categoryFilter = '';
     public $sortBy = 'created_at';
