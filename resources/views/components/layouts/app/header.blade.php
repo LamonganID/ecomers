@@ -24,7 +24,7 @@
 
                 {{-- <flux:navbar.item icon="cube" :href="route('admin.page.varians.index')" :current="request()->routeIs('admin.page.varians.*')" wire:navigate>{{ __('Varians') }}</flux:navbar.item> --}}
 
-                <flux:navlist.item icon="shopping-cart" :href="route('admin.faqs.index')" :current="request()->routeIs('admin.faqs.index')" wire:navigate>{{ __('faqs') }}</flux:navlist.item>
+                <flux:navlist.item icon="question-mark-circle" :href="route('admin.faqs.index')" :current="request()->routeIs('admin.faqs.index')" wire:navigate>{{ __('faqs') }}</flux:navlist.item>
             </flux:navbar>
 
             <flux:spacer />
@@ -114,6 +114,7 @@
                     <flux:navlist.item icon="layout-grid" :href="route('admin.products.index')" :current="request()->routeIs('admin.products.*')" wire:navigate>{{ __('Products') }}</flux:navlist.item>
                     <flux:navlist.item icon="folder" :href="route('categories')" :current="request()->routeIs('categories')" wire:navigate>{{ __('Categories') }}</flux:navlist.item>
                     <flux:navlist.item icon="shopping-cart" :href="route('orders.index')" :current="request()->routeIs('orders.index')" wire:navigate>{{ __('Orders') }}</flux:navlist.item>
+                    <flux:navlist.item icon="question-mark-circle" :href="route('admin.faqs.index')" :current="request()->routeIs('admin.faqs.index')" wire:navigate>{{ __('faqs') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 
