@@ -24,7 +24,7 @@
     <div>
       <h3 class="text-lg font-semibold text-gold mb-4">Bantuan</h3>
       <ul class="space-y-2 text-sm">
-        <li><a href="#" class="hover:text-red-600 transition">FAQ</a></li>
+        <li><a href="{{ route('faq') }}" class="hover:text-red-600 transition">FAQ</a></li>
         <li><a href="#" class="hover:text-red-600 transition">Pengembalian</a></li>
         <li><a href="#" class="hover:text-red-600 transition">Kebijakan Privasi</a></li>
         <li><a href="#" class="hover:text-red-600 transition">Syarat & Ketentuan</a></li>

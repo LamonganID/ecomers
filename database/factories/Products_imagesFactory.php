@@ -19,7 +19,7 @@ class Products_imagesFactory extends Factory
         return [
             //
             'product_id' => \App\Models\Products::inRandomOrder()->first()->id ?? 1,
-            'image_path' => $this->faker->imageUrl(640, 480, 'products', true),
+            'image_path' => $this->faker->imageUrl(640, 480, 'products', true,'Faker'),
             'is_primary' => $this->faker->boolean(20),
         ];
     }

@@ -9,7 +9,7 @@
     {{-- Header --}}
     <div class="flex items-center justify-between">
         <div>
-            <flux:heading size="2xl" class="font-bold text-gray-800 dark:text-gray-100">
+            <flux:heading size="xl" class="font-bold text-gray-800 dark:text-gray-100">
                 {{ __('Orders') }}
             </flux:heading>
             <flux:subheading class="text-gray-500 dark:text-gray-400">

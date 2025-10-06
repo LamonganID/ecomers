@@ -1,5 +1,5 @@
 <div class="space-y-6">
-    <form wire:submit.prevent="save" class="space-y-6">
+    <form wire:submit="save" class="space-y-6">
 
         {{-- Message --}}
         @if (session()->has('message'))
@@ -12,7 +12,7 @@
         <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
             <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                     <label class="block mb-1 font-medium">Name</label>
                     <input type="text" wire:model.live="name"
@@ -138,7 +138,7 @@
     </form>
 
     {{-- Product Preview --}}
-    <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6">
+    {{-- <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6">
         <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Product Preview</h2>
 
         <article class="bg-gray-900 rounded-2xl shadow-lg overflow-hidden border border-gray-700 max-w-sm mx-auto">
@@ -183,7 +183,7 @@
                 </div>
             </div>
         </article>
-    </div>
+    </div> --}}
 
     <script>
     document.addEventListener('livewire:loaded', () => {

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\FaqController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 use App\Livewire\Admin\Products\Index;
@@ -9,6 +10,7 @@ use App\Livewire\Admin\Products\Index;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'customers.page.about')->name('about');
+Route::get('/faq', [FaqController::class, 'index'])->name('faq');
 Route::get('/shop', [ProductsController::class, 'index'])->name('shop');
 Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
 Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
@@ -57,6 +59,13 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     });
 
     Route::get('admin/orders', \App\Livewire\Admin\Page\Order\ManagementOrders::class)->name('orders.index');
+
+    // FAQs
+    Route::prefix('admin/faqs')->group(function () {
+        Route::get('/', \App\Livewire\Admin\Page\Faq\Index::class)->name('admin.faqs.index');
+        Route::get('/create', \App\Livewire\Admin\Page\Faq\Create::class)->name('admin.faqs.create');
+        Route::get('/{faq}/edit', \App\Livewire\Admin\Page\Faq\Edit::class)->name('admin.faqs.edit');
+    });
 });
 
 Route::middleware(['auth'])->group(function () {
