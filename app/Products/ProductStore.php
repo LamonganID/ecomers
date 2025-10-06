@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Flux;
+namespace App\Products;
 
 use App\Models\Products;
 use Illuminate\Support\Collection;

@@ -18,7 +18,7 @@ class Edit extends Component
     public $description = '';
     public $price = 0;
     public $category_id = null;
-    public $stock = 0;
+    // public $stock = 0;
     public $images = [];
     public $existingImages = [];
     public $varians = [];
@@ -29,7 +29,7 @@ class Edit extends Component
         'description' => 'nullable|string',
         'price' => 'required|numeric|min:0',
         'category_id' => 'required|integer|exists:categories,id',
-        'stock' => 'required|integer|min:0',
+        // 'stock' => 'required|integer|min:0',
         'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
     ];
 
@@ -41,7 +41,7 @@ class Edit extends Component
         $this->description = $product->description;
         $this->price = $product->price;
         $this->category_id = $product->category_id;
-        $this->stock = $product->stock;
+        // $this->stock = $product->stock;
         $this->existingImages = $product->images->toArray();
         $this->varians = $product->varians->map(function ($varian) {
             return [
@@ -78,7 +78,7 @@ class Edit extends Component
             'description' => $this->description,
             'price' => $this->price,
             'category_id' => $this->category_id,
-            'stock' => $this->stock,
+            // 'stock' => $this->stock,
         ]);
 
         // Handle new images

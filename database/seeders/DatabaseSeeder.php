@@ -80,14 +80,14 @@ class DatabaseSeeder extends Seeder
         ]);
 
         \App\Models\Category::factory(4)->create();
-        \App\Models\Address::factory(20)->create();
+        \App\Models\Address::factory(100)->create();
         \App\Models\Products::factory(300)->create();
-        User::factory(20)->create();
-        \App\Models\Orders::factory(30)->create();
+        User::factory(100)->create();
+        \App\Models\Orders::factory(100)->create();
         \App\Models\OrderItems::factory(100)->create();
-        \App\Models\Varian::factory(100)->create();
+        \App\Models\Varian::factory(300)->create();
         Products_images::factory(100)->create();
-        Payment::factory(50)->create();
+        Payment::factory(100)->create();
         \App\Models\Carts::factory(20)->create();
         \App\Models\CartItems::factory(100)->create();
     }

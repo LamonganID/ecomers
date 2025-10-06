@@ -1,103 +1,206 @@
 <div class="space-y-6">
-    <div class="flex items-center justify-between">
-        <h1 class="text-2xl font-bold">Edit Product</h1>
-        <x-button wire:click="update" class="bg-blue-600 hover:bg-blue-700 text-white">Update</x-button>
-    </div>
+    <form wire:submit="update" class="space-y-6">
 
-    <form wire:submit.prevent="update" class="space-y-6">
-        <div class="grid md:grid-cols-2 gap-6">
-            <!-- Product Info -->
-            <div class="space-y-4">
+        {{-- Message --}}
+        @if (session()->has('message'))
+            <div class="bg-green-100 text-green-700 p-3 rounded-lg">
+                {{ session('message') }}
+            </div>
+        @endif
+
+        {{-- Product Info --}}
+        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
+            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium">Product Name</label>
-                    <input type="text" wire:model.live="name" class="w-full border rounded p-2">
+                    <label class="block mb-1 font-medium">Name</label>
+                    <input type="text" wire:model.live="name"
+                        class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 dark:bg-zinc-800 dark:border-zinc-700">
+                    @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium">Slug</label>
-                    <input type="text" wire:model="slug" class="w-full border rounded p-2" readonly>
+                    <label class="block mb-1 font-medium">Slug</label>
+                    <input type="text" wire:model="slug" readonly
+                        class="w-full border rounded-lg px-3 py-2 bg-gray-100 dark:bg-zinc-700 dark:text-gray-300">
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium">Price</label>
-                    <input type="number" wire:model="price" class="w-full border rounded p-2">
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium">Category</label>
-                    <select wire:model="category_id" class="w-full border rounded p-2">
+                    <label class="block mb-1 font-medium">Category</label>
+                    <select wire:model="category_id"
+                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
                         <option value="">-- Select Category --</option>
-                        @foreach($categories as $cat)
-                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
                         @endforeach
                     </select>
+                    @error('category_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium">Stock</label>
-                    <input type="number" wire:model="stock" class="w-full border rounded p-2">
+                    <label class="block mb-1 font-medium">Price (Rp)</label>
+                    <input type="number" wire:model="price"
+                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
+                    @error('price') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                </div>
+
+                <div>
+                    <label class="block mb-1 font-medium">Stock</label>
+                    <input type="number" wire:model="stock"
+                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
+                    @error('stock') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
             </div>
 
-            <!-- Images -->
-            <div class="space-y-4">
-                <label class="block text-sm font-medium">Existing Images</label>
-
-                @if($existingImages)
-                    <div class="grid grid-cols-3 gap-3">
-                        @foreach($existingImages as $img)
-                            <div class="relative border rounded overflow-hidden">
-                                <img src="{{ asset('storage/'.$img['image_path']) }}" class="w-full h-32 object-cover">
-                                
-                                @if($img['is_primary'])
-                                    <span class="absolute top-1 right-1 bg-green-600 text-white text-xs px-2 py-1 rounded">Primary</span>
-                                @else
-                                    <button wire:click.prevent="$dispatch('setPrimary', {{ $img['id'] }})"
-                                        class="absolute top-1 right-1 bg-gray-700 text-white text-xs px-2 py-1 rounded hover:bg-blue-600">
-                                        Set Primary
-                                    </button>
-                                @endif
-
-                                <button wire:click.prevent="removeImage({{ $img['id'] }})"
-                                    class="absolute bottom-1 right-1 bg-red-600 text-white text-xs px-2 py-1 rounded">
-                                    Delete
-                                </button>
-                            </div>
-                        @endforeach
-                    </div>
-                @endif
-
-                <div class="mt-4">
-                    <label class="block text-sm font-medium">Add New Images</label>
-                    <input type="file" wire:model="images" multiple class="w-full border p-2 rounded">
-                    @if($images)
-                        <div class="grid grid-cols-3 gap-3 mt-2">
-                            @foreach($images as $image)
-                                <img src="{{ $image->temporaryUrl() }}" class="rounded shadow w-full h-32 object-cover">
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
+            <div>
+                <label class="block mb-1 font-medium">Description</label>
+                <textarea wire:model="description" rows="4"
+                    class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700"></textarea>
+                @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
         </div>
 
-        <!-- Variants -->
-        <div class="border-t pt-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold">Variants</h2>
-                <x-button wire:click.prevent="addVariant" class="bg-gray-200 hover:bg-gray-300 text-sm">Add Variant</x-button>
-            </div>
+        {{-- Product Images --}}
+        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
+            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Images</h2>
 
-            <div class="space-y-3 mt-3">
-                @foreach($varians as $index => $variant)
-                    <div class="grid md:grid-cols-4 gap-3">
-                        <input type="text" wire:model="varians.{{ $index }}.size" placeholder="Size" class="border rounded p-2">
-                        <input type="text" wire:model="varians.{{ $index }}.color" placeholder="Color" class="border rounded p-2">
-                        <input type="number" wire:model="varians.{{ $index }}.stock" placeholder="Stock" class="border rounded p-2">
-                        <x-button wire:click.prevent="removeVariant({{ $index }})" class="bg-red-600 hover:bg-red-700 text-white">Remove</x-button>
+            @error('images.*.file') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+
+            {{-- Existing Images --}}
+            @if($existingImages)
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    @foreach($existingImages as $img)
+                        <div class="image-card border-2 border-solid border-gray-300 dark:border-zinc-600 rounded-lg p-4 text-center relative">
+                            <img src="{{ asset('storage/'.$img['image_path']) }}" class="w-full h-32 object-cover rounded mx-auto">
+                            @if($img['is_primary'])
+                                <span class="absolute top-1 right-1 bg-green-600 text-white text-xs px-2 py-1 rounded">Primary</span>
+                            @else
+                                <button wire:click.prevent="$dispatch('setPrimary', {{ $img['id'] }})"
+                                    class="absolute top-1 right-1 bg-gray-700 text-white text-xs px-2 py-1 rounded hover:bg-blue-600">
+                                    Set Primary
+                                </button>
+                            @endif
+                            <button wire:click.prevent="removeImage({{ $img['id'] }})"
+                                class="absolute bottom-1 right-1 bg-red-600 text-white text-xs px-2 py-1 rounded">
+                                Delete
+                            </button>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+
+            {{-- Add New Images --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="image-upload-grid">
+                @foreach ($images as $index => $image)
+                    <div class="image-card border-2 border-dashed border-gray-300 dark:border-zinc-600 rounded-lg p-4 text-center relative hover:border-blue-400 transition-colors">
+                        <div class="drop-zone" data-index="{{ $index }}">
+                            <input type="file" wire:model="images.{{ $index }}.file" class="hidden" id="file-input-{{ $index }}" accept="image/*">
+                            <div class="preview-area mb-2">
+                                <img id="preview-{{ $index }}" class="max-w-full h-32 object-cover rounded mx-auto hidden">
+                                <div class="upload-icon text-gray-400">
+                                    <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <p class="text-sm">Drop image here or click to select</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="document.getElementById('file-input-{{ $index }}').click()" class="text-blue-500 text-sm hover:text-blue-700">Select Image</button>
+                        </div>
+                        <div class="mt-2 space-y-2">
+                            <input type="text" wire:model="images.{{ $index }}.alt" placeholder="Alt text" class="w-full border rounded px-2 py-1 text-sm dark:bg-zinc-700 dark:border-zinc-600">
+                            <label class="flex items-center justify-center text-sm">
+                                <input type="checkbox" wire:model="images.{{ $index }}.is_primary" class="mr-2"> Primary
+                            </label>
+                            <button type="button" wire:click="removeImage({{ $index }})" class="text-red-500 text-sm absolute top-2 right-2 hover:text-red-700">×</button>
+                        </div>
                     </div>
                 @endforeach
             </div>
+
+            <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
+        </div>
+
+        {{-- Variants --}}
+        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Variants</h2>
+                <button type="button" wire:click="addVariant"
+                    class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700">+ Add Variant</button>
+            </div>
+
+            @foreach ($varians as $index => $varian)
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end border p-3 rounded-lg bg-gray-50 dark:bg-zinc-800">
+                    <div>
+                        <label class="block mb-1 font-medium">Size</label>
+                        <input type="text" wire:model="varians.{{ $index }}.size"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-medium">Color</label>
+                        <input type="text" wire:model="varians.{{ $index }}.color"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-medium">Stock</label>
+                        <input type="number" wire:model="varians.{{ $index }}.stock"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <button type="button" wire:click="removeVariant({{ $index }})"
+                            class="bg-red-600 text-white px-3 py-2 rounded-lg hover:bg-red-700">Remove</button>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Submit --}}
+        <div class="flex justify-end">
+            <button type="submit"
+                class="bg-green-600 text-white px-5 py-2.5 rounded-lg hover:bg-green-700">Update Product</button>
         </div>
     </form>
+
+    <script>
+    document.addEventListener('livewire:loaded', () => {
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            const index = zone.dataset.index;
+            const fileInput = document.getElementById(`file-input-${index}`);
+            const preview = document.getElementById(`preview-${index}`);
+            const uploadIcon = zone.querySelector('.upload-icon');
+
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.closest('.image-card').classList.add('border-blue-500');
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.closest('.image-card').classList.remove('border-blue-500');
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.closest('.image-card').classList.remove('border-blue-500');
+                const files = e.dataTransfer.files;
+                if (files.length) {
+                    fileInput.files = files;
+                    fileInput.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            });
+
+            fileInput.addEventListener('change', () => {
+                const file = fileInput.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preview.src = e.target.result;
+                        preview.classList.remove('hidden');
+                        uploadIcon.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+    });
+    </script>
 </div>

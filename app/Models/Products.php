@@ -46,29 +46,7 @@ class Products extends Model
         return $this->hasMany(CartItems::class);
     }
 
-    // Add status functionality
-    // public function getStatusAttribute()
-    // {
-    //     if ($this->stock <= 0) {
-    //         return 'Out of Stock';
-    //     } elseif ($this->stock <= 10) {
-    //         return 'Low Stock';
-    //     } else {
-    //         return 'In Stock';
-    //     }
-    // }
-
-    // public function getStatusColorAttribute()
-    // {
-    //     if ($this->stock <= 0) {
-    //         return 'danger';
-    //     } elseif ($this->stock <= 10) {
-    //         return 'warning';
-    //     } else {
-    //         return 'success';
-    //     }
-    // }
-
+    
     // Add date accessor (using created_at)
     public function getDateAttribute()
     {

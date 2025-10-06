@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Flux;
+namespace App\Products;
 
 class ProductActions
 {

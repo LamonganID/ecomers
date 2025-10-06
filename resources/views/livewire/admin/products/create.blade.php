@@ -12,7 +12,7 @@
         <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
             <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block mb-1 font-medium">Name</label>
                     <input type="text" wire:model.live="name"
@@ -45,12 +45,12 @@
                     @error('price') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
 
-                <div>
+                {{-- <div>
                     <label class="block mb-1 font-medium">Stock</label>
                     <input type="number" wire:model="stock"
                         class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
                     @error('stock') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
+                </div> --}}
             </div>
 
             <div>

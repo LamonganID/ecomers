@@ -28,7 +28,6 @@
     <div class="flex flex-wrap gap-4 items-center">
         <flux:input size="md" placeholder="Search product name or code..."
             class="w-64" wire:model.lazy="search" />
-
         <select
             class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
             wire:model.lazy="categoryFilter">
@@ -36,6 +35,14 @@
             @foreach($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
             @endforeach
+        </select>
+        <select
+            class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
+            wire:model.lazy="stockFilter">
+            <option value="">All Stock</option>
+            <option value="in_stock">In Stock</option>
+            <option value="low_stock">Low Stock</option>
+            <option value="out_of_stock">Out of Stock</option>
         </select>
     </div>
 
@@ -145,9 +152,7 @@
                                         <flux:menu.item href="{{ route('admin.products.edit', $product) }}" icon="pencil">
                                             Edit
                                         </flux:menu.item>
-                                <flux:menu.item as="button" wire:click="confirmDelete({{ $product->id }})" icon="trash">
-                                    Delete
-                                </flux:menu.item>
+                                        <flux:menu.item variant="danger" icon="trash" wire:click="confirmDelete({{ $product->id }})">Delete</flux:menu.item>
                                     </flux:menu>
                                 </flux:dropdown>
                             </div>

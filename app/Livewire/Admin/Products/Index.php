@@ -2,13 +2,13 @@
 
 namespace App\Livewire\Admin\Products;
 
+use App\Models\Varian;
 use Livewire\Component;
 use App\Models\Products;
-use App\Flux\ProductStore;
-use App\Flux\ProductDispatcher;
-use App\Flux\ProductActions;
 use Livewire\WithPagination;
 use Livewire\Attributes\Title;
+use App\Products\ProductActions;
+use App\Products\ProductDispatcher;
 
 #[Title('Products Management')]
 class Index extends Component
@@ -19,10 +19,10 @@ class Index extends Component
     public $search = '';
     public $categoryFilter = '';
     public $sortBy = 'created_at';
+    public $stockFilter = '';
     public $sortDirection = 'desc';
     public $confirmingDelete = false;
     public $productToDelete;
-
     public $confirmingDeleteVarian = false;
     public $varianToDelete;
 
@@ -67,7 +67,7 @@ class Index extends Component
         if ($varianId) {
             $this->varianToDelete = $varianId;
         }
-        \App\Models\Varian::find($this->varianToDelete)?->delete();
+        Varian::find($this->varianToDelete)?->delete();
         $this->confirmingDeleteVarian = false;
         $this->varianToDelete = null;
     }
@@ -89,6 +89,24 @@ class Index extends Component
         $this->resetPage();
     }
 
+    public function getStockFilterOptions()
+    {
+        return [
+            '' => 'All',
+            'in_stock' => 'In Stock',
+            'low_stock'=>'Low Stock',
+            'out_of_stock' => 'Out of Stock',
+        ];
+    }
+
+    public function resetFilters()
+    {
+        $this->search = '';
+        $this->categoryFilter = '';
+        $this->stockFilter = '';
+        $this->resetPage();
+    }
+
     public function render()
     {
         $products = Products::with(['category', 'varians', 'images'])
@@ -98,6 +116,15 @@ class Index extends Component
             })
             ->when($this->categoryFilter, function ($query) {
                 $query->where('category_id', $this->categoryFilter);
+            })
+            ->when($this->stockFilter === 'in_stock', function ($query) {
+                $query->whereRaw('(products.stock + COALESCE((SELECT SUM(stock) FROM varians WHERE varians.product_id = products.id), 0)) > 10');
+            })
+            ->when($this->stockFilter === 'low_stock', function ($query) {
+                $query->whereRaw('(products.stock + COALESCE((SELECT SUM(stock) FROM varians WHERE varians.product_id = products.id), 0)) BETWEEN 1 AND 10');
+            })
+            ->when($this->stockFilter === 'out_of_stock', function ($query) {
+                $query->whereRaw('(products.stock + COALESCE((SELECT SUM(stock) FROM varians WHERE varians.product_id = products.id), 0)) <= 0');
             })
             ->orderBy($this->sortBy, $this->sortDirection)
             ->paginate(10);
