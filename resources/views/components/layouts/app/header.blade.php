@@ -22,7 +22,7 @@
                     
                 <flux:navbar.item icon="shopping-cart" :href="route('orders.index')" :current="request()->routeIs('orders.index')" wire:navigate>{{ __('Orders') }}</flux:navbar.item>
 
-                <flux:navbar.item icon="cube" :href="route('admin.page.varians.index')" :current="request()->routeIs('admin.page.varians.*')" wire:navigate>{{ __('Varians') }}</flux:navbar.item>
+                {{-- <flux:navbar.item icon="cube" :href="route('admin.page.varians.index')" :current="request()->routeIs('admin.page.varians.*')" wire:navigate>{{ __('Varians') }}</flux:navbar.item> --}}
 
                 <flux:navlist.item icon="shopping-cart" :href="route('admin.faqs.index')" :current="request()->routeIs('admin.faqs.index')" wire:navigate>{{ __('faqs') }}</flux:navlist.item>
             </flux:navbar>

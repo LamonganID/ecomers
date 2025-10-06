@@ -11,7 +11,7 @@
             @error('slug') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
         </div>
         <div class="mb-4">
-            <flux:file-upload id="image" label="Category Image" wire:model="image" />
+            <flux:input type="file" id="image" label="Category Image" wire:model="image" />
             @error('image') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
         </div>
         <div class="flex items-center justify-between">
@@ -25,10 +25,10 @@
                     Creating...
                 </span>
             </flux:button>
-            <flux:button type="button" variant="secondary" wire:click="cancel">
+            <flux:button type="button" variant="outline" wire:click="cancel">
                 Cancel
             </flux:button>
-            <flux:button type="button" variant="secondary" wire:click="resetForm">
+            <flux:button type="button" variant="outline" wire:click="resetForm">
                 Reset
             </flux:button>
         </div>
