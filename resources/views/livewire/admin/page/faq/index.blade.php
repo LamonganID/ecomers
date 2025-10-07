@@ -1,33 +1,28 @@
 <div class="space-y-6">
     {{-- Flash message --}}
-    @if (session()->has('message'))
-        <flux:alert type="success" class="shadow-sm max-w-50">
-            <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
-            {{ session('message') }}
-        </flux:alert>
-    @endif
+    <livewire:admin.components.flash-message />
 
-    {{-- Header --}}
-    <div class="flex items-center justify-between">
+    {{--  Header --}}
+    <livewire:admin.components.page-header
+        title="FAQs"
+        subtitle="Manage your FAQ content efficiently"
+        addAction="addFaq"
+        addLabel="Add FAQ">
         <div>
-            <flux:heading size="xl" class="font-bold text-gray-900 dark:text-white">
-                {{ __('FAQs') }}
-            </flux:heading>
-            <flux:subheading class="text-gray-500 dark:text-gray-400">
-                {{ __('Manage your FAQ content efficiently') }}
-            </flux:subheading>
+            <flux:input size="md" placeholder="Search FAQs..."
+                class="w-full" wire:model.lazy="search" />
         </div>
-        <button wire:click="addFaq" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
-            <flux:icon name="plus" class="w-4 h-4 mr-2"/>
-            {{ __('Add Faq') }}
-        </button>
-    </div>
+        <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+            <button type="button"
+                class="text-xs text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                wire:click="resetFilters">
+                Clear filters
+            </button>
+        </div>
+    </livewire:admin.components.page-header>
 
-    {{-- Filters --}}
-    <div class="flex flex-wrap gap-4 items-center">
-        <flux:input size="md" placeholder="Search FAQs..."
-            class="w-64" wire:model.live.debounce.300ms="search" />
-    </div>
+    {{-- Statistics --}}
+    <livewire:admin.partials.statistic />
 
     {{-- FAQs Table --}}
     <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
@@ -38,6 +33,8 @@
                     <flux:table.heading class="px-4 py-3">Question</flux:table.heading>
                     <flux:table.heading class="px-4 py-3">Answer</flux:table.heading>
                     <flux:table.heading class="px-4 py-3">Order</flux:table.heading>
+                    <flux:table.heading sortable :sorted="$sortBy === 'created_at'" :direction="$sortDirection"
+                        wire:click="sort('created_at')" class="px-4 py-3">Date</flux:table.heading>
                     <flux:table.heading class="px-4 py-3 text-right">Actions</flux:table.heading>
                 </flux:table.row>
             </flux:table.head>
@@ -67,41 +64,33 @@
                             {{ $faq->order }}
                         </flux:table.cell>
 
+                        {{-- Date --}}
+                        <flux:table.cell class="text-sm text-gray-600 dark:text-gray-400">
+                            {{ $faq->created_at->format('Y-m-d') }}
+                        </flux:table.cell>
+
                         {{-- Actions --}}
                         <flux:table.cell>
                             <div class="flex justify-end">
-                                <flux:dropdown position="bottom" align="end">
-                                    <flux:button variant="ghost" size="sm" icon="ellipsis-vertical" />
-                                    <flux:menu>
-                                        <flux:menu.item href="{{ route('admin.faqs.edit', $faq) }}" icon="pencil">
-                                            Edit
-                                        </flux:menu.item>
-                                        <flux:menu.item as="button" wire:click="confirmDelete({{ $faq->id }})" icon="trash">
-                                            Delete
-                                        </flux:menu.item>
-                                    </flux:menu>
-                                </flux:dropdown>
+                                <x-admin.components.action-dropdown>
+                                    <flux:menu.item href="{{ route('admin.faqs.edit', $faq) }}" icon="pencil">
+                                        Edit
+                                    </flux:menu.item>
+                                    <flux:menu.item as="button" wire:click="confirmDelete({{ $faq->id }})" icon="trash">
+                                        Delete
+                                    </flux:menu.item>
+                                </x-admin.components.action-dropdown>
                             </div>
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
-                    <flux:table.row>
-                        <flux:table.cell colspan="5" class="text-center py-8">
-                            <div class="flex flex-col items-center gap-3">
-                                <flux:icon name="archive-box" class="h-12 w-12 text-gray-400" />
-                                <flux:heading size="lg" class="text-gray-900 dark:text-white">
-                                    No FAQs found
-                                </flux:heading>
-                                <p class="text-sm text-gray-500 dark:text-gray-400">
-                                    Get started by creating your first FAQ.
-                                </p>
-                                <flux:button variant="primary" wire:click="addFaq">
-                                    <flux:icon name="plus" class="w-4 h-4 mr-2" />
-                                    Add FAQ
-                                </flux:button>
-                            </div>
-                        </flux:table.cell>
-                    </flux:table.row>
+                    <livewire:admin.components.empty-state
+                        icon="archive-box"
+                        title="No FAQs found"
+                        message="Get started by creating your first FAQ."
+                        action="addFaq"
+                        actionLabel="Add FAQ"
+                        colspan="6" />
                 @endforelse
             </flux:table.body>
         </flux:table>
@@ -113,18 +102,8 @@
     </div>
 
     {{-- Delete Confirmation Modal --}}
-    <flux:modal wire:model="confirmingDelete" max-width="sm" dismissible>
-        <div class="p-6">
-            <flux:heading size="lg" class="mb-4">{{ __('Confirm Delete') }}</flux:heading>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ __('Are you sure you want to delete this FAQ? This action cannot be undone.') }}</p>
-            <div class="flex justify-end gap-3">
-                <flux:button variant="ghost" wire:click="$set('confirmingDelete', false)">
-                    {{ __('Cancel') }}
-                </flux:button>
-                <flux:button variant="danger" wire:click="deleteFaq" wire:loading.attr="disabled" autofocus>
-                    {{ __('Delete') }}
-                </flux:button>
-            </div>
-        </div>
-    </flux:modal>
+    <x-admin.components.delete-modal
+        model="confirmingDelete"
+        itemType="FAQ"
+        deleteAction="deleteFaq" />
 </div>

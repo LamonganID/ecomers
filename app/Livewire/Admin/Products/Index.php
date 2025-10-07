@@ -34,6 +34,12 @@ class Index extends Component
         return $this->redirect(route('admin.products.create'));
     }
 
+    public function getRowNumberAttribute()
+    {
+        return ($this->products->currentPage() - 1) * $this->products->perPage() + $this->loop->iteration;
+    }
+
+
     public function editProduct($productId)
     {
         return $this->redirect(route('admin.products.edit', $productId));

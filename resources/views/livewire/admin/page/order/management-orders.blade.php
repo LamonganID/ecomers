@@ -18,6 +18,9 @@
         </div>
     </div>
 
+    {{-- Statistics --}}
+    <livewire:admin.partials.statistic />
+
     {{-- Filters --}}
     <div class="flex flex-wrap gap-4 items-center">
         <flux:input size="md" placeholder="Search by customer name or order ID..."

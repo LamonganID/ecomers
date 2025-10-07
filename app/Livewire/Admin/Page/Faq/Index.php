@@ -13,6 +13,8 @@ class Index extends Component
     use WithPagination;
     protected $paginationTheme = 'tailwind';
     public $search = '';
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
     public $confirmingDelete = false;
     public $faqToDelete;
 
@@ -40,13 +42,30 @@ class Index extends Component
         session()->flash('message', 'FAQ deleted successfully.');
     }
 
+    public function sort($column)
+    {
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
+        $this->resetPage();
+    }
+
+    public function resetFilters()
+    {
+        $this->search = '';
+        $this->resetPage();
+    }
+
     public function render()
     {
         $faqs = Faq::when($this->search, function ($query) {
             $query->where('question', 'like', '%' . $this->search . '%')
                   ->orWhere('answer', 'like', '%' . $this->search . '%');
         })
-        ->orderBy('order')
+        ->orderBy($this->sortBy, $this->sortDirection)
         ->paginate(10);
 
         return view('livewire.admin.page.faq.index', [

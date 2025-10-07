@@ -9,9 +9,7 @@
         @endif
 
         {{-- Product Info --}}
-        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
-
+        <livewire:admin.components.form-section title="Product Information" subtitle="Fields marked required must be filled">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block mb-1 font-medium">Name</label>
@@ -59,11 +57,10 @@
                     class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700"></textarea>
                 @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
-        </div>
+        </livewire:admin.components.form-section>
 
         {{-- Upload Images --}}
-        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Images</h2>
+        <livewire:admin.components.form-section title="Product Images" subtitle="Up to 3 images recommended">
 
             @error('images.*.file') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
 
@@ -94,13 +91,14 @@
                 @endforeach
             </div>
 
-            <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
-        </div>
+            <div class="flex justify-end">
+                <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
+            </div>
+        </livewire:admin.components.form-section>
 
         {{-- Variants --}}
-        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <div class="flex justify-between items-center">
-                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Variants</h2>
+        <livewire:admin.components.form-section title="Variants">
+            <div class="flex justify-end mb-4">
                 <button type="button" wire:click="addVariant"
                     class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700">+ Add Variant</button>
             </div>
@@ -128,7 +126,7 @@
                     </div>
                 </div>
             @endforeach
-        </div>
+        </livewire:admin.components.form-section>
 
         {{-- Submit --}}
         <div class="flex justify-end">
@@ -137,126 +135,4 @@
         </div>
     </form>
 
-    {{-- Product Preview --}}
-    {{-- <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6">
-        <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Product Preview</h2>
-
-        <article class="bg-gray-900 rounded-2xl shadow-lg overflow-hidden border border-gray-700 max-w-sm mx-auto">
-            <div class="relative overflow-hidden">
-                <img id="product-preview-image" src="/images/placeholder.jpg" alt="Product Preview" class="w-full h-64 object-cover">
-            </div>
-
-            <div class="p-5">
-                <div class="mb-2">
-                    <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold">
-                        @if($category_id)
-                            {{ \App\Models\Category::find($category_id)->name ?? 'General' }}
-                        @else
-                            General
-                        @endif
-                    </span>
-                </div>
-
-                <h3 class="text-lg font-bold text-white mb-2 line-clamp-2">
-                    {{ $name ?: 'Product Name' }}
-                </h3>
-
-                <div class="flex items-center justify-between">
-                    <div class="flex flex-col">
-                        <span class="text-2xl font-bold text-white">
-                            Rp {{ number_format($price, 0, ',', '.') }}
-                        </span>
-                        @if($stock > 0)
-                            <span class="text-xs text-green-400 font-medium">
-                                {{ $stock }} in stock
-                            </span>
-                        @else
-                            <span class="text-xs text-red-400 font-medium">
-                                Out of stock
-                            </span>
-                        @endif
-                    </div>
-
-                    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300">
-                        View Details
-                    </button>
-                </div>
-            </div>
-        </article>
-    </div> --}}
-
-    <script>
-    document.addEventListener('livewire:loaded', () => {
-        document.querySelectorAll('.drop-zone').forEach(zone => {
-            const index = zone.dataset.index;
-            const fileInput = document.getElementById(`file-input-${index}`);
-            const preview = document.getElementById(`preview-${index}`);
-            const uploadIcon = zone.querySelector('.upload-icon');
-
-            zone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                zone.closest('.image-card').classList.add('border-blue-500');
-            });
-
-            zone.addEventListener('dragleave', () => {
-                zone.closest('.image-card').classList.remove('border-blue-500');
-            });
-
-            zone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                zone.closest('.image-card').classList.remove('border-blue-500');
-                const files = e.dataTransfer.files;
-                if (files.length) {
-                    fileInput.files = files;
-                    fileInput.dispatchEvent(new Event('change', { bubbles: true }));
-                }
-            });
-
-            fileInput.addEventListener('change', () => {
-                const file = fileInput.files[0];
-                if (file && file.type.startsWith('image/')) {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        preview.src = e.target.result;
-                        preview.classList.remove('hidden');
-                        uploadIcon.classList.add('hidden');
-
-                        // Update product preview if primary
-                        const primaryCheckbox = zone.querySelector('input[type="checkbox"]');
-                        if (primaryCheckbox && primaryCheckbox.checked) {
-                            document.getElementById('product-preview-image').src = e.target.result;
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-
-            // Handle primary checkbox change
-            const primaryCheckbox = zone.querySelector('input[type="checkbox"]');
-            if (primaryCheckbox) {
-                primaryCheckbox.addEventListener('change', () => {
-                    if (primaryCheckbox.checked && preview.src && !preview.classList.contains('hidden')) {
-                        document.getElementById('product-preview-image').src = preview.src;
-                    } else if (!primaryCheckbox.checked) {
-                        // Find another primary image or set placeholder
-                        let hasPrimary = false;
-                        document.querySelectorAll('.drop-zone input[type="checkbox"]').forEach(cb => {
-                            if (cb.checked) {
-                                const idx = cb.closest('.drop-zone').dataset.index;
-                                const prv = document.getElementById(`preview-${idx}`);
-                                if (prv && !prv.classList.contains('hidden')) {
-                                    document.getElementById('product-preview-image').src = prv.src;
-                                    hasPrimary = true;
-                                }
-                            }
-                        });
-                        if (!hasPrimary) {
-                            document.getElementById('product-preview-image').src = '/images/placeholder.jpg';
-                        }
-                    }
-                });
-            }
-        });
-    });
-    </script>
 </div>

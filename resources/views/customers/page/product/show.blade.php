@@ -1,7 +1,7 @@
 @extends('customers.layouts.app')
 @section('title', $product->name)
 @section('content')
-    <div class="container mx-auto px-4 py-8">
+    <div class="container mx-auto px-4 pt-25">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <!-- Product Image -->
             <div class="space-y-4" data-aos="fade-right">

@@ -7,6 +7,7 @@ use App\Models\Products;
 use Illuminate\Support\Str;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\On;
 use App\Models\Products_images;
 
 #[Title('Edit Product')]
@@ -30,7 +31,7 @@ class Edit extends Component
         'price' => 'required|numeric|min:0',
         'category_id' => 'required|integer|exists:categories,id',
         // 'stock' => 'required|integer|min:0',
-        'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+        'images.*.file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
     ];
 
     public function mount(Products $product)
@@ -68,6 +69,33 @@ class Edit extends Component
         $this->varians = array_values($this->varians);
     }
 
+    public function addImage()
+    {
+        $this->images[] = ['file' => null, 'alt' => '', 'is_primary' => false];
+    }
+
+    public function removeNewImage($index)
+    {
+        unset($this->images[$index]);
+        $this->images = array_values($this->images);
+    }
+
+    #[On('setPrimary')]
+    public function setPrimary($imageId)
+    {
+        // Set all images to not primary
+        Products_images::where('product_id', $this->product->id)->update(['is_primary' => false]);
+
+        // Set the selected image to primary
+        $image = Products_images::find($imageId);
+        if ($image && $image->product_id === $this->product->id) {
+            $image->update(['is_primary' => true]);
+        }
+
+        // Refresh existing images
+        $this->existingImages = $this->product->fresh()->images->toArray();
+    }
+
     public function update()
     {
         $this->validate();
@@ -83,18 +111,18 @@ class Edit extends Component
 
         // Handle new images
         if (!empty($this->images)) {
-            $hasPrimary = $this->product->images()->where('is_primary', true)->exists();
-
-            foreach ($this->images as $index => $image) {
-                $path = $image->store('products', 'public');
-                Products_images::create([
-                    'product_id' => $this->product->id,
-                    'image_path' => $path,
-                    // Jika belum ada primary, jadikan gambar pertama sebagai primary
-                    'is_primary' => !$hasPrimary && $index === 0,
-                ]);
+            foreach ($this->images as $index => $imageData) {
+                if (isset($imageData['file'])) {
+                    $path = $imageData['file']->store('products', 'public');
+                    Products_images::create([
+                        'product_id' => $this->product->id,
+                        'image_path' => $path,
+                        'is_primary' => $imageData['is_primary'] ?? false,
+                        'alt' => $imageData['alt'] ?? null,
+                    ]);
+                }
             }
-        }        
+        }
 
         // Update variants
         if (!empty($this->varians)) {
@@ -118,16 +146,7 @@ class Edit extends Component
         return redirect()->route('admin.products.index');
     }
 
-    // public function removeImage($imageId)
-    // {
-    //     $image = Products_images::find($imageId);
-    //     if ($image && $image->product_id === $this->product->id) {
-    //         // Optionally delete file from storage
-    //         // Storage::disk('public')->delete($image->image_path);
-    //         $image->delete();
-    //         $this->existingImages = $this->product->fresh()->images->toArray();
-    //     }
-    // }
+    
     public function removeImage($imageId)
     {
         $image = Products_images::find($imageId);

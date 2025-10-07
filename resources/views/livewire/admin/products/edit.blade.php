@@ -10,7 +10,10 @@
 
         {{-- Product Info --}}
         <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
+                <span class="text-xs text-gray-500 dark:text-gray-400">Update the necessary fields</span>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -44,13 +47,6 @@
                         class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
                     @error('price') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
-
-                <div>
-                    <label class="block mb-1 font-medium">Stock</label>
-                    <input type="number" wire:model="stock"
-                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
-                    @error('stock') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
             </div>
 
             <div>
@@ -63,7 +59,10 @@
 
         {{-- Product Images --}}
         <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Images</h2>
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Images</h2>
+                <span class="text-xs text-gray-500 dark:text-gray-400">Manage existing and new images</span>
+            </div>
 
             @error('images.*.file') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
 
@@ -112,13 +111,15 @@
                             <label class="flex items-center justify-center text-sm">
                                 <input type="checkbox" wire:model="images.{{ $index }}.is_primary" class="mr-2"> Primary
                             </label>
-                            <button type="button" wire:click="removeImage({{ $index }})" class="text-red-500 text-sm absolute top-2 right-2 hover:text-red-700">×</button>
+                            <button type="button" wire:click="removeNewImage({{ $index }})" class="text-red-500 text-sm absolute top-2 right-2 hover:text-red-700">×</button>
                         </div>
                     </div>
                 @endforeach
             </div>
 
-            <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
+            <div class="flex justify-end">
+                <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
+            </div>
         </div>
 
         {{-- Variants --}}
@@ -161,46 +162,4 @@
         </div>
     </form>
 
-    <script>
-    document.addEventListener('livewire:loaded', () => {
-        document.querySelectorAll('.drop-zone').forEach(zone => {
-            const index = zone.dataset.index;
-            const fileInput = document.getElementById(`file-input-${index}`);
-            const preview = document.getElementById(`preview-${index}`);
-            const uploadIcon = zone.querySelector('.upload-icon');
-
-            zone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                zone.closest('.image-card').classList.add('border-blue-500');
-            });
-
-            zone.addEventListener('dragleave', () => {
-                zone.closest('.image-card').classList.remove('border-blue-500');
-            });
-
-            zone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                zone.closest('.image-card').classList.remove('border-blue-500');
-                const files = e.dataTransfer.files;
-                if (files.length) {
-                    fileInput.files = files;
-                    fileInput.dispatchEvent(new Event('change', { bubbles: true }));
-                }
-            });
-
-            fileInput.addEventListener('change', () => {
-                const file = fileInput.files[0];
-                if (file && file.type.startsWith('image/')) {
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        preview.src = e.target.result;
-                        preview.classList.remove('hidden');
-                        uploadIcon.classList.add('hidden');
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-        });
-    });
-    </script>
 </div>

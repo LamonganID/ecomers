@@ -1,50 +1,56 @@
 <div class="space-y-6">
     {{-- Flash message --}}
-    @if (session()->has('message'))
-        <flux:alert type="success" class="shadow-sm max-w-50">
-            <flux:icon name="check-circle" class="w-5 h-5 text-green-500" />
-            {{ session('message') }}
-        </flux:alert>
-    @endif
+    <livewire:admin.components.flash-message />
 
     {{--  Header --}}
-    <div class="flex items-center justify-between">
+    <livewire:admin.components.page-header
+        title="Products"
+        subtitle="Manage your product inventory efficiently"
+        addAction="addProduct"
+        addLabel="Add Product">
         <div>
-            <flux:heading size="xl" class="font-bold text-gray-900 dark:text-white">
-                {{ __('Products') }}
-            </flux:heading>
-            <flux:subheading class="text-gray-500 dark:text-gray-400">
-                {{ __('Manage your product inventory efficiently') }}
-            </flux:subheading>
+            <flux:input size="md" placeholder="Search product name or code..."
+                class="w-full" wire:model.lazy="search" />
         </div>
+        <div>
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Category</label>
+            <select
+                class="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
+                wire:model.lazy="categoryFilter">
+                <option value="">All Categories</option>
+                @foreach($categories as $category)
+                    <option value="{{ $category->id }}">{{ $category->name }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div>
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Stock</label>
+            <select
+                class="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
+                wire:model.lazy="stockFilter">
+                <option value="">All Stock</option>
+                <option value="in_stock">In Stock</option>
+                <option value="low_stock">Low Stock</option>
+                <option value="out_of_stock">Out of Stock</option>
+            </select>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+            <button type="button"
+                class="text-xs text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                wire:click="resetFilters">
+                Clear filters
+            </button>
+            <button type="button"
+                class="flex items-center px-3 py-1 text-xs font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2"
+                wire:click="addProduct">
+                <flux:icon name="plus" class="w-4 h-4 mr-1"/>
+                Add product
+            </button>
+        </div>
+    </livewire:admin.components.page-header>
 
-        <button wire:click="addProduct" class="flex items-center px-4 py-2 text-sm font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2">
-            <flux:icon name="plus" class="w-4 h-4 mr-2"/>
-            {{ __('Add Product') }}
-        </button>
-    </div>
-
-    {{-- Filters --}}
-    <div class="flex flex-wrap gap-4 items-center">
-        <flux:input size="md" placeholder="Search product name or code..."
-            class="w-64" wire:model.lazy="search" />
-        <select
-            class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
-            wire:model.lazy="categoryFilter">
-            <option value="">All Categories</option>
-            @foreach($categories as $category)
-                <option value="{{ $category->id }}">{{ $category->name }}</option>
-            @endforeach
-        </select>
-        <select
-            class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
-            wire:model.lazy="stockFilter">
-            <option value="">All Stock</option>
-            <option value="in_stock">In Stock</option>
-            <option value="low_stock">Low Stock</option>
-            <option value="out_of_stock">Out of Stock</option>
-        </select>
-    </div>
+    {{-- Statistics --}}
+    <livewire:admin.partials.statistic />
 
     {{-- Products Table --}}
     <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
@@ -72,10 +78,10 @@
                 {{-- @dd($product) --}}
                     <flux:table.row :key="$product->id"
                         class="hover:bg-gray-50 dark:hover:bg-gray-800 transition duration-200">
-                        
+
                         {{-- Number --}}
-                        <flux:table.cell>
-                            {{ ($products->currentPage() - 1) * $products->perPage() + $loop->iteration }}
+                        <flux:table.cell wire:key="getRowNumberAttribute">
+                            {{ $product->row_number ?? $loop->iteration }}
                         </flux:table.cell>
 
                         {{-- Product --}}
@@ -141,41 +147,28 @@
                         {{-- Actions --}}
                         <flux:table.cell>
                             <div class="flex justify-end">
-                                <flux:dropdown position="bottom" align="end">
-                                    <flux:button variant="ghost" size="sm" icon="ellipsis-vertical" />
-                                    <flux:menu>
-                                        @if($product->varians->count() > 0)
-                                            <flux:menu.item as="button" wire:click="showVariants({{ $product->id }})" icon="eye">
-                                                Variants
-                                            </flux:menu.item>
-                                        @endif
-                                        <flux:menu.item href="{{ route('admin.products.edit', $product) }}" icon="pencil">
-                                            Edit
+                                <x-admin.components.action-dropdown>
+                                    @if($product->varians->count() > 0)
+                                        <flux:menu.item as="button" wire:click="showVariants({{ $product->id }})" icon="eye">
+                                            Variants
                                         </flux:menu.item>
-                                        <flux:menu.item variant="danger" icon="trash" wire:click="confirmDelete({{ $product->id }})">Delete</flux:menu.item>
-                                    </flux:menu>
-                                </flux:dropdown>
+                                    @endif
+                                    <flux:menu.item href="{{ route('admin.products.edit', $product) }}" icon="pencil">
+                                        Edit
+                                    </flux:menu.item>
+                                    <flux:menu.item as="button" variant="danger" icon="trash" wire:click="confirmDelete({{ $product->id }})">Delete</flux:menu.item>
+                                </x-admin.components.action-dropdown>
                             </div>
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
-                    <flux:table.row>
-                        <flux:table.cell colspan="9" class="text-center py-8">
-                            <div class="flex flex-col items-center gap-3">
-                                <flux:icon name="archive-box" class="h-12 w-12 text-gray-400" />
-                                <flux:heading size="lg" class="text-gray-900 dark:text-white">
-                                    No products found
-                                </flux:heading>
-                                <p class="text-sm text-gray-500 dark:text-gray-400">
-                                    Get started by creating your first product.
-                                </p>
-                                <flux:button variant="primary" wire:click="addProduct">
-                                    <flux:icon name="plus" class="w-4 h-4 mr-2" />
-                                    Add Product
-                                </flux:button>
-                            </div>
-                        </flux:table.cell>
-                    </flux:table.row>
+                    <livewire:admin.components.empty-state
+                        icon="archive-box"
+                        title="No products found"
+                        message="Get started by creating your first product."
+                        action="addProduct"
+                        actionLabel="Add Product"
+                        colspan="9" />
                 @endforelse
             </flux:table.body>
         </flux:table>
@@ -187,20 +180,10 @@
     </div>
 
     {{-- Delete Confirmation Modal --}}
-    <flux:modal wire:model="confirmingDelete" max-width="sm" dismissible>
-        <div class="p-6">
-            <flux:heading size="lg" class="mb-4">{{ __('Confirm Delete') }}</flux:heading>
-            <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">{{ __('Are you sure you want to delete this product? This action cannot be undone.') }}</p>
-            <div class="flex justify-end gap-3">
-                <flux:button variant="ghost" wire:click="$set('confirmingDelete', false)">
-                    {{ __('Cancel') }}
-                </flux:button>
-                <flux:button variant="danger" wire:click="deleteProduct" autofocus>
-                    {{ __('Delete') }}
-                </flux:button>
-            </div>
-        </div>
-    </flux:modal>
+    <x-admin.components.delete-modal
+        model="confirmingDelete"
+        itemType="product"
+        deleteAction="deleteProduct" />
 
     {{-- Delete Variant Confirmation Modal --}}
     <flux:modal wire:model="confirmingDeleteVarian" max-width="sm" dismissible>

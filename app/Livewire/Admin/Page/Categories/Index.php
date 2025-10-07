@@ -15,6 +15,8 @@ class Index extends Component
     protected $paginationTheme = 'tailwind';
 
     public $search = '';
+    public $sortBy = 'created_at';
+    public $sortDirection = 'desc';
     public $confirmingDelete = false;
     public $categoryToDelete;
 
@@ -47,6 +49,23 @@ class Index extends Component
         $this->reload();
     }
 
+    public function sort($column)
+    {
+        if ($this->sortBy === $column) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortBy = $column;
+            $this->sortDirection = 'asc';
+        }
+        $this->resetPage();
+    }
+
+    public function resetFilters()
+    {
+        $this->search = '';
+        $this->resetPage();
+    }
+
     public function reload()
     {
         $this->resetPage();
@@ -56,7 +75,7 @@ class Index extends Component
         $categories = Category::when($this->search, function($query) {
             $query->where('name', 'like', '%' . $this->search . '%')
                   ->orWhere('slug', 'like', '%' . $this->search . '%');
-        })->orderBy('created_at', 'desc')->paginate(10);
+        })->orderBy($this->sortBy, $this->sortDirection)->paginate(10);
         return view('livewire.admin.page.categories.index', compact('categories'));
     }
 }
