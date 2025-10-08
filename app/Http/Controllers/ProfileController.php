@@ -8,6 +8,7 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        return view('customers.page.profile.user');
+        $user = auth()->user()->load('addresses');
+        return view('customers.page.profile.user', compact('user'));
     }
 }

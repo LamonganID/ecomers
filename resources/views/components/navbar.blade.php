@@ -42,7 +42,7 @@
             </button>
             {{-- Dropdown Menu --}}
             <div class="absolute right-0 mt-2 w-48 bg-black/90 rounded-md shadow-lg py-1 invisible group-hover:visible">
-              <a href="#" class="block px-4 py-2 text-sm text-[#F6F3F0] hover:text-[#D4AF37]">My Profile</a>
+              <a href="{{ route('profile') }}" class="block px-4 py-2 text-sm text-[#F6F3F0] hover:text-[#D4AF37]">My Profile</a>
               <a href="#" class="block px-4 py-2 text-sm text-[#F6F3F0] hover:text-[#D4AF37]">My Orders</a>
               <form method="POST" action="{{ route('logout') }}">
                 @csrf

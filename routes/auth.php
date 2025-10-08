@@ -5,7 +5,10 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::middleware('guest')->group(function () {
-    Volt::route('login', 'auth.login')
+    Volt::route('/admin', 'auth.login')
+        ->name('admin.login');
+
+    Volt::route('/login', 'auth.customers-login')
         ->name('login');
 
     Volt::route('register', 'auth.register')
