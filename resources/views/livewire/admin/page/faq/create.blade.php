@@ -1,44 +1,35 @@
-<div class="max-w-2xl mx-auto space-y-6">
-    {{-- Header --}}
-    <div>
-        <flux:heading size="xl" class="font-bold text-gray-900 dark:text-white">
-            {{ __('Create FAQ') }}
-        </flux:heading>
-        <flux:subheading class="text-gray-500 dark:text-gray-400">
-            {{ __('Add a new frequently asked question') }}
-        </flux:subheading>
-    </div>
-
-    {{-- Form --}}
+<div class="space-y-6">
     <form wire:submit="save" class="space-y-6">
-        <flux:fieldset>
-            <flux:field>
-                <flux:label>{{ __('Question') }}</flux:label>
-                <flux:input wire:model="question" placeholder="Enter the FAQ question" />
-                @error('question') <flux:error>{{ $message }}</flux:error> @enderror
-            </flux:field>
 
-            <flux:field>
-                <flux:label>{{ __('Answer') }}</flux:label>
-                <flux:textarea wire:model="answer" rows="6" placeholder="Enter the FAQ answer" />
-                @error('answer') <flux:error>{{ $message }}</flux:error> @enderror
-            </flux:field>
+        {{-- FAQ Info --}}
+        <x-admin.components.form-section title="FAQ Information" subtitle="Add a new frequently asked question">
+            <div>
+                <label class="block mb-1 font-medium">Question</label>
+                <input type="text" wire:model="question" placeholder="Enter the FAQ question"
+                    class="w-full border rounded-lg px-3 py-2 focus:ring focus:ring-blue-200 dark:bg-zinc-800 dark:border-zinc-700">
+                @error('question') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
 
-            <flux:field>
-                <flux:label>{{ __('Order') }}</flux:label>
-                <flux:input type="number" wire:model="order" placeholder="0" />
-                @error('order') <flux:error>{{ $message }}</flux:error> @enderror
-            </flux:field>
-        </flux:fieldset>
+            <div>
+                <label class="block mb-1 font-medium">Answer</label>
+                <textarea wire:model="answer" rows="6" placeholder="Enter the FAQ answer"
+                    class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700"></textarea>
+                @error('answer') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
 
-        {{-- Actions --}}
-        <div class="flex justify-end gap-3">
-            <flux:button variant="ghost" href="{{ route('admin.faqs.index') }}">
-                {{ __('Cancel') }}
-            </flux:button>
-            <flux:button type="submit" variant="primary" wire:loading.attr="disabled">
-                {{ __('Create FAQ') }}
-            </flux:button>
+            <div>
+                <label class="block mb-1 font-medium">Order</label>
+                <input type="number" wire:model="order" placeholder="0"
+                    class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
+                @error('order') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+            </div>
+        </x-admin.components.form-section>
+
+        {{-- Submit --}}
+        <div class="flex justify-end">
+            <button type="submit"
+                class="bg-green-600 text-white px-5 py-2.5 rounded-lg hover:bg-green-700">Create FAQ</button>
         </div>
     </form>
+
 </div>

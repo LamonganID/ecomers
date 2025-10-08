@@ -9,7 +9,7 @@
         @endif
 
         {{-- Product Info --}}
-        <livewire:admin.components.form-section title="Product Information" subtitle="Fields marked required must be filled">
+        <x-admin.components.form-section title="Product Information" subtitle="Fields marked required must be filled">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block mb-1 font-medium">Name</label>
@@ -57,10 +57,10 @@
                     class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700"></textarea>
                 @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
-        </livewire:admin.components.form-section>
+        </x-admin.components.form-section>
 
         {{-- Upload Images --}}
-        <livewire:admin.components.form-section title="Product Images" subtitle="Up to 3 images recommended">
+        <x-admin.components.form-section title="Product Images" subtitle="Up to 3 images recommended">
 
             @error('images.*.file') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
 
@@ -94,10 +94,10 @@
             <div class="flex justify-end">
                 <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
             </div>
-        </livewire:admin.components.form-section>
+        </x-admin.components.form-section>
 
         {{-- Variants --}}
-        <livewire:admin.components.form-section title="Variants">
+        <x-admin.components.form-section title="Variants">
             <div class="flex justify-end mb-4">
                 <button type="button" wire:click="addVariant"
                     class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700">+ Add Variant</button>
@@ -126,7 +126,7 @@
                     </div>
                 </div>
             @endforeach
-        </livewire:admin.components.form-section>
+        </x-admin.components.form-section>
 
         {{-- Submit --}}
         <div class="flex justify-end">

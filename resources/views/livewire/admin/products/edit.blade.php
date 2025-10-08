@@ -9,12 +9,7 @@
         @endif
 
         {{-- Product Info --}}
-        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Information</h2>
-                <span class="text-xs text-gray-500 dark:text-gray-400">Update the necessary fields</span>
-            </div>
-
+        <x-admin.components.form-section title="Product Information" subtitle="Fields marked required must be filled">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block mb-1 font-medium">Name</label>
@@ -55,14 +50,10 @@
                     class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700"></textarea>
                 @error('description') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
             </div>
-        </div>
+        </x-admin.components.form-section>
 
         {{-- Product Images --}}
-        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Product Images</h2>
-                <span class="text-xs text-gray-500 dark:text-gray-400">Manage existing and new images</span>
-            </div>
+        <x-admin.components.form-section title="Product Images" subtitle="Manage existing and new images">
 
             @error('images.*.file') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
 
@@ -120,12 +111,11 @@
             <div class="flex justify-end">
                 <flux:button variant="primary" color="blue" wire:click="addImage">+ Add Image</flux:button>
             </div>
-        </div>
+        </x-admin.components.form-section>
 
         {{-- Variants --}}
-        <div class="bg-white dark:bg-zinc-900 shadow rounded-lg p-6 space-y-4">
-            <div class="flex justify-between items-center">
-                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Variants</h2>
+        <x-admin.components.form-section title="Variants">
+            <div class="flex justify-end mb-4">
                 <button type="button" wire:click="addVariant"
                     class="bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700">+ Add Variant</button>
             </div>
@@ -153,7 +143,7 @@
                     </div>
                 </div>
             @endforeach
-        </div>
+        </x-admin.components.form-section>
 
         {{-- Submit --}}
         <div class="flex justify-end">
