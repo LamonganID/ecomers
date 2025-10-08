@@ -4,6 +4,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\FaqController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 use Livewire\Volt\Volt;
 use App\Livewire\Admin\Products\Index;
 
@@ -15,29 +16,19 @@ Route::get('/shop', [ProductsController::class, 'index'])->name('shop');
 Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
 Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 
-// Route::view('/about', 'customers.products.about')->name('about');
+//customers
+Route::middleware(['auth','verified','customers'])->group(function(){
+    Route::prefix('profile')->group(function(){
+        Route::get('/', [ProfileController::class, 'index'])->name('profile');
+        // Route::get()
+    });
+});
 
-
-
+// Admin
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified', 'admin'])
     ->name('dashboard');
 
-Route::view('dashboard/customers', 'dashboard.customers')
-    ->middleware(['auth', 'verified', 'customers'])
-    ->name('dashboard.customers');
-
-Route::view('admin/categories','livewire.admin.page.categories')
-    ->middleware('auth', 'verified', 'admin')
-    ->name('categories');
-
-// Route::view('admin/products', 'livewire.admin.products.index')
-//     ->middleware(['auth', 'verified', 'admin'])
-//     ->name('admin.products');
-
-// Route::get('admin/orders', \App\Livewire\Admin\Page\Order\ManagementOrders::class)
-//     ->middleware(['auth', 'verified', 'admin'])
-//     ->name('orders.index');
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin/products')->group(function () {
@@ -49,7 +40,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::prefix('admin/categories')->group(function () {
         Route::get('/', \App\Livewire\Admin\Page\Categories\Index::class)->name('categories');
         Route::get('/create', \App\Livewire\Admin\Page\Categories\Create::class)->name('categories.create');
-        // Route::get('/{category}/edit', \App\Livewire\Admin\Page\Categories\Edit::class)->name('categories.edit');
+        Route::get('/{category}/edit', \App\Livewire\Admin\Page\Categories\Edit::class)->name('categories.edit');
     });
 
     Route::prefix('admin/page/varians')->group(function () {
@@ -68,7 +59,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     });
 });
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth','admin'])->group(function () {
     Route::redirect('settings', 'settings/profile');
 
     Volt::route('settings/profile', 'settings.profile')->name('profile.edit');
