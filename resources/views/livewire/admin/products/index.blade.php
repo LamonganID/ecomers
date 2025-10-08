@@ -149,11 +149,11 @@
                             <div class="flex justify-end">
                                 <x-admin.components.action-dropdown>
                                     @if($product->varians->count() > 0)
-                                        <flux:menu.item as="button" wire:click="showVariants({{ $product->id }})" icon="eye">
+                                        <flux:menu.item color="green" as="button" wire:click="showVariants({{ $product->id }})" icon="eye">
                                             Variants
                                         </flux:menu.item>
                                     @endif
-                                    <flux:menu.item href="{{ route('admin.products.edit', $product) }}" icon="pencil">
+                                    <flux:menu.item  as="button" variant="primary" href="{{ route('admin.products.edit', $product) }}" icon="pencil">
                                         Edit
                                     </flux:menu.item>
                                     <flux:menu.item as="button" variant="danger" icon="trash" wire:click="confirmDelete({{ $product->id }})">Delete</flux:menu.item>

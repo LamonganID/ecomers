@@ -1,5 +1,0 @@
-@props([
-    'action' => '',
-    'label' =>'',
-    
-])

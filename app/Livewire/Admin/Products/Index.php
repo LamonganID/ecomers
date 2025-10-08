@@ -76,6 +76,15 @@ class Index extends Component
         Varian::find($this->varianToDelete)?->delete();
         $this->confirmingDeleteVarian = false;
         $this->varianToDelete = null;
+        // Refresh the selected product's variants after deletion
+        if ($this->selectedProduct) {
+            $this->selectedProduct->load('varians');
+            // Close the variants modal if no variants left
+            if ($this->selectedProduct->varians->count() == 0) {
+                $this->showVariantsModal = false;
+                $this->selectedProduct = null;
+            }
+        }
     }
 
     public function showVariants($productId)

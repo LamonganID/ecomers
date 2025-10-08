@@ -21,6 +21,9 @@ class ManagementOrders extends Component
     public $sortBy = 'created_at';
     public $sortDirection = 'desc';
 
+    public $confirmingDelete = false;
+    public $orderToDelete;
+
     public function updatingSearch()
     {
         $this->resetPage();
@@ -28,6 +31,13 @@ class ManagementOrders extends Component
 
     public function updatingStatusFilter()
     {
+        $this->resetPage();
+    }
+
+    public function resetFilters()
+    {
+        $this->search = '';
+        $this->statusFilter = '';
         $this->resetPage();
     }
 
@@ -68,16 +78,27 @@ class ManagementOrders extends Component
         $this->selectedOrder = null;
     }
 
-    public function deleteOrder($id)
+    public function confirmDelete($orderId)
     {
-        $order = Orders::find($id);
+        $this->orderToDelete = $orderId;
+        $this->confirmingDelete = true;
+    }
+
+    public function deleteOrder($orderId = null)
+    {
+        if ($orderId) {
+            $this->orderToDelete = $orderId;
+        }
+        $order = Orders::find($this->orderToDelete);
         if ($order) {
             $order->delete();
             session()->flash('message', 'Order deleted successfully.');
-            if ($this->selectedOrder && $this->selectedOrder->id == $id) {
+            if ($this->selectedOrder && $this->selectedOrder->id == $this->orderToDelete) {
                 $this->closeDetails();
             }
         }
+        $this->confirmingDelete = false;
+        $this->orderToDelete = null;
     }
 
     public function updatedNewStatus($value)

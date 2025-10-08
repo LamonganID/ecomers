@@ -1,45 +1,42 @@
 <div class="space-y-6">
     {{-- Flash message --}}
-    @if (session()->has('message'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-sm">
-            {{ session('message') }}
-        </div>
-    @endif
+    <livewire:admin.components.flash-message />
 
-    {{-- Header --}}
-    <div class="flex items-center justify-between">
+    {{--  Header --}}
+    <livewire:admin.components.page-header
+        title="Orders"
+        subtitle="Manage customer orders and statuses">
         <div>
-            <flux:heading size="xl" class="font-bold text-gray-800 dark:text-gray-100">
-                {{ __('Orders') }}
-            </flux:heading>
-            <flux:subheading class="text-gray-500 dark:text-gray-400">
-                {{ __('Manage customer orders and statuses') }}
-            </flux:subheading>
+            <flux:input size="md" placeholder="Search by customer name or order ID..."
+                class="w-full" wire:model.lazy="search" />
         </div>
-    </div>
+        <div>
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Status</label>
+            <select
+                class="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-sky-500 focus:outline-none transition"
+                wire:model.lazy="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+            <button type="button"
+                class="text-xs text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+                wire:click="resetFilters">
+                Clear filters
+            </button>
+        </div>
+    </livewire:admin.components.page-header>
 
     {{-- Statistics --}}
     <livewire:admin.partials.statistic />
 
-    {{-- Filters --}}
-    <div class="flex flex-wrap gap-4 items-center">
-        <flux:input size="md" placeholder="Search by customer name or order ID..."
-            class="w-72" wire:model.lazy="search" />
-
-        <select
-            class="border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-            wire:model.lazy="statusFilter">
-            <option value="">All Statuses</option>
-            <option value="pending">Pending</option>
-            <option value="processing">Processing</option>
-            <option value="shipped">Shipped</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
-        </select>
-    </div>
-
     {{-- Orders Table --}}
-    <div class="overflow-x-auto rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
+    <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
         <flux:table wire:loading.class="opacity-50 cursor-not-allowed">
             <flux:table.head class="bg-gray-100 dark:bg-gray-800">
                 <flux:table.row>
@@ -105,19 +102,18 @@
                                     <flux:icon name="eye" class="w-4 h-4" />
                                 </flux:button>
                                 <flux:button variant="danger" size="sm"
-                                    wire:click="deleteOrder({{ $order->id }})"
-                                    wire:confirm="Are you sure you want to delete this order?">
+                                    wire:click="confirmDelete({{ $order->id }})">
                                     <flux:icon name="trash" class="w-4 h-4" />
                                 </flux:button>
                             </div>
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
-                    <flux:table.row>
-                        <flux:table.cell colspan="6" class="text-center text-gray-500 py-6">
-                            No orders found.
-                        </flux:table.cell>
-                    </flux:table.row>
+                    <livewire:admin.components.empty-state
+                        icon="archive-box"
+                        title="No orders found"
+                        message="No orders have been placed yet."
+                        colspan="6" />
                 @endforelse
             </flux:table.body>
         </flux:table>
@@ -221,4 +217,10 @@
             </div>
         @endif
     </flux:modal>
+
+    {{-- Delete Confirmation Modal --}}
+    <x-admin.components.delete-modal
+        model="confirmingDelete"
+        itemType="order"
+        deleteAction="deleteOrder" />
 </div>
