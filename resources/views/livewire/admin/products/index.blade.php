@@ -10,7 +10,7 @@
         addLabel="Add Product">
         <div>
             <flux:input size="md" placeholder="Search product name or code..."
-                class="w-full" wire:model.lazy="search" />
+                class="w-10" wire:model.lazy="search" />
         </div>
         <div>
             <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">Category</label>
@@ -153,7 +153,7 @@
                                             Variants
                                         </flux:menu.item>
                                     @endif
-                                    <flux:menu.item  as="button" variant="primary" href="{{ route('admin.products.edit', $product) }}" icon="pencil">
+                                    <flux:menu.item  as="button" href="{{ route('admin.products.edit', $product) }}" icon="pencil">
                                         Edit
                                     </flux:menu.item>
                                     <flux:menu.item as="button" variant="danger" icon="trash" wire:click="confirmDelete({{ $product->id }})">Delete</flux:menu.item>

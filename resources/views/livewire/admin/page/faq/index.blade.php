@@ -18,6 +18,12 @@
                 wire:click="resetFilters">
                 Clear filters
             </button>
+            <button type="button"
+                class="flex items-center px-3 py-1 text-xs font-medium text-white bg-slate-800 border border-transparent rounded-lg shadow-sm hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2"
+                wire:click="addFaq">
+                <flux:icon name="plus" class="w-4 h-4 mr-1"/>
+                Add product
+            </button>
         </div>
     </livewire:admin.components.page-header>
 
