@@ -14,6 +14,7 @@
       <h3 class="text-lg font-semibold text-gold mb-4">Navigasi</h3>
       <ul class="space-y-2 text-sm">
         <li><a href="{{ route('home') }}" class="hover:text-red-600 transition">Beranda</a></li>
+        <li><a href="#product-list" class="hover:text-red-600 transition">Colection</a></li>
         <li><a href="{{ route('shop') }}" class="hover:text-red-600 transition">Shop</a></li>
         <li><a href="{{ route('about') }}" class="hover:text-red-600 transition">About</a></li>
         <li><a href="#" class="hover:text-red-600 transition">Kontak</a></li>
