@@ -39,9 +39,9 @@
                         <span class="text-3xl font-bold text-white">
                             ${{ number_format($product->price, 0, ',', '.') }}
                         </span>
-                        @if($product->stock > 0)
+                        @if($product->total_stock > 0)
                             <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                                In Stock ({{ $product->stock }})
+                                In Stock ({{ $product->total_stock }})
                             </span>
                         @else
                             <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">
