@@ -13,4 +13,8 @@ class Carts extends Model
     public function user(){
         return $this->belongsTo(User::class);
     }
+
+    public function cartItems(){
+        return $this->hasMany(CartItems::class, 'cart_id');
+    }
 }

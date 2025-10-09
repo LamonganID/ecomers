@@ -12,7 +12,7 @@ class CartItems extends Model
 
     //
     public function cart(){
-        return $this->belongsTo(Carts::class);
+        return $this->belongsTo(Carts::class, 'cart_id');
     }
 
     public function product(){

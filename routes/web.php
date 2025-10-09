@@ -20,8 +20,9 @@ Route::get('/products/search', [ProductsController::class, 'search'])->name('pro
 Route::middleware(['auth','verified','customers'])->group(function(){
     Route::prefix('profile')->group(function(){
         Route::get('/', [ProfileController::class, 'index'])->name('profile');
-        // Route::get()
     });
+
+    Route::get('/cart', [App\Http\Controllers\CartController::class, 'index'])->name('cart');
 });
 
 // Admin
