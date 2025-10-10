@@ -26,7 +26,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
         // Periksa ROLE secara eksplisit
         $user = Auth::user();
-        if ($user->role->name !== 'customer') {
+        if (!$user->isCustomer()) {
             Auth::logout(); // Logout jika bukan pelanggan
             $this->addError('email', 'Akses dibatasi untuk pelanggan.');
             return;

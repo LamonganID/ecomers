@@ -1,9 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Auth\Events\Registered;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
@@ -12,12 +11,12 @@ new #[Layout('components.layouts.auth')] class extends Component {
     public string $name = '';
     public string $email = '';
     public string $password = '';
-    public string $address = '';
-    public string $city = '';
-    public string $state = '';
-    public string $zip_code = '';
-    public string $phone = '';
-    public string $description_state = '';
+    // public string $address = '';
+    // public string $city = '';
+    // public string $state = '';
+    // public string $zip_code = '';
+    // public string $phone = '';
+    // public string $description_state = '';
     public string $password_confirmation = '';
 
     /**
@@ -29,21 +28,20 @@ new #[Layout('components.layouts.auth')] class extends Component {
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
-            'address' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:255'],
-            'state' => ['required', 'string', 'max:255'],
-            'zip_code' => ['required', 'string', 'max:20'],
-            'phone' => ['required', 'string', 'max:20'],
-            'description_state' => ['nullable', 'string', 'max:500']
+            // 'address' => ['required', 'string', 'max:255'],
+            // 'city' => ['required', 'string', 'max:255'],
+            // 'state' => ['required', 'string', 'max:255'],
+            // 'zip_code' => ['required', 'string', 'max:20'],
+            // 'phone' => ['required', 'string', 'max:20'],
+            // 'description_state' => ['nullable', 'string', 'max:500']
         ]);
 
-        $validated['password'] = Hash::make($validated['password']);
+        $customerRole = Role::where('name', 'customer')->first();
+        $validated['role_id'] = $customerRole->id;
 
         event(new Registered(($user = User::create($validated))));
 
-        Auth::login($user);
-
-        $this->redirectIntended(route('dashboard', absolute: false), navigate: true);
+        $this->redirect(route('login'), navigate: true);
     }
 }; ?>
 
@@ -97,7 +95,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
             viewable
         />
 
-        <!-- Address -->
+        {{-- <!-- Address -->
         <flux:input
             wire:model="address"
             :label="__('Address')"
@@ -149,7 +147,7 @@ new #[Layout('components.layouts.auth')] class extends Component {
             type="text"
             autocomplete="description_state"
             :placeholder="__('Description State')"
-        />
+        /> --}}
 
         <div class="flex items-center justify-end">
             <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">

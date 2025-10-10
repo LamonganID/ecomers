@@ -1,4 +1,4 @@
-@extends('customers.layouts.app')
+ @extends('customers.layouts.app')
 @section('title','Profile')
 @section('content')
 @auth
@@ -31,8 +31,7 @@
             <div class="bg-gray-800 rounded-lg p-6">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-semibold">Addresses</h2>
-                    <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Add Address</a>
-                </div>
+                    <a href="{{ route('address.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Add Address</a>
                 @if($user->addresses->count() > 0)
                     <div class="space-y-4">
                         @foreach($user->addresses as $address)

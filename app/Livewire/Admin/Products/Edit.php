@@ -17,7 +17,6 @@ class Edit extends Component
     public $name = '';
     public $slug = '';
     public $description = '';
-    public $price = 0;
     public $category_id = null;
     // public $stock = 0;
     public $images = [];
@@ -28,10 +27,10 @@ class Edit extends Component
     protected $rules = [
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'price' => 'required|numeric|min:0',
         'category_id' => 'required|integer|exists:categories,id',
         // 'stock' => 'required|integer|min:0',
         'images.*.file' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+        'varians.*.price' => 'required|numeric|min:0',
     ];
 
     public function mount(Products $product)
@@ -40,7 +39,6 @@ class Edit extends Component
         $this->name = $product->name;
         $this->slug = $product->slug;
         $this->description = $product->description;
-        $this->price = $product->price;
         $this->category_id = $product->category_id;
         // $this->stock = $product->stock;
         $this->existingImages = $product->images->toArray();
@@ -49,6 +47,7 @@ class Edit extends Component
                 'size' => $varian->size,
                 'color' => $varian->color,
                 'stock' => $varian->stock,
+                'price' => $varian->price,
             ];
         })->toArray();
     }
@@ -60,7 +59,7 @@ class Edit extends Component
 
     public function addVariant()
     {
-        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0];
+        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0, 'price' => 0];
     }
 
     public function removeVariant($index)
@@ -104,7 +103,6 @@ class Edit extends Component
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
-            'price' => $this->price,
             'category_id' => $this->category_id,
             // 'stock' => $this->stock,
         ]);
@@ -136,6 +134,7 @@ class Edit extends Component
                         'size' => $varian['size'],
                         'color' => $varian['color'],
                         'stock' => $varian['stock'] ?? 0,
+                        'price' => $varian['price'] ?? 0,
                     ]);
                 }
             }

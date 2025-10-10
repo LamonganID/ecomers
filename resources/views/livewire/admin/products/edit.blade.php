@@ -35,13 +35,6 @@
                     </select>
                     @error('category_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
-
-                <div>
-                    <label class="block mb-1 font-medium">Price (Rp)</label>
-                    <input type="number" wire:model="price"
-                        class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-800 dark:border-zinc-700">
-                    @error('price') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
             </div>
 
             <div>
@@ -121,7 +114,7 @@
             </div>
 
             @foreach ($varians as $index => $varian)
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end border p-3 rounded-lg bg-gray-50 dark:bg-zinc-800">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end border p-3 rounded-lg bg-gray-50 dark:bg-zinc-800">
                     <div>
                         <label class="block mb-1 font-medium">Size</label>
                         <input type="text" wire:model="varians.{{ $index }}.size"
@@ -136,6 +129,12 @@
                         <label class="block mb-1 font-medium">Stock</label>
                         <input type="number" wire:model="varians.{{ $index }}.stock"
                             class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block mb-1 font-medium">Price (Rp)</label>
+                        <input type="number" wire:model="varians.{{ $index }}.price"
+                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                        @error("varians.{$index}.price") <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
                     <div>
                         <button type="button" wire:click="removeVariant({{ $index }})"

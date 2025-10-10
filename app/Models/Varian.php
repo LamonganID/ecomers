@@ -12,7 +12,7 @@ class Varian extends Model
         'size',
         'color',
         'stock',
-        'iamge',
+        'price',
         'product_id'
     ];
 

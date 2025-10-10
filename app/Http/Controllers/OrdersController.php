@@ -20,7 +20,13 @@ class OrdersController extends Controller
      */
     public function create()
     {
-        //
+        $user = auth()->user();
+        if ($user->addresses()->count() == 0) {
+            return redirect()->route('address.create')->with('info', 'Please add an address before proceeding to checkout.');
+        }
+
+        // Proceed to checkout
+        return view('customers.page.checkout');
     }
 
     /**

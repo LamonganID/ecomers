@@ -14,7 +14,6 @@ class Products extends Model
         'name',
         'slug', 
         'description', 
-        'price', 
         'category_id', 
         'kodeproducts'
     ];
@@ -91,5 +90,10 @@ class Products extends Model
         } else {
             return 'success';
         }
+    }
+
+    public function getPriceAttribute()
+    {
+        return $this->varians->min('price') ?? 0;
     }
 }

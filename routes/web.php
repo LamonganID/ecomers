@@ -5,6 +5,7 @@ use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\FaqController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AddressController;
 use Livewire\Volt\Volt;
 use App\Livewire\Admin\Products\Index;
 
@@ -20,9 +21,21 @@ Route::get('/products/search', [ProductsController::class, 'search'])->name('pro
 Route::middleware(['auth','verified','customers'])->group(function(){
     Route::prefix('profile')->group(function(){
         Route::get('/', [ProfileController::class, 'index'])->name('profile');
+        Route::get('/create', [ProfileController::class, 'create'])->name('profile.create');
+        Route::post('/', [ProfileController::class, 'store'])->name('profile.store');
+        Route::get('/{id}/edit', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/{id}', [ProfileController::class, 'update'])->name('profile.update');
+        Route::delete('/{id}', [ProfileController::class, 'destroy'])->name('profile.destroy');
     });
 
+    // Route::prefix('address')->group(function(){
+    //     Route::get('/', [AddressController::class])->name('address');
+    //     Route::get('/create')->
+    // });
+    Route::resource('address', AddressController::class);
+
     Route::get('/cart', [App\Http\Controllers\CartController::class, 'index'])->name('cart');
+    Route::get('/checkout', [App\Http\Controllers\OrdersController::class, 'create'])->name('checkout');
 });
 
 // Admin

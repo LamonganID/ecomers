@@ -29,7 +29,7 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'avatar' => 'https://i.pravatar.cc/300',
+            'avatar' => null,
             'role_id' => Role::inRandomOrder()->first()->id ?? 1,
             'remember_token' => Str::random(10),
         ];

@@ -62,8 +62,8 @@
                     <flux:table.heading class="px-4 py-3">Code</flux:table.heading>
                     <flux:table.heading sortable :sorted="$sortBy === 'category_id'" :direction="$sortDirection"
                         wire:click="sort('category_id')" class="px-4 py-3">Category</flux:table.heading>
-                    <flux:table.heading sortable :sorted="$sortBy === 'price'" :direction="$sortDirection"
-                        wire:click="sort('price')" class="px-4 py-3">Price</flux:table.heading>
+                    {{-- <flux:table.heading sortable :sorted="$sortBy === 'price'" :direction="$sortDirection"
+                        wire:click="sort('price')" class="px-4 py-3">Price</flux:table.heading> --}}
                     <flux:table.heading class="px-4 py-3">Stock</flux:table.heading>
                     <flux:table.heading sortable :sorted="$sortBy === 'total_stock'" :direction="$sortDirection"
                         wire:click="sort('total_stock')" class="px-4 py-3">Total</flux:table.heading>
@@ -116,9 +116,9 @@
                         </flux:table.cell>
 
                         {{-- Price --}}
-                        <flux:table.cell variant="strong" class="text-gray-900 dark:text-gray-100">
+                        {{-- <flux:table.cell variant="strong" class="text-gray-900 dark:text-gray-100">
                             Rp {{ number_format($product->price, 0, ',', '.') }}
-                        </flux:table.cell>
+                        </flux:table.cell> --}}
 
                         {{-- Stock Status --}}
                         <flux:table.cell>
@@ -212,6 +212,7 @@
                             <tr>
                                 <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Size</th>
                                 <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Color</th>
+                                <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Price</th>
                                 <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Stock</th>
                                 <th class="px-4 py-2 text-left text-gray-700 dark:text-gray-300">Status</th>
                                 <th class="px-4 py-2 text-right text-gray-700 dark:text-gray-300">Actions</th>
@@ -222,6 +223,7 @@
                             <tr>
                                 <td class="px-4 py-2">{{ $varian->size }}</td>
                                 <td class="px-4 py-2">{{ $varian->color }}</td>
+                                <td class="px-4 py-2">{{Number_Format ($varian->price, '0',',','.') }}</td>
                                 <td class="px-4 py-2">{{ $varian->stock }}</td>
                                 <td class="px-4 py-2">
                                     @if($varian->stock <= 0)

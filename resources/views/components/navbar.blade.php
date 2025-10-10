@@ -1,21 +1,30 @@
-    <!-- It is quality rather than quantity that matters. - Lucius Annaeus Seneca -->
+<!-- It is quality rather than quantity that matters. - Lucius Annaeus Seneca -->
 
 <header class="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md border-b border-[#D4AF37]/20" x-data="{open: false, userOpen: false}">
   <div class="max-w-7xl mx-auto px-6">
     <div class="flex items-center justify-between h-16">
       
-      {{-- Navigasi kiri --}}
-      <nav class="hidden md:flex space-x-8 text-sm font-medium">
-        <a href="{{ route('home') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
-        <a href="{{ route('shop') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
-        @if (Route::currentRouteName() === 'home')
-        <a href="#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
-        @else
-        <a href="{{ route('home') }}#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
-        @endif
-        <a href="{{ route('about') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
-        <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Contact</a>
-      </nav>
+      {{-- Navigasi kiri & Cart mobile --}}
+      <div class="flex items-center">
+        {{-- Cart mobile --}}
+        <div class="md:hidden">
+          @if(auth()->check())
+          @livewire('cart-icon')
+          @endif
+        </div>
+        {{-- Navigasi desktop --}}
+        <nav class="hidden md:flex space-x-8 text-sm font-medium">
+          <a href="{{ route('home') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Home</a>
+          <a href="{{ route('shop') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Shop</a>
+          @if (Route::currentRouteName() === 'home')
+          <a href="#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
+          @else
+          <a href="{{ route('home') }}#product-list" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Collections</a>
+          @endif
+          <a href="{{ route('about') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">About</a>
+          <a href="" class="text-[#F6F3F0] hover:text-[#D4AF37] transition">Contact</a>
+        </nav>
+      </div>
 
       {{-- Logo di tengah --}}
       <div class="absolute left-1/2 transform -translate-x-1/2">
@@ -28,8 +37,15 @@
       <div class="flex items-center space-x-4">
         {{-- Search --}}
         <div class="hidden md:block relative">
-          <input type="text" placeholder="Search"
-            class="rounded-full px-4 py-1 bg-[#0B0B0B] text-[#F6F3F0] focus:ring-2 focus:ring-[#D4AF37] placeholder-gray-400 text-sm w-40 transition" />
+          <form method="GET" action="{{ route('shop') }}" class="relative">
+            <input type="text" name="search" placeholder="Search for products, categories..."
+              class="w-72 pl-10 pr-4 py-2.5 bg-[#0B0B0B]/80 text-[#F6F3F0] placeholder-gray-500 text-sm rounded-full border border-transparent focus:border-[#D4AF37]/50 focus:ring-1 focus:ring-[#D4AF37] transition-all duration-300 shadow-sm hover:shadow-md" />
+            <button type="submit" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#D4AF37]/70 hover:text-[#D4AF37] transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </button>
+          </form>
         </div>
         {{-- Login/Register atau User Icon --}}
         <div class="hidden md:block">
@@ -54,29 +70,19 @@
             </div>
           </div>
         @else
-          <a href="{{ route('login') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] text-sm">Login</a>
-          <a href="{{ route('register') }}" class="bg-[#D4AF37] text-black px-3 py-1 rounded-full text-sm font-medium hover:bg-[#b8952c] transition">
-            Register
-          </a>
+          <div class="flex items-center space-x-4">
+            <a href="{{ route('login') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] text-sm">Login</a>
+            <a href="{{ route('register') }}" class="bg-[#D4AF37] text-black px-3 py-1 rounded-full text-sm font-medium hover:bg-[#b8952c] transition">
+              Register
+            </a>
+          </div>
         @endauth
         </div>
         {{-- Cart --}}
         <div class="hidden md:block">
-        <a href="{{ route('cart') }}" class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-            viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6h12.4M7 13l-4-8h18M9 21a1 1 0 11-2 0 1 1 0 012 0zm10 0a1 1 0 11-2 0 1 1 0 012 0z" />
-          </svg>
-          @if(auth()->check())
-            @php
-              $cartCount = auth()->user()->carts()->first()?->cartItems()->sum('quantity') ?? 0;
-            @endphp
-            @if($cartCount > 0)
-              <span class="absolute -top-1 -right-2 bg-[#7B0A0A] text-white text-xs rounded-full px-1">{{ $cartCount }}</span>
-            @endif
-          @endif
-        </a>
+        @if(auth()->check())
+        @livewire('cart-icon')
+        @endif
         </div>
       </div>
 
@@ -125,29 +131,23 @@
           </div>
         </div>
       @else
-        <a href="{{ route('login') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] text-sm">Login</a>
-        <a href="{{ route('register') }}" class="bg-[#D4AF37] text-black px-3 py-1 rounded-full text-sm font-medium hover:bg-[#b8952c] transition">
-          Register
-        </a>
+      <div class="flex space-x-4">
+          <a href="{{ route('login') }}" class="text-[#F6F3F0] hover:text-[#D4AF37] text-sm">Login</a>
+          <a href="{{ route('register') }}" class="bg-[#D4AF37] text-black px-3 py-1 rounded-full text-sm font-medium hover:bg-[#b8952c] transition">
+            Register
+          </a>
+      </div>
       @endif
-      {{-- Cart --}}
-      <a href="{{ route('cart') }}" class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
-          viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6h12.4M7 13l-4-8h18M9 21a1 1 0 11-2 0 1 1 0 012 0zm10 0a1 1 0 11-2 0 1 1 0 012 0z" />
-        </svg>
-        @if(auth()->check())
-          @php
-            $cartCount = auth()->user()->carts()->first()?->cartItems()->sum('quantity') ?? 0;
-          @endphp
-          @if($cartCount > 0)
-            <span class="absolute -top-1 -right-2 bg-[#7B0A0A] text-white text-xs rounded-full px-1">{{ $cartCount }}</span>
-          @endif
-        @endif
-      </a>
     </nav>
   </div>
 </header>
+
+{{-- @if(auth()->check())
+<flux:modal name="cart-drawer" variant="flyout">
+  @livewire('cart-drawer')
+</flux:modal>
+@endif --}}
+
+
 
 

@@ -15,7 +15,6 @@ class Create extends Component
     public $name = '';
     public $slug = '';
     public $description = '';
-    public $price = 0;
     public $category_id = null;
     public $stock = 0;
     public $images = [];
@@ -24,9 +23,9 @@ class Create extends Component
     protected $rules = [
         'name' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'price' => 'required|numeric|min:0',
         'category_id' => 'required|integer|exists:categories,id',
         'images.*.file' => 'required|mimetypes:image/jpeg,image/png,image/webp|max:2048',
+        'varians.*.price' => 'required|numeric|min:0',
     ];
 
     public function updatedName($value)
@@ -36,7 +35,7 @@ class Create extends Component
 
     public function addVariant()
     {
-        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0];
+        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0, 'price' => 0];
     }
 
     public function removeVariant($index)
@@ -64,7 +63,6 @@ class Create extends Component
             'name' => $this->name,
             'slug' => $this->slug,
             'description' => $this->description,
-            'price' => $this->price,
             'category_id' => $this->category_id,
             // 'stock' => $this->stock,
             'kodeproducts' => 'KD-' . time(),
@@ -96,6 +94,7 @@ class Create extends Component
                         'size' => $varian['size'],
                         'color' => $varian['color'],
                         'stock' => $varian['stock'] ?? 0,
+                        'price' => $varian['price'] ?? 0,
                     ]);
                 }
             }

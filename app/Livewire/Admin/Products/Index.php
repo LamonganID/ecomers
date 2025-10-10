@@ -141,7 +141,11 @@ class Index extends Component
             ->when($this->stockFilter === 'out_of_stock', function ($query) {
                 $query->whereRaw('(products.stock + COALESCE((SELECT SUM(stock) FROM varians WHERE varians.product_id = products.id), 0)) <= 0');
             })
-            ->orderBy($this->sortBy, $this->sortDirection)
+            ->when($this->sortBy === 'price', function ($query) {
+                $query->orderByRaw('(SELECT MIN(price) FROM varians WHERE varians.product_id = products.id) ' . $this->sortDirection);
+            }, function ($query) {
+                $query->orderBy($this->sortBy, $this->sortDirection);
+            })
             ->paginate(10);
 
         return view('livewire.admin.products.index', [

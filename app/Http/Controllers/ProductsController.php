@@ -38,20 +38,24 @@ class ProductsController extends Controller
         }
 
         if ($minPrice) {
-            $query->where('price', '>=', $minPrice);
+            $query->whereHas('varians', function($q) use ($minPrice) {
+                $q->where('price', '>=', $minPrice);
+            });
         }
 
         if ($maxPrice) {
-            $query->where('price', '<=', $maxPrice);
+            $query->whereHas('varians', function($q) use ($maxPrice) {
+                $q->where('price', '<=', $maxPrice);
+            });
         }
 
         // Apply sorting
         switch ($sort) {
             case 'price_low':
-                $query->orderBy('price', 'asc');
+                $query->orderByRaw('(SELECT MIN(price) FROM varians WHERE varians.product_id = products.id) ASC');
                 break;
             case 'price_high':
-                $query->orderBy('price', 'desc');
+                $query->orderByRaw('(SELECT MAX(price) FROM varians WHERE varians.product_id = products.id) DESC');
                 break;
             case 'name':
                 $query->orderBy('name', 'asc');
