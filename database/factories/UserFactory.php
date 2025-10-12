@@ -30,7 +30,7 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'avatar' => null,
-            'role_id' => Role::inRandomOrder()->first()->id ?? 1,
+            'role_id' => Role::where('name', 'customer')->first()->id ?? 1,
             'remember_token' => Str::random(10),
         ];
     }

@@ -34,16 +34,7 @@ class DatabaseSeeder extends Seeder
         $customerRole = Role::where('name', 'customer')->first();
         $adminRole = Role::where('name', 'admin')->first();
 
-        $customerUser = User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Customer User',
-                'role_id' => $customerRole->id,
-                'password' => bcrypt('password'),
-                'avatar' => 'https://i.pravatar.cc/300',
-            ]
-        );
-
+        // Create 1 admin
         $adminUser = User::firstOrCreate(
             ['email' => 'admin@gmail.com'],
             [
@@ -54,9 +45,43 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // Create 3 specific customers (not fake)
+        $customer1 = User::firstOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Customer User',
+                'role_id' => $customerRole->id,
+                'password' => bcrypt('password'),
+                'avatar' => 'https://i.pravatar.cc/301',
+            ]
+        );
+
+        $customer2 = User::firstOrCreate(
+            ['email' => 'customer2@example.com'],
+            [
+                'name' => 'John Doe',
+                'role_id' => $customerRole->id,
+                'password' => bcrypt('password'),
+                'avatar' => 'https://i.pravatar.cc/302',
+            ]
+        );
+
+        $customer3 = User::firstOrCreate(
+            ['email' => 'customer3@example.com'],
+            [
+                'name' => 'Jane Smith',
+                'role_id' => $customerRole->id,
+                'password' => bcrypt('password'),
+                'avatar' => 'https://i.pravatar.cc/303',
+            ]
+        );
+
+        // Create 7 fake customers
+        User::factory(7)->create();
+
         // Create addresses for the specific users
         \App\Models\Address::factory()->create([
-            'user_id' => $customerUser->id,
+            'user_id' => $customer1->id,
             'label' => 'Home',
             'recipient_name' => 'Customer User',
             'phone' => '123-456-7890',
@@ -82,7 +107,6 @@ class DatabaseSeeder extends Seeder
         \App\Models\Category::factory(4)->create();
         \App\Models\Address::factory(100)->create();
         \App\Models\Products::factory(100)->create();
-        User::factory(10)->create();
         \App\Models\Orders::factory(100)->create();
         \App\Models\OrderItems::factory(100)->create();
         \App\Models\Varian::factory(100)->create();
