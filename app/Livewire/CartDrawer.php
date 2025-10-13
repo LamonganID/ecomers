@@ -24,7 +24,7 @@ class CartDrawer extends Component
         if ($user) {
             $cart = $user->carts()->first();
             if ($cart) {
-                $this->cartItems = $cart->cartItems()->with('product')->get();
+                $this->cartItems = $cart->cartItems()->with(['product', 'variant'])->get();
                 $this->calculateSubtotal();
             } else {
                 $this->cartItems = collect();
@@ -38,25 +38,45 @@ class CartDrawer extends Component
     {
         if ($this->cartItems) {
             $this->subtotal = $this->cartItems->sum(function ($item) {
-                return $item->product->price * $item->quantity;
+                $price = $item->variant ? $item->variant->price : $item->product->price;
+                return $price * $item->quantity;
             });
         } else {
             $this->subtotal = 0;
         }
     }
 
-    public function updateQuantity($itemId, $quantity)
+    public function incrementQuantity($itemId)
     {
-        if ($quantity < 1) {
-            $this->removeItem($itemId);
-            return;
-        }
-
         $item = CartItems::find($itemId);
         if ($item) {
-            $item->update(['quantity' => $quantity]);
+            $newQuantity = $item->quantity + 1;
+            // Check stock availability
+            $availableStock = $item->variant ? $item->variant->stock : $item->product->total_stock;
+            if ($newQuantity > $availableStock) {
+                $this->dispatch('message', 'Not enough stock available.');
+                return;
+            }
+
+            $item->update(['quantity' => $newQuantity]);
             $this->loadCart();
-            $this->emit('cartUpdated', ['count' => $this->cartItems->sum('quantity')]);
+            $this->dispatch('cartUpdated', ['count' => $this->cartItems->sum('quantity')]);
+        }
+    }
+
+    public function decrementQuantity($itemId)
+    {
+        $item = CartItems::find($itemId);
+        if ($item) {
+            $newQuantity = $item->quantity - 1;
+            if ($newQuantity < 1) {
+                $this->removeItem($itemId);
+                return;
+            }
+
+            $item->update(['quantity' => $newQuantity]);
+            $this->loadCart();
+            $this->dispatch('cartUpdated', ['count' => $this->cartItems->sum('quantity')]);
         }
     }
 
@@ -66,19 +86,19 @@ class CartDrawer extends Component
         if ($item) {
             $item->delete();
             $this->loadCart();
-            $this->emit('cartUpdated', ['count' => $this->cartItems->sum('quantity')]);
+            $this->dispatch('cartUpdated', ['count' => $this->cartItems->sum('quantity')]);
         }
     }
 
     public function clearCart()
     {
-        $user = Auth::user(); 
+        $user = Auth::user();
         if ($user) {
             $cart = $user->carts()->first();
             if ($cart) {
                 $cart->cartItems()->delete();
                 $this->loadCart();
-                $this->emit('cartUpdated', ['count' => 0]);
+                $this->dispatch('cartUpdated', ['count' => 0]);
             }
         }
     }
