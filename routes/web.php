@@ -17,6 +17,10 @@ Route::get('/shop', [ProductsController::class, 'index'])->name('shop');
 Route::get('/products/{product}', [ProductsController::class, 'show'])->name('products.show');
 Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 
+
+Route::view('cart','customers.page.cart')
+->middleware(['verified','auth','customers'])
+->name('checkout');
 //customers
 Route::middleware(['auth','verified','customers'])->group(function(){
     Route::prefix('profile')->group(function(){
@@ -28,10 +32,6 @@ Route::middleware(['auth','verified','customers'])->group(function(){
         Route::delete('/{id}', [ProfileController::class, 'destroy'])->name('profile.destroy');
     });
 
-    // Route::prefix('address')->group(function(){
-    //     Route::get('/', [AddressController::class])->name('address');
-    //     Route::get('/create')->
-    // });
     Route::resource('address', AddressController::class);
 
     Route::get('/cart', [App\Http\Controllers\CartController::class, 'index'])->name('cart');

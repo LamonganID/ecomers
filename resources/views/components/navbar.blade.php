@@ -9,11 +9,17 @@
         {{-- Cart mobile --}}
         <div class="md:hidden">
           @if(auth()->check())
-          <button command="show-modal" commandfor="drawer" class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
+          <a href="{{ route('cart') }}" class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6h12.4M7 13l-4-8h18M9 21a1 1 0 11-2 0 1 1 0 012 0zm10 0a1 1 0 11-2 0 1 1 0 012 0z" />
             </svg>
-          </button>
+            @php
+              $cartCount = auth()->user()->carts()->first() ? auth()->user()->carts()->first()->cartItems()->sum('quantity') : 0;
+            @endphp
+            @if($cartCount > 0)
+              <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{ $cartCount }}</span>
+            @endif
+          </a>
           @endif
         </div>
         {{-- Navigasi desktop --}}
@@ -85,11 +91,17 @@
         {{-- Cart --}}
         <div class="hidden md:block">
         @if(auth()->check())
-        <button command="show-modal" commandfor="drawer" class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
+        <a href="{{ route('cart') }}" class="relative text-[#F6F3F0] hover:text-[#D4AF37]">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.2 6h12.4M7 13l-4-8h18M9 21a1 1 0 11-2 0 1 1 0 012 0zm10 0a1 1 0 11-2 0 1 1 0 012 0z" />
           </svg>
-        </button>
+          @php
+            $cartCount = auth()->user()->carts()->first() ? auth()->user()->carts()->first()->cartItems()->sum('quantity') : 0;
+          @endphp
+          @if($cartCount > 0)
+            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{ $cartCount }}</span>
+          @endif
+        </a>
         @endif
         </div>
       </div>
@@ -149,11 +161,5 @@
     </nav>
   </div>
 </header>
-
-<!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
-@auth
-  @livewire('cart-drawer')
-@endauth
-
 
 

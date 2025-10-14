@@ -11,13 +11,14 @@ use Livewire\Component;
 class AddToCart extends Component
 {
     public $product;
+    public $selectedVariant = null;
 
     public function mount(Products $product)
     {
         $this->product = $product;
     }
 
-    public function addToCart()
+    public function addToCart($variantId = null)
     {
         $user = Auth::user();
         if (!$user) {
@@ -30,12 +31,21 @@ class AddToCart extends Component
             return;
         }
 
+        // If variant ID is provided, use it; otherwise use selectedVariant
+        $selectedVariant = $variantId ?? $this->selectedVariant;
+
+        // Check if variant is required and selected
+        if ($this->product->varians->count() > 0 && !$selectedVariant) {
+            session()->flash('message', 'Please select a variant before adding to cart.');
+            return;
+        }
+
         $cart = $user->carts()->first();
         if (!$cart) {
             $cart = Carts::create(['user_id' => $user->id]);
         }
 
-        $existingItem = $cart->cartItems()->where('product_id', $this->product->id)->first();
+        $existingItem = $cart->cartItems()->where('product_id', $this->product->id)->where('varians_id', $selectedVariant)->first();
 
         if ($existingItem) {
             $existingItem->increment('quantity');
@@ -44,12 +54,12 @@ class AddToCart extends Component
                 'cart_id' => $cart->id,
                 'product_id' => $this->product->id,
                 'quantity' => 1,
-                'varians_id' => null, // No variant for now
+                'varians_id' => $selectedVariant,
             ]);
         }
 
-        $this->dispatch('cartUpdated', ['count' => $this->getCartCount()]);
-        $this->dispatch('message', 'Added to cart!');
+        session()->flash('message', 'Added to cart!');
+        $this->dispatch('cartUpdated');
     }
 
     public function getCartCount()

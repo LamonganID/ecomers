@@ -59,38 +59,17 @@
                     </p>
                 </div>
 
-                <!-- Variants (if any) -->
-                @if($product->varians->count() > 0)
-                <div>
-                    <h3 class="text-xl font-semibold text-white mb-3">Available Options</h3>
-                    <div class="grid grid-cols-2 gap-3">
-                        @foreach($product->varians as $variant)
-                            <div class="bg-gray-800 rounded-lg p-3 border border-gray-700">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-white font-medium">{{ $variant->name }}</span>
-                                    <span class="text-gray-300">${{ number_format($variant->price ?? $product->price, 0, ',', '.') }}</span>
-                                </div>
-                                @if($variant->stock > 0)
-                                    <span class="text-xs text-green-400">In Stock</span>
-                                @else
-                                    <span class="text-xs text-red-400">Out of Stock</span>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-                @endif
 
                 <!-- Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-6">
-                    @livewire('add-to-cart', ['product' => $product])
-
-                    <button class="flex-1 border-2 border-gray-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors duration-300 flex items-center justify-center gap-2">
+                    <button class="flex-1 bg-blue-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.1 5H19M7 13v8a2 2 0 002 2h10a2 2 0 002-2v-3"></path>
                         </svg>
-                        Add to Wishlist
+                        Buy Now
                     </button>
+
+                    @livewire('add-to-cart', ['product' => $product])
                 </div>
 
                 <!-- Product Meta -->

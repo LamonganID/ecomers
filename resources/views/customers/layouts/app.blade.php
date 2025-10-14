@@ -32,9 +32,16 @@
 
 </head>
 <body class="bg-black text-[#F6F3F0] antialiased">
-    <x-navbar></x-navbar>
+    @livewire('navbar')
     {{-- <div class="container mx-auto"> --}}
-        <main class="min-h-screen">@yield('content')</main>
+        <main class="min-h-screen">
+            @if(session('message'))
+                <div class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50">
+                    {{ session('message') }}
+                </div>
+            @endif
+            @yield('content')
+        </main>
     {{-- </div> --}}
     <x-footer></x-footer>
 
