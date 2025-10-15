@@ -1,135 +1,95 @@
 @extends('customers.layouts.app')
 @section('title', $product->name)
-@section('content')
-    <div class="container mx-auto px-4 pt-25">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <!-- Product Image -->
-            <div class="space-y-4" data-aos="fade-right">
-                <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl">
-                    <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
-                         alt="{{ $product->name }}"
-                         class="w-full h-96 lg:h-[600px] object-cover">
-                </div>
 
-                <!-- Thumbnail Images (if you have multiple images) -->
-                @if($product->varians->count() > 0)
-                <div class="grid grid-cols-4 gap-2">
+@section('content')
+<div class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {{-- Product Image Section --}}
+        <div data-aos="fade-right">
+            <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl">
+                <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}" 
+                     alt="{{ $product->name }}" 
+                     class="w-full h-[550px] object-cover">
+            </div>
+
+            {{-- Thumbnail Gallery --}}
+            @if($product->varians->count() > 0)
+                <div class="grid grid-cols-4 gap-3 mt-4">
                     @foreach($product->varians->take(4) as $variant)
-                        <div class="bg-gray-900 rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
-                            <img src="{{ $variant->image ?? $product->path_gambar ?? '/images/placeholder.jpg' }}"
-                                 alt="{{ $variant->name }}"
-                                 class="w-full h-20 object-cover">
+                        <div class="bg-gray-800 rounded-xl overflow-hidden cursor-pointer border border-gray-700 hover:border-[#D4AF37] transition-all duration-200">
+                            <img src="{{ $variant->image ?? $product->path_gambar ?? '/images/placeholder.jpg' }}" 
+                                 alt="{{ $variant->name }}" 
+                                 class="w-full h-24 object-cover">
                         </div>
                     @endforeach
                 </div>
+            @endif
+        </div>
+
+        {{-- Product Info Section --}}
+        <div data-aos="fade-left" class="space-y-6">
+            <div>
+                <p class="text-sm uppercase text-gray-400 tracking-wide">{{ $product->category->name ?? 'General' }}</p>
+                <h1 class="text-4xl font-bold text-white mt-2">{{ $product->name }}</h1>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <span class="text-3xl font-bold text-[#D4AF37]">${{ number_format($product->price, 0, ',', '.') }}</span>
+                @if($product->total_stock > 0)
+                    <span class="bg-green-700/40 border border-green-600 px-3 py-1 rounded-full text-sm text-green-400">In Stock ({{ $product->total_stock }})</span>
+                @else
+                    <span class="bg-red-700/40 border border-red-600 px-3 py-1 rounded-full text-sm text-red-400">Out of Stock</span>
                 @endif
             </div>
 
-            <!-- Product Details -->
-            <div class="space-y-6" data-aos="fade-left">
-                <div>
-                    <span class="text-sm text-gray-400 uppercase tracking-wide font-semibold">
-                        {{ $product->category->name ?? 'General' }}
-                    </span>
-                    <h1 class="text-3xl lg:text-4xl font-bold text-white mt-2 mb-4">
-                        {{ $product->name }}
-                    </h1>
+            {{-- Description --}}
+            <div>
+                <h3 class="text-xl font-semibold text-white mb-2">Description</h3>
+                <p class="text-gray-300 leading-relaxed">{{ $product->description ?? 'No description available.' }}</p>
+            </div>
 
-                    <div class="flex items-center space-x-4 mb-6">
-                        <span class="text-3xl font-bold text-white">
-                            ${{ number_format($product->price, 0, ',', '.') }}
-                        </span>
-                        @if($product->total_stock > 0)
-                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                                In Stock ({{ $product->total_stock }})
-                            </span>
-                        @else
-                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                                Out of Stock
-                            </span>
-                        @endif
-                    </div>
-                </div>
+            {{-- Variants --}}
+            @livewire('add-to-cart', ['product' => $product])
 
-                <!-- Description -->
-                <div>
-                    <h3 class="text-xl font-semibold text-white mb-3">Description</h3>
-                    <p class="text-gray-300 leading-relaxed">
-                        {{ $product->description ?? 'No description available for this product.' }}
-                    </p>
-                </div>
-
-
-                <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4 pt-6">
-                    <button class="flex-1 bg-blue-600 text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.1 5H19M7 13v8a2 2 0 002 2h10a2 2 0 002-2v-3"></path>
-                        </svg>
-                        Buy Now
-                    </button>
-
-                    @livewire('add-to-cart', ['product' => $product])
-                </div>
-
-                <!-- Product Meta -->
-                <div class="border-t border-gray-700 pt-6">
-                    <div class="grid grid-cols-2 gap-4 text-sm">
-                        <div>
-                            <span class="text-gray-400">Product Code:</span>
-                            <span class="text-white ml-2">{{ $product->kodeproducts ?? 'N/A' }}</span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400">Category:</span>
-                            <span class="text-white ml-2">{{ $product->category->name ?? 'General' }}</span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400">Added:</span>
-                            <span class="text-white ml-2">{{ $product->created_at->format('M d, Y') }}</span>
-                        </div>
-                        <div>
-                            <span class="text-gray-400">Last Updated:</span>
-                            <span class="text-white ml-2">{{ $product->updated_at->format('M d, Y') }}</span>
-                        </div>
-                    </div>
-                </div>
+            {{-- Product Meta --}}
+            <div class="border-t border-gray-700 pt-6 grid grid-cols-2 gap-3 text-sm text-gray-400">
+                <p>Code: <span class="text-white">{{ $product->kodeproducts ?? 'N/A' }}</span></p>
+                <p>Category: <span class="text-white">{{ $product->category->name ?? 'General' }}</span></p>
+                <p>Added: <span class="text-white">{{ $product->created_at->format('M d, Y') }}</span></p>
+                <p>Updated: <span class="text-white">{{ $product->updated_at->format('M d, Y') }}</span></p>
             </div>
         </div>
+    </div>
 
-        <!-- Related Products -->
-        @if($relatedProducts->count() > 0)
-        <div class="mt-16" data-aos="fade-up">
-            <h2 class="text-2xl font-bold text-white mb-8 text-center">Related Products</h2>
+    {{-- Related Products --}}
+    @if($relatedProducts->count() > 0)
+        <div class="mt-20" data-aos="fade-up">
+            <h2 class="text-2xl font-bold text-center text-white mb-10">Related Products</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($relatedProducts as $relatedProduct)
-                <article class="group bg-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-700">
+                <article class="group bg-gray-900 border border-gray-700 rounded-2xl overflow-hidden transition-all hover:shadow-xl hover:border-[#D4AF37]">
                     <div class="relative overflow-hidden">
-                        <img src="{{ $relatedProduct->path_gambar ?? '/images/placeholder.jpg' }}"
-                             alt="{{ $relatedProduct->name }}"
-                             class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
-
-                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-                            <a href="{{ route('products.show', $relatedProduct->id) }}"
-                               class="bg-white text-gray-900 px-4 py-2 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 opacity-0 group-hover:opacity-100 shadow-lg hover:bg-gray-50">
-                                Quick View
+                        <img src="{{ $relatedProduct->path_gambar ?? '/images/placeholder.jpg' }}" 
+                             alt="{{ $relatedProduct->name }}" 
+                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-all">
+                            <a href="{{ route('products.show', $relatedProduct->id) }}" 
+                               class="bg-[#D4AF37] text-black font-medium px-4 py-2 rounded-full hover:bg-[#f5d46b] transition">
+                               Quick View
                             </a>
                         </div>
                     </div>
-
-                    <div class="p-4">
-                        <h3 class="text-lg font-bold text-white mb-2 line-clamp-2">
-                            <a href="{{ route('products.show', $relatedProduct->id) }}" class="hover:text-blue-400">
+                    <div class="p-4 space-y-2">
+                        <h3 class="text-lg font-semibold line-clamp-2">
+                            <a href="{{ route('products.show', $relatedProduct->id) }}" class="hover:text-[#D4AF37]">
                                 {{ $relatedProduct->name }}
                             </a>
                         </h3>
-
-                        <div class="flex items-center justify-between">
-                            <span class="text-xl font-bold text-white">
-                                ${{ number_format($relatedProduct->price, 0, ',', '.') }}
-                            </span>
-                            <a href="{{ route('products.show', $relatedProduct->id) }}"
-                               class="bg-blue-600 text-white px-3 py-1 rounded text-sm font-medium hover:bg-blue-700 transition-colors duration-300">
-                                View
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-[#D4AF37]">${{ number_format($relatedProduct->price, 0, ',', '.') }}</span>
+                            <a href="{{ route('products.show', $relatedProduct->id) }}" 
+                               class="text-sm bg-[#D4AF37] text-black px-3 py-1 rounded-md font-medium hover:bg-[#f5d46b] transition">
+                               View
                             </a>
                         </div>
                     </div>
@@ -137,17 +97,6 @@
                 @endforeach
             </div>
         </div>
-        @endif
-    </div>
-
-    @push('head')
-    <style>
-    .line-clamp-2 {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-    </style>
-    @endpush
+    @endif
+</div>
 @endsection
