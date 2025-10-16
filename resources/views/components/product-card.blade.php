@@ -1,13 +1,13 @@
 @props(['product', 'index' => 0])
 
-<article class="group bg-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-700"
+<article class="group bg-gray-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-700 min-h-[400px] flex flex-col"
          data-aos="fade-up"
          data-aos-delay="{{ $index * 100 }}"
          data-aos-duration="600">
     <div class="relative overflow-hidden">
         <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
              alt="{{ $product->name }}"
-             class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+             class="w-full h-48 sm:h-64 object-cover transition-transform duration-500 group-hover:scale-110">
 
         {{-- Quick View Button  --}}
         <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
@@ -20,7 +20,7 @@
 
     </div>
 
-    <div class="p-5">
+    <div class="p-4 sm:p-5 flex-1 flex flex-col">
         <div class="mb-2">
             <span class="text-xs text-gray-400 uppercase tracking-wide font-semibold">
                 {{ $product->category->name ?? 'General' }}
@@ -32,7 +32,7 @@
                 {{ $product->name }}
             </a>
         </h3>
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-0 mt-auto">
             <div class="flex flex-col">
                 <span class="text-xl font-bold text-white">
                     Rp{{ number_format($product->price, 0, ',', '.') }}
@@ -49,7 +49,7 @@
             </div>
 
             <a href="{{ route('products.show', $product->id) }}"
-                class="bg-transparent backdrop-blur-sm text-white px-4 py-2 rounded-full font-medium border border-red-500 hover:bg-red-500 hover:bg-opacity-20 transition-colors duration-300 flex items-center gap-2 group/btn">
+                class="bg-transparent backdrop-blur-sm text-white px-4 py-2 rounded-full font-medium border border-red-500 hover:bg-red-500 hover:bg-opacity-20 transition-colors duration-300 flex items-center justify-center gap-2 group/btn w-full sm:w-auto">
                 <span>Details</span>
                 <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>

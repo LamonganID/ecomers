@@ -4,7 +4,7 @@
     <x-header></x-header>
 
     <div class="container mx-auto px-4 py-8" id="product-list">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             @foreach($featuredProducts as $index => $product)
                 <x-product-card :product="$product" :index="$index" />
             @endforeach

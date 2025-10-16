@@ -1,5 +1,5 @@
 <footer class="bg-black text-gray-300 border-t border-red-900 mt-10">
-  <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12 grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
     
     <!-- Brand & Tagline -->
     <div>
@@ -49,7 +49,7 @@
   </div>
 
   <!-- Bottom -->
-  <div class="border-t border-gray-800 my-5 pt-6 text-center text-sm text-gray-500">
+  <div class="border-t border-gray-800 py-4 md:py-5 text-center text-xs md:text-sm text-gray-500">
     © 2025 LUXEWEAR. Semua Hak Dilindungi.
   </div>
 </footer>

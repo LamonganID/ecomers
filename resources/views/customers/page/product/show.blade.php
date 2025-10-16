@@ -7,9 +7,9 @@
         {{-- Product Image Section --}}
         <div data-aos="fade-right">
             <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl">
-                <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}" 
-                     alt="{{ $product->name }}" 
-                     class="w-full h-[550px] object-cover">
+                <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
+                     alt="{{ $product->name }}"
+                     class="w-full h-[550px] object-cover hover:scale-105 transition-transform duration-300">
             </div>
 
             {{-- Thumbnail Gallery --}}
@@ -17,9 +17,9 @@
                 <div class="grid grid-cols-4 gap-3 mt-4">
                     @foreach($product->varians->take(4) as $variant)
                         <div class="bg-gray-800 rounded-xl overflow-hidden cursor-pointer border border-gray-700 hover:border-[#D4AF37] transition-all duration-200">
-                            <img src="{{ $variant->image ?? $product->path_gambar ?? '/images/placeholder.jpg' }}" 
-                                 alt="{{ $variant->name }}" 
-                                 class="w-full h-24 object-cover">
+                            <img src="{{ $variant->image ?? $product->path_gambar ?? '/images/placeholder.jpg' }}"
+                                 alt="{{ $variant->name }}"
+                                 class="w-full h-24 object-cover hover:scale-110 transition-transform duration-300">
                         </div>
                     @endforeach
                 </div>
@@ -47,7 +47,7 @@
                 <h3 class="text-xl font-semibold text-white mb-2">Description</h3>
                 <p class="text-gray-300 leading-relaxed">{{ $product->description ?? 'No description available.' }}</p>
             </div>
-            @livewire('customers.components.buttun-add-to-cart')
+            @livewire('customers.components.buttun-add-to-cart', ['product' => $product])
             {{-- Product Meta --}}
             <div class="border-t border-gray-700 pt-6 grid grid-cols-2 gap-3 text-sm text-gray-400">
                 <p>Code: <span class="text-white">{{ $product->kodeproducts ?? 'N/A' }}</span></p>
@@ -66,11 +66,11 @@
                 @foreach($relatedProducts as $relatedProduct)
                 <article class="group bg-gray-900 border border-gray-700 rounded-2xl overflow-hidden transition-all hover:shadow-xl hover:border-[#D4AF37]">
                     <div class="relative overflow-hidden">
-                        <img src="{{ $relatedProduct->path_gambar ?? '/images/placeholder.jpg' }}" 
-                             alt="{{ $relatedProduct->name }}" 
-                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <img src="{{ $relatedProduct->path_gambar ?? '/images/placeholder.jpg' }}"
+                             alt="{{ $relatedProduct->name }}"
+                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110 hover:scale-105">
                         <div class="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 group-hover:opacity-100 transition-all">
-                            <a href="{{ route('products.show', $relatedProduct->id) }}" 
+                            <a href="{{ route('products.show', $relatedProduct->id) }}"
                                class="bg-[#D4AF37] text-black font-medium px-4 py-2 rounded-full hover:bg-[#f5d46b] transition">
                                Quick View
                             </a>

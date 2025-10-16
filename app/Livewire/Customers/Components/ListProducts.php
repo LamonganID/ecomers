@@ -35,6 +35,11 @@ class ListProducts extends Component
         $this->resetPage();
     }
 
+    public function updatingSort()
+    {
+        $this->resetPage();
+    }
+
     public function clearFilters()
     {
         $this->categoryId = null;
