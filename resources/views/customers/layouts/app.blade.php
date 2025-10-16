@@ -32,7 +32,7 @@
 
 </head>
 <body class="bg-black text-[#F6F3F0] antialiased">
-    @livewire('navbar')
+    <x-navbar></x-navbar>
     {{-- <div class="container mx-auto"> --}}
         <main class="min-h-screen">
             @if(session('message'))

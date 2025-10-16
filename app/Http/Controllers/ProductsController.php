@@ -13,63 +13,7 @@ class ProductsController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = Category::all();
-
-        // Get query parameters for filtering
-        $categoryId = $request->get('category');
-        $search = $request->get('search');
-        $sort = $request->get('sort', 'name');
-        $minPrice = $request->get('min_price');
-        $maxPrice = $request->get('max_price');
-
-        // Build query
-        $query = Products::query()->with('category');
-
-        // Apply filters
-        if ($categoryId) {
-            $query->where('category_id', $categoryId);
-        }
-
-        if ($search) {
-            $query->where(function($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
-            });
-        }
-
-        if ($minPrice) {
-            $query->whereHas('varians', function($q) use ($minPrice) {
-                $q->where('price', '>=', $minPrice);
-            });
-        }
-
-        if ($maxPrice) {
-            $query->whereHas('varians', function($q) use ($maxPrice) {
-                $q->where('price', '<=', $maxPrice);
-            });
-        }
-
-        // Apply sorting
-        switch ($sort) {
-            case 'price_low':
-                $query->orderByRaw('(SELECT MIN(price) FROM varians WHERE varians.product_id = products.id) ASC');
-                break;
-            case 'price_high':
-                $query->orderByRaw('(SELECT MAX(price) FROM varians WHERE varians.product_id = products.id) DESC');
-                break;
-            case 'name':
-                $query->orderBy('name', 'asc');
-                break;
-            case 'newest':
-                $query->orderBy('created_at', 'desc');
-                break;
-            default:
-                $query->orderBy('name', 'asc');
-        }
-
-        $products = $query->paginate(12);
-
-        return view('customers.page.product.index', compact('products', 'categories', 'categoryId', 'search', 'sort'));
+        return view('customers.page.product.index');
     }
 
     /**
