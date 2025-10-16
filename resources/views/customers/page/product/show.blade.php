@@ -47,10 +47,7 @@
                 <h3 class="text-xl font-semibold text-white mb-2">Description</h3>
                 <p class="text-gray-300 leading-relaxed">{{ $product->description ?? 'No description available.' }}</p>
             </div>
-
-            {{-- Variants --}}
-            @livewire('add-to-cart', ['product' => $product])
-
+            @livewire('customers.components.buttun-add-to-cart')
             {{-- Product Meta --}}
             <div class="border-t border-gray-700 pt-6 grid grid-cols-2 gap-3 text-sm text-gray-400">
                 <p>Code: <span class="text-white">{{ $product->kodeproducts ?? 'N/A' }}</span></p>
