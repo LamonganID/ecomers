@@ -47,19 +47,26 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
     <form method="POST" wire:submit="authenticate" class="flex flex-col gap-6">
         <!-- Email Address -->
-        <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-stone-400">{{ __('Email address') }}</label>
-            <input id="email" type="email" wire:model="email" required autofocus autocomplete="email" placeholder="email@example.com" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
-        </div>
+        <flux:input
+            wire:model="email"
+            :label="__('Email address')"
+            type="email"
+            required
+            autofocus
+            autocomplete="email"
+            placeholder="email@example.com"
+        />
 
         <!-- Password -->
-        <div class="relative">
-            <label for="password" class="block text-sm font-medium text-gray-400">{{ __('Password') }}</label>
-            <input id="password" type="password" wire:model="password" required autocomplete="current-password" placeholder="{{ __('Password') }}" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
-            @if (Route::has('password.request'))
-                <a href="{{ route('password.request') }}" wire:navigate class="absolute right-0 top-0 text-sm text-indigo-600 hover:text-indigo-900">{{ __('Forgot your password?') }}</a>
-            @endif
-        </div>
+        <flux:input
+            wire:model="password"
+            :label="__('Password')"
+            type="password"
+            required
+            autocomplete="current-password"
+            :placeholder="__('Password')"
+            viewable
+        />
 
         <!-- Remember Me -->
         <div>
@@ -70,16 +77,16 @@ new #[Layout('components.layouts.auth')] class extends Component {
         </div>
 
         <div class="flex items-center justify-end">
-            <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" data-test="login-button">
+            <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
                 {{ __('Log in') }}
-            </button>
+            </flux:button>
         </div>
     </form>
 
     @if (Route::has('register'))
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
             <span>{{ __('Don\'t have an account?') }}</span>
-            <a href="{{ route('register') }}" wire:navigate class="text-indigo-600 hover:text-indigo-900">{{ __('Sign up') }}</a>
+            <flux:link :href="route('register')" wire:navigate>{{ __('Sign up') }}</flux:link>
         </div>
     @endif
 </div>
