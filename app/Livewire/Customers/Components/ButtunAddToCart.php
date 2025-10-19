@@ -5,11 +5,14 @@ namespace App\Livewire\Customers\Components;
 use App\Models\Carts;
 use App\Models\CartItems;
 use App\Models\Products;
+use App\Models\Varian;
 use Livewire\Component;
 
 class ButtunAddToCart extends Component
 {
     public $product;
+    public $selectedSize = '';
+    public $selectedColor = '';
 
     public function mount($product)
     {
@@ -29,25 +32,59 @@ class ButtunAddToCart extends Component
             $cart = Carts::create(['user_id' => $user->id]);
         }
 
-        $existingItem = $cart->cartItems()->where('product_id', $this->product->id)->first();
+        // Find the variant based on selected size and color
+        $variant = null;
+        if ($this->selectedSize || $this->selectedColor) {
+            $variant = Varian::where('product_id', $this->product->id)
+                ->when($this->selectedSize, fn($q) => $q->where('size', $this->selectedSize))
+                ->when($this->selectedColor, fn($q) => $q->where('color', $this->selectedColor))
+                ->first();
+        }
 
-        if ($existingItem) {
-            if ($existingItem->quantity < $this->product->total_stock) {
-                $existingItem->increment('quantity');
+        if ($variant) {
+            // Check variant stock
+            $existingItem = $cart->cartItems()->where('varians_id', $variant->id)->first();
+            if ($existingItem) {
+                if ($existingItem->quantity < $variant->stock) {
+                    $existingItem->increment('quantity');
+                } else {
+                    session()->flash('error', 'Not enough stock available for this variant.');
+                    return;
+                }
             } else {
-                session()->flash('error', 'Not enough stock available.');
-                return;
+                if ($variant->stock > 0) {
+                    CartItems::create([
+                        'cart_id' => $cart->id,
+                        'product_id' => $this->product->id,
+                        'varians_id' => $variant->id,
+                        'quantity' => 1,
+                    ]);
+                } else {
+                    session()->flash('error', 'Variant out of stock.');
+                    return;
+                }
             }
         } else {
-            if ($this->product->total_stock > 0) {
-                CartItems::create([
-                    'cart_id' => $cart->id,
-                    'product_id' => $this->product->id,
-                    'quantity' => 1,
-                ]);
+            // No variant selected, use product stock
+            $existingItem = $cart->cartItems()->where('product_id', $this->product->id)->whereNull('varians_id')->first();
+            if ($existingItem) {
+                if ($existingItem->quantity < $this->product->total_stock) {
+                    $existingItem->increment('quantity');
+                } else {
+                    session()->flash('error', 'Not enough stock available.');
+                    return;
+                }
             } else {
-                session()->flash('error', 'Product out of stock.');
-                return;
+                if ($this->product->total_stock > 0) {
+                    CartItems::create([
+                        'cart_id' => $cart->id,
+                        'product_id' => $this->product->id,
+                        'quantity' => 1,
+                    ]);
+                } else {
+                    session()->flash('error', 'Product out of stock.');
+                    return;
+                }
             }
         }
 
@@ -59,6 +96,18 @@ class ButtunAddToCart extends Component
     {
         $this->addToCart();
         return redirect()->route('checkout');
+    }
+
+    public function updatedSelectedSize()
+    {
+        // Reset color if size changes
+        $this->selectedColor = '';
+    }
+
+    public function updatedSelectedColor()
+    {
+        // Reset size if color changes
+        $this->selectedSize = '';
     }
 
     public function getCartCount()
