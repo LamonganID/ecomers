@@ -8,15 +8,7 @@ use Illuminate\Http\Request;
 
 class ProductsController extends Controller
 {
-    /**
-     * Display a listing of the shop products.
-     */
-    public function index(Request $request)
-    {
-        $products = Products::paginate(12);
-
-        return view('customers.page.product.index', compact('products'));
-    }
+    // Removed index method as it's now handled by Livewire component
 
     /**
      * Display the specified product.
