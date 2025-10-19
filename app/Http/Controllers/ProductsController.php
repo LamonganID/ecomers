@@ -13,7 +13,9 @@ class ProductsController extends Controller
      */
     public function index(Request $request)
     {
-        return view('customers.page.product.index');
+        $products = Products::paginate(12);
+
+        return view('customers.page.product.index', compact('products'));
     }
 
     /**
