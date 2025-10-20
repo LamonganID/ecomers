@@ -43,13 +43,35 @@
                 <h3 class="text-xl font-semibold text-white mb-2">Description</h3>
                 <p class="text-gray-300 leading-relaxed">{{ $product->description ?? 'No description available.' }}</p>
             </div>
-            @livewire('customers.components.buttun-add-to-cart', ['product' => $product])
             {{-- Product Meta --}}
             <div class="border-t border-gray-700 pt-6 grid grid-cols-2 gap-3 text-sm text-gray-400">
                 <p>Code: <span class="text-white">{{ $product->kodeproducts ?? 'N/A' }}</span></p>
                 <p>Category: <span class="text-white">{{ $product->category->name ?? 'General' }}</span></p>
                 <p>Added: <span class="text-white">{{ $product->created_at->format('M d, Y') }}</span></p>
                 <p>Updated: <span class="text-white">{{ $product->updated_at->format('M d, Y') }}</span></p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 pt-6">
+            <!-- Tombol Tambahkan ke Keranjang -->
+                <button 
+                    class="flex items-center justify-center gap-2 bg-[#D4AF37] text-black font-semibold px-6 py-3 rounded-full 
+                        hover:bg-[#f5d46b] transition duration-300 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.3 5.3A1 1 0 007 20h10a1 1 0 00.9-.6L21 13M7 13L5 5m2 8a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z" />
+                    </svg>
+                    Tambahkan ke Keranjang
+                </button>
+
+            <!-- Tombol Beli Sekarang -->
+                <button 
+                    class="flex items-center justify-center gap-2 bg-transparent border border-[#D4AF37] text-[#D4AF37] font-semibold 
+                        px-6 py-3 rounded-full hover:bg-[#D4AF37] hover:text-black transition duration-300 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Beli Sekarang
+                </button>
             </div>
         </div>
     </div>
