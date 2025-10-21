@@ -1,6 +1,15 @@
 
 <div class="container mx-auto px-4 py-8 my-8">
     <div class="pt-10">
+        {{-- Search Bar --}}
+        {{-- <div class="mb-8">
+            <div class="max-w-md mx-auto">
+                <input wire:model.live.debounce.300ms="search" type="text"
+                       placeholder="Search products..."
+                       class="w-full px-4 py-3 bg-gray-800 text-white placeholder-gray-400 rounded-full border border-gray-600 focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all duration-300">
+            </div>
+        </div> --}}
+
     {{--  Products Grid  --}}
     <div id="product-list" class="min-h-screen">
             @if($products->count() > 0)

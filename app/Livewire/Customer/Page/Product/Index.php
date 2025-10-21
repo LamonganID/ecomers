@@ -14,9 +14,30 @@ class Index extends Component
 {
     use WithPagination;
 
+    public $search = '';
+
+    // public function mount()
+    // {
+    //     $this->search = request()->query('search', '');
+    // }
+
+    public function updatedSearch()
+    {
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $products = Products::paginate(12);
+        $query = Products::query();
+
+        if ($this->search) {
+            $query->where(function($q) {
+                $q->where('name', 'like', '%' . $this->search . '%')
+                  ->orWhere('description', 'like', '%' . $this->search . '%');
+            });
+        }
+
+        $products = $query->paginate(12);
         return view('livewire.customer.page.product.index' , compact('products'));
     }
 }

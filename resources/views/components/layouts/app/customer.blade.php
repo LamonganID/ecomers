@@ -25,6 +25,11 @@
             offset: 100
         });
 
+        // Refresh AOS on Livewire updates
+        document.addEventListener('livewire:updated', function () {
+            AOS.refresh();
+        });
+
         // Smooth scroll untuk tombol Shop the Collection
         document.addEventListener('DOMContentLoaded', function() {
             const shopButton = document.querySelector('a[href="#product-list"]');
