@@ -68,7 +68,7 @@
                 </div>
                 {{-- Paginate --}}
                 <div class="mt-12">
-                    {{ $products->links() }}
+                    {{ $products->links('pagination::tailwind') }}
                 </div>
             @else
                 {{-- No Products Found  --}}
