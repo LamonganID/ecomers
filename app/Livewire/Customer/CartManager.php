@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Livewire\Customers;
+namespace App\Livewire\Customer;
 
 use App\Models\CartItems;
 use Livewire\Component;
@@ -61,6 +61,6 @@ class CartManager extends Component
 
     public function render()
     {
-        return view('livewire.customers.cart-manager');
+        return view('livewire.customer.cart-manager');
     }
 }
