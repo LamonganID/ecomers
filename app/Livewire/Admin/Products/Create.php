@@ -35,7 +35,7 @@ class Create extends Component
 
     public function addVariant()
     {
-        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0, 'price' => 0];
+        $this->varians[] = ['size' => '', 'stock' => 0, 'price' => 0];
     }
 
     public function removeVariant($index)
@@ -88,11 +88,10 @@ class Create extends Component
         // Save variants
         if (!empty($this->varians)) {
             foreach ($this->varians as $varian) {
-                if (!empty($varian['size']) || !empty($varian['color'])) {
+                if (!empty($varian['size'])) {
                     \App\Models\Varian::create([
                         'product_id' => $product->id,
                         'size' => $varian['size'],
-                        'color' => $varian['color'],
                         'stock' => $varian['stock'] ?? 0,
                         'price' => $varian['price'] ?? 0,
                     ]);

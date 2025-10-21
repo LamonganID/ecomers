@@ -131,9 +131,7 @@
                             class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
                     </div>
                     <div>
-                        <label class="block mb-1 font-medium">Color</label>
-                        <input type="text" wire:model="varians.{{ $index }}.color"
-                            class="w-full border rounded-lg px-3 py-2 dark:bg-zinc-700 dark:border-zinc-600">
+                        
                     </div>
                     <div>
                         <label class="block mb-1 font-medium">Stock</label>

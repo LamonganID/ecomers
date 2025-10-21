@@ -45,7 +45,6 @@ class Edit extends Component
         $this->varians = $product->varians->map(function ($varian) {
             return [
                 'size' => $varian->size,
-                'color' => $varian->color,
                 'stock' => $varian->stock,
                 'price' => $varian->price,
             ];
@@ -59,7 +58,7 @@ class Edit extends Component
 
     public function addVariant()
     {
-        $this->varians[] = ['size' => '', 'color' => '', 'stock' => 0, 'price' => 0];
+        $this->varians[] = ['size' => '', 'stock' => 0, 'price' => 0];
     }
 
     public function removeVariant($index)
@@ -128,11 +127,10 @@ class Edit extends Component
             \App\Models\Varian::where('product_id', $this->product->id)->delete();
 
             foreach ($this->varians as $varian) {
-                if (!empty($varian['size']) || !empty($varian['color'])) {
+                if (!empty($varian['size']) ) {
                     \App\Models\Varian::create([
                         'product_id' => $this->product->id,
                         'size' => $varian['size'],
-                        'color' => $varian['color'],
                         'stock' => $varian['stock'] ?? 0,
                         'price' => $varian['price'] ?? 0,
                     ]);
