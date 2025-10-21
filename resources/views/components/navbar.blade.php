@@ -17,7 +17,7 @@
         {{-- Cart mobile --}}
         <div class="md:hidden">
           @if(auth()->check())
-            @livewire('customers.components.icon-shop')
+            @livewire('customer.components.icon-shop')
           @endif
         </div>
         {{-- Navigasi desktop --}}
@@ -88,7 +88,7 @@
         {{-- Cart --}}
         <div class="hidden md:block">
         @if(auth()->check())
-          @livewire('customers.components.icon-shop')
+          @livewire('customer.components.icon-shop')
         @endif
         </div>
       </div>

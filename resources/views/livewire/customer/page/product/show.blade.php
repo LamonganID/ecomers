@@ -1,7 +1,7 @@
 <div class="container mx-auto px-4 py-12">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {{-- Product Image Section --}}
-        <div data-aos="fade-right">
+        <div>
             <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl">
                 <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
                      alt="{{ $product->name }}"
@@ -23,7 +23,7 @@
         </div>
 
         {{-- Product Info Section --}}
-        <div data-aos="fade-left" class="space-y-6">
+        <div class="space-y-6">
             <div>
                 <p class="text-sm uppercase text-gray-400 tracking-wide">{{ $product->category->name ?? 'General' }}</p>
                 <h1 class="text-4xl font-bold text-white mt-2">{{ $product->name }}</h1>
@@ -78,7 +78,7 @@
 
     {{-- Related Products --}}
     @if($relatedProducts->count() > 0)
-        <div class="mt-20" data-aos="fade-up">
+        <div class="mt-20">
             <h2 class="text-2xl font-bold text-center text-white mb-10">Related Products</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach($relatedProducts as $relatedProduct)
