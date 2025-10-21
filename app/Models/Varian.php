@@ -10,7 +10,6 @@ class Varian extends Model
     use HasFactory;
     protected $fillable = [
         'size',
-        'color',
         'stock',
         'price',
         'product_id'

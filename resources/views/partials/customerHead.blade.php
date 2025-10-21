@@ -25,3 +25,5 @@
         @stack('head')
         @assets('css/style.css')
         @assets('js/script.js')
+        @livewireStyles
+        @livewireScripts

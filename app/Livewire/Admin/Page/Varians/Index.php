@@ -50,8 +50,7 @@ class Index extends Component
     public function render()
     {
         $varians = Varian::when($this->search, function ($query) {
-            $query->where('size', 'like', '%' . $this->search . '%')
-                  ->orWhere('color', 'like', '%' . $this->search . '%');
+            $query->where('size', 'like', '%' . $this->search . '%');
         })
         ->orderBy($this->sortBy, $this->sortDirection)
         ->paginate(10);

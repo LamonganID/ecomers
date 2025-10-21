@@ -29,6 +29,8 @@
         @assets('css/style.css')
         @assets('js/script.js')
         <!-- Styles -->
+        @livewireStyles
+        @livewireScripts
 
 </head>
 <body class="bg-black text-[#F6F3F0] antialiased">
@@ -70,5 +72,7 @@
             }
         });
     </script>
+
+    @livewireScripts
 </body>
 </html>

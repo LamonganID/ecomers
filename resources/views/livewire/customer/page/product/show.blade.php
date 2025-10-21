@@ -3,16 +3,24 @@
         {{-- Product Image Section --}}
         <div>
             <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl">
-                <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
-                     alt="{{ $product->name }}"
-                     class="w-full h-[550px] object-cover hover:scale-105 transition-transform duration-300">
+                @if($selectedVariantId)
+                    @php $selectedVariant = $product->varians->find($selectedVariantId); @endphp
+                    <img src="{{ $selectedVariant->image ?? $product->path_gambar ?? '/images/placeholder.jpg' }}"
+                         alt="{{ $selectedVariant->name ?? $product->name }}"
+                         class="w-full h-[550px] object-cover hover:scale-105 transition-transform duration-300">
+                @else
+                    <img src="{{ $product->path_gambar ?? '/images/placeholder.jpg' }}"
+                         alt="{{ $product->name }}"
+                         class="w-full h-[550px] object-cover hover:scale-105 transition-transform duration-300">
+                @endif
             </div>
 
             {{-- Thumbnail Gallery --}}
             @if($product->varians->count() > 0)
                 <div class="grid grid-cols-4 gap-3 mt-4">
                     @foreach($product->varians->take(4) as $variant)
-                        <div class="bg-gray-800 rounded-xl overflow-hidden cursor-pointer border border-gray-700 hover:border-[#D4AF37] transition-all duration-200">
+                        <div class="bg-gray-800 rounded-xl overflow-hidden cursor-pointer border {{ $selectedVariantId == $variant->id ? 'border-[#D4AF37]' : 'border-gray-700' }} hover:border-[#D4AF37] transition-all duration-200"
+                             wire:click="selectVariant({{ $variant->id }})">
                             <img src="{{ $variant->image ?? $product->path_gambar ?? '/images/placeholder.jpg' }}"
                                  alt="{{ $variant->name }}"
                                  class="w-full h-24 object-cover hover:scale-110 transition-transform duration-300">
@@ -50,24 +58,41 @@
                 <p>Added: <span class="text-white">{{ $product->created_at->format('M d, Y') }}</span></p>
                 <p>Updated: <span class="text-white">{{ $product->updated_at->format('M d, Y') }}</span></p>
             </div>
+            {{-- Variant Selection --}}
+            @if($product->varians->count() > 0)
+                <div class="space-y-4">
+                    <h3 class="text-xl font-semibold text-white">Select Variant</h3>
+                    <div class="flex flex-wrap gap-3">
+                        @foreach($product->varians as $variant)
+                            <button
+                                wire:click="selectVariant({{ $variant->id }})"
+                                class="px-4 py-2 rounded-full border {{ $selectedVariantId == $variant->id ? 'border-[#D4AF37] bg-[#D4AF37] text-black' : 'border-gray-600 text-gray-300 hover:border-[#D4AF37]' }} transition-all duration-200">
+                                {{ $variant->size }}
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
             <div class="flex flex-col sm:flex-row gap-4 pt-6">
             <!-- Tombol Tambahkan ke Keranjang -->
-                <button 
-                    class="flex items-center justify-center gap-2 bg-[#D4AF37] text-black font-semibold px-6 py-3 rounded-full 
+                <button
+                    wire:click="addToCart"
+                    class="flex items-center justify-center gap-2 bg-[#D4AF37] text-black font-semibold px-6 py-3 rounded-full
                         hover:bg-[#f5d46b] transition duration-300 shadow-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.3 5.3A1 1 0 007 20h10a1 1 0 00.9-.6L21 13M7 13L5 5m2 8a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z" />
                     </svg>
                     Tambahkan ke Keranjang
                 </button>
 
             <!-- Tombol Beli Sekarang -->
-                <button 
-                    class="flex items-center justify-center gap-2 bg-transparent border border-[#D4AF37] text-[#D4AF37] font-semibold 
+                <button
+                    wire:click="buyNow"
+                    class="flex items-center justify-center gap-2 bg-transparent border border-[#D4AF37] text-[#D4AF37] font-semibold
                         px-6 py-3 rounded-full hover:bg-[#D4AF37] hover:text-black transition duration-300 shadow-lg">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     Beli Sekarang
