@@ -1,4 +1,10 @@
 <div class="">
+    {{-- Flash Message --}}
+    @if (session()->has('message'))
+        <div class="bg-[#D4AF37] text-black p-4 rounded-lg shadow-lg text-center font-medium mb-4 mx-4 animate-fadeOut">
+            {{ session('message') }}
+        </div>
+    @endif
 
     <div class="container mx-auto px-4 py-12">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">

@@ -3,6 +3,7 @@
 namespace App\Livewire\Customer\Components;
 
 use Livewire\Component;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @method void emit(string $event, mixed ...$params)
@@ -17,17 +18,23 @@ class IconShop extends Component
 
     public function mount()
     {
-        $cart = session()->get('cart', []);
-        $total = 0;
-        foreach ($cart as $item) {
-            $total += ($item['quantity'] ?? 0);
-        }
-        $this->count = $total;
+        $this->updateCartCount();
     }
 
-    public function handleCartUpdated($total)
+    public function updateCartCount()
     {
-        $this->count = (int) $total;
+        if (Auth::check()) {
+            $user = Auth::user();
+            $cart = $user->carts()->first();
+            $this->count = $cart ? $cart->cartItems()->sum('quantity') : 0;
+        } else {
+            $this->count = 0;
+        }
+    }
+
+    public function handleCartUpdated($data)
+    {
+        $this->count = $data['count'];
     }
 
     public function render()

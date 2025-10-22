@@ -48,6 +48,11 @@ class User extends Authenticatable
         return $this->hasMany(Orders::class);
     }
 
+    public function carts()
+    {
+        return $this->hasMany(Carts::class);
+    }
+
     public function isCustomer(): bool
     {
         return $this->role && $this->role->name === 'customer';
@@ -56,10 +61,6 @@ class User extends Authenticatable
     public function role()
     {
         return $this->belongsTo(Role::class);
-    }
-
-    public function carts(){
-        return $this->hasMany(Carts::class);
     }
 
     /**

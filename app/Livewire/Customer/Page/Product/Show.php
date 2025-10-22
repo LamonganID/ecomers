@@ -4,6 +4,7 @@ namespace App\Livewire\Customer\Page\Product;
 
 use Livewire\Component;
 use App\Models\Products;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Layout;
 
@@ -44,47 +45,37 @@ class Show extends Component
     {
         $this->loading = true;
 
-        // Determine variant to add (selectedVariantId if set, otherwise null)
-        $variantId = $this->selectedVariantId;
-
-        // Build cart item payload
-        $item = [
-            'product_id' => $this->product->id,
-            'variant_id' => $variantId,
-            'name' => $this->product->name,
-            'price' => $this->product->price,
-            'image' => $variantId ? optional($this->product->varians->find($variantId))->image : $this->product->path_gambar,
-            'quantity' => 1,
-        ];
-
-        // Use session to store cart as an array of items
-        $cart = session()->get('cart', []);
-
-        // If same product+variant exists, increment quantity
-        $foundIndex = null;
-        foreach ($cart as $index => $cartItem) {
-            if ($cartItem['product_id'] == $item['product_id'] && ($cartItem['variant_id'] ?? null) == ($item['variant_id'] ?? null)) {
-                $foundIndex = $index;
-                break;
-            }
+        if (!Auth::check()) {
+            return redirect()->route('login');
         }
 
-        if ($foundIndex !== null) {
-            $cart[$foundIndex]['quantity'] += 1;
+        $user = Auth::user();
+        $cart = $user->carts()->firstOrCreate();
+
+        // Check if item already exists in cart
+        $existingItem = $cart->cartItems()
+            ->where('product_id', $this->product->id)
+            ->where('varians_id', $this->selectedVariantId)
+            ->first();
+
+        if ($existingItem) {
+            $existingItem->increment('quantity');
         } else {
-            $cart[] = $item;
+            $cart->cartItems()->create([
+                'product_id' => $this->product->id,
+                'varians_id' => $this->selectedVariantId,
+                'quantity' => 1
+            ]);
         }
 
-        session()->put('cart', $cart);
+        // Calculate total items in cart for real-time update
+        $totalItems = $user->carts()->first()->cartItems()->sum('quantity');
 
-        // Calculate total quantity for badge
-        $totalQty = 0;
-        foreach ($cart as $cartItem) {
-            $totalQty += ($cartItem['quantity'] ?? 0);
-        }
+        // Dispatch event for real-time cart badge update
+        $this->dispatch('cartUpdated', ['count' => $totalItems]);
 
-        // Dispatch an event so other Livewire components (badge) can update in real-time
-        $this->dispatch('cartUpdated', $totalQty);
+        // Add success notification
+        session()->flash('message', 'Produk berhasil ditambahkan ke keranjang!');
 
         $this->loading = false;
     }

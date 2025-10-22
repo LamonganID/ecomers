@@ -33,6 +33,7 @@ Route::middleware(['auth','verified','customers'])->group(function(){
     Route::resource('address', AddressController::class);
 
     Route::get('/cart',App\Livewire\Customer\CartManager::class)->name('cart');
+    Route::get('/checkout',App\Livewire\Customer\CheckoutManager::class)->name('checkout');
 
 });
 
