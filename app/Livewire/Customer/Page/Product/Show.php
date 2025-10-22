@@ -7,7 +7,7 @@ use App\Models\Products;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Layout;
 
-#[Layout('components.layouts.app.customer')]
+#[Layout('components.layouts.customers-app')]
 #[Title('Product Details')]
 /**
  * @method void emit(string $event, mixed ...$params)

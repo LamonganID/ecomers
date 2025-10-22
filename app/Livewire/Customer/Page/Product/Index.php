@@ -8,7 +8,7 @@ use Livewire\WithPagination;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Layout;
 
-#[Layout('components.layouts.app.customer')]
+#[Layout('components.layouts.customers-app')]
 #[Title('Shop')]
 class Index extends Component
 {

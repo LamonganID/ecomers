@@ -7,7 +7,7 @@ use App\Models\CartItems;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Layout;
 
-#[Layout('components.layouts.app.customer')]
+#[Layout('components.layouts.customers-app')]
 #[Title('Product Details')]
 class CartManager extends Component
 {
