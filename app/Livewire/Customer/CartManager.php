@@ -2,9 +2,13 @@
 
 namespace App\Livewire\Customer;
 
-use App\Models\CartItems;
 use Livewire\Component;
+use App\Models\CartItems;
+use Livewire\Attributes\Title;
+use Livewire\Attributes\Layout;
 
+#[Layout('components.layouts.app.customer')]
+#[Title('Product Details')]
 class CartManager extends Component
 {
     public $cartItems;

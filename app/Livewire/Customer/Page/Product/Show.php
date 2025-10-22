@@ -7,8 +7,6 @@ use App\Models\Products;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Layout;
 
-use function PHPUnit\Framework\returnSelf;
-
 #[Layout('components.layouts.app.customer')]
 #[Title('Product Details')]
 /**
@@ -20,6 +18,7 @@ class Show extends Component
     public $product;
     public $relatedProducts;
     public $selectedVariantId = null;
+    public $loading = false;
 
     public function mount($id)
     {
@@ -43,6 +42,8 @@ class Show extends Component
 
     public function addToCart()
     {
+        $this->loading = true;
+
         // Determine variant to add (selectedVariantId if set, otherwise null)
         $variantId = $this->selectedVariantId;
 
@@ -84,6 +85,8 @@ class Show extends Component
 
         // Dispatch an event so other Livewire components (badge) can update in real-time
         $this->dispatch('cartUpdated', $totalQty);
+
+        $this->loading = false;
     }
 
 

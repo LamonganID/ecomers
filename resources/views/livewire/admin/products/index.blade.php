@@ -222,7 +222,6 @@
                             @foreach($selectedProduct->varians as $varian)
                             <tr>
                                 <td class="px-4 py-2">{{ $varian->size }}</td>
-                                <td class="px-4 py-2">{{ $varian->color }}</td>
                                 <td class="px-4 py-2">{{Number_Format ($varian->price, '0',',','.') }}</td>
                                 <td class="px-4 py-2">{{ $varian->stock }}</td>
                                 <td class="px-4 py-2">

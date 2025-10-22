@@ -7,11 +7,6 @@
     <x-navbar></x-navbar>
     {{-- <div class="container mx-auto"> --}}
         <main class="min-h-screen pt-16">
-            @if(session('message'))
-                <div class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50">
-                    {{ session('message') }}
-                </div>
-            @endif
             {{ $slot }}
         </main>
     {{-- </div> --}}

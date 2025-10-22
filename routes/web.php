@@ -18,9 +18,7 @@ Route::get('/products/{id}', \App\Livewire\Customer\Page\Product\Show::class)->n
 Route::get('/products/search', [ProductsController::class, 'search'])->name('products.search');
 
 
-Route::view('cart','customers.page.cart')
-->middleware(['verified','auth','customers'])
-->name('checkout');
+
 //customers
 Route::middleware(['auth','verified','customers'])->group(function(){
     Route::prefix('profile')->group(function(){
@@ -34,8 +32,8 @@ Route::middleware(['auth','verified','customers'])->group(function(){
 
     Route::resource('address', AddressController::class);
 
-    Route::get('/cart', [App\Http\Controllers\CartController::class, 'index'])->name('cart');
-    Route::get('/checkout', [App\Http\Controllers\OrdersController::class, 'create'])->name('checkout');
+    Route::get('/cart',App\Livewire\Customer\CartManager::class)->name('cart');
+
 });
 
 // Admin
